@@ -106,16 +106,19 @@
             assign card_subtitle = c.description | strip_html | truncatewords: 6
           endif
           assign card_link = block.settings.link | default: c.url
-          assign card_image = block.settings.image | default: c.featured_image
+          assign card_image = block.settings.image
+          assign card_fallback = block.settings.zp_default_image | strip
+          if settings.zp_bundled_images == false
+            assign card_fallback = blank
+          endif
+          if card_image == blank and card_fallback == blank
+            assign card_image = c.featured_image
+          endif
         -%}
         <div class="zp-type-card" {{ block.shopify_attributes }}>
           {%- if card_link != blank -%}<a class="zp-type-card__link" href="{{ card_link }}" aria-label="{{ card_title | escape }}"></a>{%- endif -%}
           <div class="zp-type-card__media">
-            {%- if card_image != blank -%}
-              {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: card_title }}
-            {%- else -%}
-              {{ 'collection-1' | placeholder_svg_tag: 'zp-placeholder' }}
-            {%- endif -%}
+            {%- render 'zp-image', image: card_image, fallback: card_fallback, width: 900, sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: card_title, placeholder: 'collection-1' -%}
           </div>
           <div class="zp-type-card__info">
             <div class="zp-type-card__text">
@@ -707,6 +710,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "zp_default_image",
+          "label": "Default image file",
+          "info": "Bundled theme file shown when no image is selected, e.g. zp-hero-mug.png. Clear to turn off."
         },
         {
           "type": "text",

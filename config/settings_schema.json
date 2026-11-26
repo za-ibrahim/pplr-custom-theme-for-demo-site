@@ -1979,6 +1979,24 @@
         "type": "url",
         "id": "install_url",
         "label": "Install link"
+      },
+      {
+        "type": "header",
+        "content": "Bundled design assets"
+      },
+      {
+        "type": "checkbox",
+        "id": "zp_bundled_logo",
+        "label": "Use bundled Zepto logo",
+        "info": "Shown in the header and footer when no logo is selected in Logo settings.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "zp_bundled_images",
+        "label": "Use bundled demo images",
+        "info": "Sections fall back to the image file named in each block's \"Default image file\" when no image is selected.",
+        "default": true
       }
     ]
   },

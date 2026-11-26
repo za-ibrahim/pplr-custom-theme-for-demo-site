@@ -103,11 +103,7 @@
           {{ block.shopify_attributes }}
         >
           <div class="zp-step__shot" style="--zp-step-shot-focus: {{ s.image_focus }};">
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', widths: '400, 600, 900', alt: block.settings.title }}
-            {%- else -%}
-              {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
-            {%- endif -%}
+            {%- render 'zp-image', image: block.settings.image, fallback: block.settings.zp_default_image, width: 900, sizes: '(min-width: 990px) 25vw, 90vw', widths: '400, 600, 900', alt: block.settings.title, placeholder: 'image' -%}
           </div>
           <div class="zp-step__body">
             {%- if s.show_numbers -%}
@@ -628,6 +624,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Screenshot"
+        },
+        {
+          "type": "text",
+          "id": "zp_default_image",
+          "label": "Default image file",
+          "info": "Bundled theme file shown when no image is selected, e.g. zp-hero-mug.png. Clear to turn off."
         },
         {
           "type": "text",

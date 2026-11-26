@@ -61,7 +61,8 @@
             "shadow": "card",
             "animation_delay": 0,
             "aspect_ratio": 100,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-hero-photo-ornament.jpg"
           }
         },
         "l2": {
@@ -79,7 +80,8 @@
             "shadow": "card",
             "animation_delay": 100,
             "aspect_ratio": 100,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-hero-photo-pillow.jpg"
           }
         },
         "l3": {
@@ -97,7 +99,8 @@
             "shadow": "none",
             "animation_delay": 200,
             "aspect_ratio": 0,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-hero-mug.png"
           }
         },
         "l4": {
@@ -115,7 +118,8 @@
             "shadow": "none",
             "animation_delay": 300,
             "aspect_ratio": 0,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-hero-mug-decal.png"
           }
         },
         "l5": {
@@ -133,7 +137,8 @@
             "shadow": "none",
             "animation_delay": 400,
             "aspect_ratio": 0,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-hero-ring.png"
           }
         }
       },
@@ -179,7 +184,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-jewelry.jpg",
             "title": "Jewelry",
-            "subtitle": "Initials, charms, engraving"
+            "subtitle": "Initials, charms, engraving",
+            "zp_default_image": "zp-type-jewelry.jpg"
           }
         },
         "type_ornaments": {
@@ -187,7 +193,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-ornaments.jpg",
             "title": "Ornaments",
-            "subtitle": "Couples, dates, holiday names"
+            "subtitle": "Couples, dates, holiday names",
+            "zp_default_image": "zp-type-ornaments.jpg"
           }
         },
         "type_pillow-blanket": {
@@ -195,7 +202,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
-            "subtitle": "Family names, birth flowers"
+            "subtitle": "Family names, birth flowers",
+            "zp_default_image": "zp-type-pillow-blanket.jpg"
           }
         },
         "type_wall-art-frames": {
@@ -203,7 +211,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
-            "subtitle": "Photo prints, posters, canvas"
+            "subtitle": "Photo prints, posters, canvas",
+            "zp_default_image": "zp-type-wall-art-frames.jpg"
           }
         },
         "type_phone": {
@@ -211,7 +220,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-phone.jpg",
             "title": "Phone",
-            "subtitle": "Initials, colors, photos"
+            "subtitle": "Initials, colors, photos",
+            "zp_default_image": "zp-type-phone.jpg"
           }
         },
         "type_leather-bags": {
@@ -219,7 +229,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
-            "subtitle": "Monograms, embossing"
+            "subtitle": "Monograms, embossing",
+            "zp_default_image": "zp-type-leather-bags.jpg"
           }
         },
         "type_mug-drinkware": {
@@ -227,7 +238,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
-            "subtitle": "Mugs, tumblers, bottles"
+            "subtitle": "Mugs, tumblers, bottles",
+            "zp_default_image": "zp-type-mug-drinkware.jpg"
           }
         },
         "type_apparel": {
@@ -235,7 +247,8 @@
           "settings": {
             "image": "shopify://shop_images/zp-type-apparel.jpg",
             "title": "Apparel",
-            "subtitle": "Names, photos, team numbers"
+            "subtitle": "Names, photos, team numbers",
+            "zp_default_image": "zp-type-apparel.jpg"
           }
         }
       },
@@ -418,42 +431,48 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-text-and-engraving-effect.jpg",
-            "title": "Text and engraving effect"
+            "title": "Text and engraving effect",
+            "zp_default_image": "zp-style-text-and-engraving-effect.jpg"
           }
         },
         "style_monogram-text": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-monogram-text.jpg",
-            "title": "Monogram text"
+            "title": "Monogram text",
+            "zp_default_image": "zp-style-monogram-text.jpg"
           }
         },
         "style_text-embossing-effect": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-text-embossing-effect.jpg",
-            "title": "Text embossing effect"
+            "title": "Text embossing effect",
+            "zp_default_image": "zp-style-text-embossing-effect.jpg"
           }
         },
         "style_single-multiple-image-upload": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-single-multiple-image-upload.jpg",
-            "title": "Single & multiple image upload"
+            "title": "Single & multiple image upload",
+            "zp_default_image": "zp-style-single-multiple-image-upload.jpg"
           }
         },
         "style_font-color-picker": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-font-color-picker.jpg",
-            "title": "Font & color picker"
+            "title": "Font & color picker",
+            "zp_default_image": "zp-style-font-color-picker.jpg"
           }
         },
         "style_image-color-choice": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/zp-style-image-color-choice.jpg",
-            "title": "Image & color choice"
+            "title": "Image & color choice",
+            "zp_default_image": "zp-style-image-color-choice.jpg"
           }
         }
       },
@@ -599,7 +618,8 @@
             "image": "shopify://shop_images/zp-step-1.png",
             "title": "Add Product",
             "text": "<p>Add Zepto Product Personalizer from the Shopify App Store and turn on the app embed.</p>",
-            "background_color": "#F2F7F8"
+            "background_color": "#F2F7F8",
+            "zp_default_image": "zp-step-1.png"
           }
         },
         "step2": {
@@ -608,7 +628,8 @@
             "image": "shopify://shop_images/zp-step-2.png",
             "title": "Build your options",
             "text": "<p>Drag in text, photo upload, swatches and more. Add logic and extra charges where you need them.</p>",
-            "background_color": "#EEF5FA"
+            "background_color": "#EEF5FA",
+            "zp_default_image": "zp-step-2.png"
           }
         },
         "step3": {
@@ -617,7 +638,8 @@
             "image": "shopify://shop_images/zp-step-3.png",
             "title": "Match your store",
             "text": "<p>Set fonts, colors and layout so the personalizer looks like part of your theme.</p>",
-            "background_color": "#EAF7F2"
+            "background_color": "#EAF7F2",
+            "zp_default_image": "zp-step-3.png"
           }
         },
         "step4": {
@@ -626,7 +648,8 @@
             "image": "shopify://shop_images/zp-step-4.png",
             "title": "Start selling",
             "text": "<p>Orders arrive with every choice and upload attached, ready to produce.</p>",
-            "background_color": "#F6F9EA"
+            "background_color": "#F6F9EA",
+            "zp_default_image": "zp-step-4.png"
           }
         }
       },
@@ -705,7 +728,8 @@
             "shadow": "drop",
             "animation_delay": 0,
             "aspect_ratio": 0,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-cta-tumbler.png"
           }
         },
         "l2": {
@@ -723,7 +747,8 @@
             "shadow": "none",
             "animation_delay": 200,
             "aspect_ratio": 0,
-            "hide_mobile": false
+            "hide_mobile": false,
+            "zp_default_image": "zp-cta-tumbler-decal.png"
           }
         }
       },

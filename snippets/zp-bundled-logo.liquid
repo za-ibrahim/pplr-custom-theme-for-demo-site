@@ -1,0 +1,19 @@
+{%- doc -%}
+  Bundled Zepto logo (assets/zp-logo.svg, ratio 130:43) for the header.
+
+  @param {number} height - Desktop height in px
+  @param {number} height_mobile - Mobile height in px
+  @param {string} alt - Alt text
+{%- enddoc -%}
+{%- liquid
+  assign zp_w = height | times: 3.0233 | ceil
+  assign zp_wm = height_mobile | times: 3.0233 | ceil
+-%}
+<img
+  src="{{ 'zp-logo.svg' | asset_url }}"
+  alt="{{ alt | escape }}"
+  class="header-logo__image"
+  width="{{ zp_w }}"
+  height="{{ height }}"
+  style="--header-logo-image-width: {{ zp_w }}px; --header-logo-image-width-mobile: {{ zp_wm }}px; --header-logo-image-height: {{ height }}px; --header-logo-image-height-mobile: {{ height_mobile }}px;"
+>

@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "logo_height": 36,
-    "logo_height_mobile": 28,
+    "logo_height": 43,
+    "logo_height_mobile": 40,
     "type_body_font": "dm_sans_n4",
     "type_subheading_font": "dm_sans_n6",
     "type_heading_font": "dm_sans_n7",
@@ -289,12 +289,14 @@
     "button_font_size": 14,
     "button_padding_block": 16,
     "button_padding_inline": 26,
-    "pills_border_radius": 40
+    "pills_border_radius": 40,
+    "zp_bundled_logo": true,
+    "zp_bundled_images": true
   },
   "presets": {
     "Default": {
-      "logo_height": 36,
-      "logo_height_mobile": 28,
+      "logo_height": 43,
+      "logo_height_mobile": 40,
       "type_body_font": "dm_sans_n4",
       "type_subheading_font": "dm_sans_n6",
       "type_heading_font": "dm_sans_n7",
@@ -572,7 +574,9 @@
       "button_font_size": 14,
       "button_padding_block": 16,
       "button_padding_inline": 26,
-      "pills_border_radius": 40
+      "pills_border_radius": 40,
+      "zp_bundled_logo": true,
+      "zp_bundled_images": true
     }
   }
 }

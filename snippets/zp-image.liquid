@@ -1,0 +1,23 @@
+{%- doc -%}
+  Renders an image picker value, or a bundled theme asset when the picker is empty.
+
+  @param {image} [image] - Image picker value
+  @param {string} [fallback] - Theme asset file name used when image is blank
+  @param {number} [width] - Max width for image_url
+  @param {string} [widths] - srcset widths
+  @param {string} [sizes] - sizes attribute
+  @param {string} [alt] - Alt text
+  @param {string} [loading] - lazy or eager
+  @param {string} [placeholder] - placeholder_svg_tag name when nothing is available
+{%- enddoc -%}
+{%- liquid
+  assign zp_loading = loading | default: 'lazy'
+  assign zp_fb = fallback | strip
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: width | image_tag: loading: zp_loading, sizes: sizes, widths: widths, alt: alt }}
+{%- elsif zp_fb != blank and settings.zp_bundled_images -%}
+  <img src="{{ zp_fb | asset_url }}" alt="{{ alt | escape }}" loading="{{ zp_loading }}" decoding="async">
+{%- elsif placeholder != blank -%}
+  {{ placeholder | placeholder_svg_tag: 'zp-placeholder' }}
+{%- endif -%}

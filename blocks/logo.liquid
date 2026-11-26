@@ -5,6 +5,11 @@
   if block_settings.inverse and settings.logo_inverse
     assign image = settings.logo_inverse
   endif
+
+  assign zp_bundled_logo = false
+  if image == blank and settings.zp_bundled_logo
+    assign zp_bundled_logo = true
+  endif
 %}
 
 {%- if image -%}
@@ -32,7 +37,9 @@
     {% if block_settings.unit == 'percent' %}
       --logo-width: {{ block_settings.percent_width }}%;
     {% else %}
-      {% if image %}
+      {% if zp_bundled_logo %}
+        --logo-width: {{ block_settings.pixel_height | times: 3.0233 }}px;
+      {% elsif image %}
         --logo-width: {{ image.width | times: 1.00 | divided_by: image.height | times: block_settings.pixel_height }}px;
       {% else %}
         --logo-width: {{ shop.name.size | times: 0.65 }}em;
@@ -45,7 +52,9 @@
         --logo-width-mobile: {{ block_settings.percent_width_mobile }}%;
         --logo-height-mobile: auto;
       {% else %}
-        {% if image %}
+        {% if zp_bundled_logo %}
+          --logo-width-mobile: {{ block_settings.pixel_height_mobile | times: 3.0233 }}px;
+        {% elsif image %}
           --logo-width-mobile: {{ image.width | times: 1.00 | divided_by: image.height | times: block_settings.pixel_height_mobile }}px;
           {% else %}
             --logo-width-mobile: {{ shop.name.size | times: 0.65 }}em;
@@ -57,7 +66,11 @@
   "
   {{ block.shopify_attributes }}
 >
-  {% if logo_image %}
+  {% if zp_bundled_logo %}
+    <div class="logo-block__image-wrapper">
+      <img src="{{ 'zp-logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" class="logo-block__image" width="130" height="43" loading="lazy">
+    </div>
+  {% elsif logo_image %}
     <div class="logo-block__image-wrapper">
       {{ logo_image }}
     </div>

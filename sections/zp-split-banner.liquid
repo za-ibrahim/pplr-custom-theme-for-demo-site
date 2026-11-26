@@ -186,11 +186,7 @@
                     "
                     {{ block.shopify_attributes }}
                   >
-                    {%- if block.settings.image != blank -%}
-                      {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 30vw, 60vw', widths: '300, 500, 800, 1200', alt: block.settings.image.alt }}
-                    {%- else -%}
-                      {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
-                    {%- endif -%}
+                    {%- render 'zp-image', image: block.settings.image, fallback: block.settings.zp_default_image, width: 1200, loading: 'eager', sizes: '(min-width: 750px) 30vw, 60vw', widths: '300, 500, 800, 1200', alt: block.settings.image.alt, placeholder: 'image' -%}
                   </div>
                 {%- endif -%}
               {%- endfor -%}
@@ -957,6 +953,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "zp_default_image",
+          "label": "Default image file",
+          "info": "Bundled theme file shown when no image is selected, e.g. zp-hero-mug.png. Clear to turn off."
         },
         {
           "type": "range",
