@@ -145,6 +145,34 @@
                 style="{% render 'submenu-font-styles', settings: block_settings %}"
               >
                 {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
+                {%- if block_settings.menu_style == 'zp_dropdown' -%}
+                  <div class="zp-dropdown">
+                    <ul class="zp-dropdown__list list-unstyled" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          <a
+                            href="{{ childlink.url }}"
+                            class="zp-dropdown__link{% if childlink.active %} is-active{% endif %}"
+                            {% if childlink.current %}aria-current="page"{% endif %}
+                          >
+                            {{- childlink.title -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                    {%- if block_settings.zp_dropdown_footer_label != blank -%}
+                      <a
+                        href="{{ block_settings.zp_dropdown_footer_link | default: link.url }}"
+                        class="zp-dropdown__footer"
+                      >
+                        <span>{{ block_settings.zp_dropdown_footer_label }}</span>
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                          <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- else -%}
                 <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
                   <div
                     class="mega-menu__grid"
@@ -163,6 +191,7 @@
                     %}
                   </div>
                 </div>
+                {%- endif -%}
               </div>
             </div>
           {%- endif -%}
@@ -191,7 +220,22 @@
 
     <header-menu
       ref="headerMenu"
-      class="header-menu"
+      class="header-menu{% if block_settings.menu_style == 'zp_dropdown' %} header-menu--zp-dropdown{% endif %}"
+      style="
+        {% if block_settings.zp_menu_font_size > 0 %}--zp-menu-font-size: {{ block_settings.zp_menu_font_size }}px;{% endif %}
+        --zp-menu-letter-spacing: {{ block_settings.zp_menu_letter_spacing }}px;
+        --zp-dropdown-width: {{ block_settings.zp_dropdown_width }}px;
+        --zp-dropdown-offset: {{ block_settings.zp_dropdown_offset }}px;
+        --zp-dropdown-padding: {{ block_settings.zp_dropdown_padding }}px;
+        --zp-dropdown-item-padding: {{ block_settings.zp_dropdown_item_padding }}px;
+        --zp-dropdown-font-size: {{ block_settings.zp_dropdown_font_size }}px;
+        --zp-dropdown-radius: {{ block_settings.zp_dropdown_radius }}px;
+        --zp-dropdown-background: {{ block_settings.zp_dropdown_background }};
+        --zp-dropdown-text: {{ block_settings.zp_dropdown_text }};
+        --zp-dropdown-hover-background: {{ block_settings.zp_dropdown_hover_background }};
+        --zp-dropdown-border: {{ block_settings.zp_dropdown_border }};
+        --zp-dropdown-shadow: {% if block_settings.zp_dropdown_shadow %}0 12px 32px -8px rgb(0 0 0 / 0.16){% else %}none{% endif %};
+      "
       {{ block.shopify_attributes }}
       data-hydration-key="header-menu"
       data-skip-node-update
@@ -1076,6 +1120,27 @@
       "default": "none"
     },
     {
+      "type": "range",
+      "id": "zp_menu_font_size",
+      "label": "Custom text size",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "info": "0 uses the size selected above."
+    },
+    {
+      "type": "range",
+      "id": "zp_menu_letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "unit": "px",
+      "default": 1
+    },
+    {
       "type": "header",
       "content": "t:content.submenu_feature"
     },
@@ -1100,6 +1165,10 @@
         {
           "value": "featured_collections",
           "label": "t:options.featured_collections"
+        },
+        {
+          "value": "zp_dropdown",
+          "label": "Compact dropdown"
         }
       ],
       "default": "collection_images"
@@ -1156,6 +1225,120 @@
       "unit": "px",
       "default": 0,
       "visible_if": "{{ block.settings.menu_style != 'text' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_width",
+      "label": "Dropdown width",
+      "min": 160,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 208,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_offset",
+      "label": "Distance from menu",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_padding",
+      "label": "Inner padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_item_padding",
+      "label": "Item padding",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 10,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_font_size",
+      "label": "Item text size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_dropdown_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "color",
+      "id": "zp_dropdown_background",
+      "label": "Background",
+      "default": "#FFFFFF",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "color",
+      "id": "zp_dropdown_text",
+      "label": "Text",
+      "default": "#282828",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "color",
+      "id": "zp_dropdown_hover_background",
+      "label": "Item hover background",
+      "default": "#F2F7F8",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "color",
+      "id": "zp_dropdown_border",
+      "label": "Border",
+      "default": "#F0F0F0",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_dropdown_shadow",
+      "label": "Shadow",
+      "default": true,
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "text",
+      "id": "zp_dropdown_footer_label",
+      "label": "Footer link label",
+      "default": "See all product types",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
+    },
+    {
+      "type": "url",
+      "id": "zp_dropdown_footer_link",
+      "label": "Footer link",
+      "visible_if": "{{ block.settings.menu_style == 'zp_dropdown' }}"
     },
     {
       "type": "header",

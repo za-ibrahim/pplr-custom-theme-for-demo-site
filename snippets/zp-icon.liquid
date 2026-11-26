@@ -1,0 +1,21 @@
+{%- doc -%}
+  Zepto demo theme: small inline icons used by badges and buttons. Icons use currentColor.
+
+  @param {string} icon - One of: arrow, shopify, upload, diamond, star, check, sparkle.
+{%- enddoc -%}
+{%- case icon -%}
+  {%- when 'arrow' -%}
+    <svg class="zp-icon zp-icon--arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.75 3.75 13 8l-4.25 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'shopify' -%}
+    <svg class="zp-icon zp-icon--bag" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6.2 7.5h11.6l1.1 13H5.1l1.1-13Z" fill="currentColor"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13.9 11.6c-.5-.3-1-.4-1.6-.4-1.1 0-1.9.6-1.9 1.5 0 1.7 2.8 1.5 2.8 2.8 0 .5-.5.9-1.2.9-.6 0-1.2-.2-1.7-.6" fill="none" stroke="var(--zp-icon-cutout, #fff)" stroke-width="1.2" stroke-linecap="round"/></svg>
+  {%- when 'upload' -%}
+    <svg class="zp-icon zp-icon--upload" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5H5a3.5 3.5 0 0 1-.4-7A5 5 0 0 1 14.3 6a4 4 0 0 1 .7 8.5h-1.5M10 9.5v7M7.5 12 10 9.5l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'diamond' -%}
+    <svg class="zp-icon zp-icon--diamond" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 4h10l4 5-9 11L3 9l4-5Z" fill="currentColor"/><path d="M3 9h18M12 20 8.5 9 12 4l3.5 5L12 20M7 4l1.5 5M17 4l-1.5 5" fill="none" stroke="rgb(255 255 255 / 0.55)" stroke-width="1" stroke-linejoin="round"/></svg>
+  {%- when 'star' -%}
+    <svg class="zp-icon zp-icon--star" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7L10 1.8Z" fill="currentColor"/></svg>
+  {%- when 'check' -%}
+    <svg class="zp-icon zp-icon--check" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'sparkle' -%}
+    <svg class="zp-icon zp-icon--sparkle" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 1.5c.6 4.3 2.4 6.6 7 8.5-4.6 1.9-6.4 4.2-7 8.5-.6-4.3-2.4-6.6-7-8.5 4.6-1.9 6.4-4.2 7-8.5Z" fill="currentColor"/></svg>
+{%- endcase -%}

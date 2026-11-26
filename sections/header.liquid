@@ -1,7 +1,13 @@
 {% liquid
   assign order = 'logo,menu,localization,search,drawer_search,actions'
 
-  if shop.customer_accounts_enabled
+  # Zepto: the account icon can be hidden from the header settings
+  assign zp_accounts = shop.customer_accounts_enabled
+  if section.settings.zp_hide_account
+    assign zp_accounts = false
+  endif
+
+  if zp_accounts
     assign order = 'drawer_search,logo,menu,localization,search,actions'
   endif
 
@@ -103,20 +109,26 @@
     render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section
   endcapture
 
-  if shop.customer_accounts_enabled
+  # Zepto: header call-to-action button, shown after the icons
+  capture header_cta
+    content_for 'block', type: '_header-cta', id: 'header-cta'
+  endcapture
+  assign actions = actions | append: header_cta
+
+  if zp_accounts
     assign search_class = 'search-action--hidden-on-drawer'
   endif
 
   # Handle localization positioning
   if section.settings.localization_position == 'left'
     if section.settings.search_position == 'left'
-      if shop.customer_accounts_enabled
+      if zp_accounts
         assign order = 'drawer_search,logo,search,localization,menu,actions'
       else
         assign order = 'logo,search,localization,menu,drawer_search,actions'
       endif
     else
-      if shop.customer_accounts_enabled
+      if zp_accounts
         assign order = 'drawer_search,logo,localization,menu,search,actions'
       else
         assign order = 'logo,localization,menu,search,drawer_search,actions'
@@ -124,7 +136,7 @@
     endif
   else
     if section.settings.search_position == 'left'
-      if shop.customer_accounts_enabled
+      if zp_accounts
         assign order = 'drawer_search,logo,search,menu,localization,actions'
       else
         assign order = 'logo,search,menu,localization,drawer_search,actions'
@@ -139,7 +151,7 @@
   # Always render if search_row is bottom
   # Don't render when shop.customer_accounts_enabled is false and search_position is left and search_style is not none
   assign skip_drawer_search = false
-  if shop.customer_accounts_enabled == false and section.settings.search_position == 'left' and search_style != 'none'
+  if zp_accounts == false and section.settings.search_position == 'left' and search_style != 'none'
     assign skip_drawer_search = true
   endif
 
@@ -1352,6 +1364,12 @@
       "id": "customer_account_menu",
       "label": "t:settings.customer_account_menu",
       "default": "customer-account-main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_hide_account",
+      "label": "Hide account icon",
+      "default": false
     },
     {
       "type": "header",

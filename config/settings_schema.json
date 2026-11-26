@@ -1,11 +1,11 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Horizon",
-    "theme_version": "4.5.0",
-    "theme_author": "Shopify",
+    "theme_name": "Zepto Demo",
+    "theme_version": "1.0.0",
+    "theme_author": "Zepto Apps",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
-    "theme_support_url": "https://support.shopify.com/"
+    "theme_support_url": "https://zeptoapps.com"
   },
   {
     "name": "t:names.logo_and_favicon",
@@ -70,6 +70,183 @@
     ]
   },
   {
+    "name": "Color schemes",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Reusable color sets. Pick a scheme on any section or group; editing a scheme restyles everything that uses it. Colors set directly on a section override its scheme."
+      },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient",
+            "info": "Shown instead of the background color when set."
+          },
+          {
+            "type": "color",
+            "id": "heading",
+            "label": "Headings",
+            "default": "#172A2E"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#575757"
+          },
+          {
+            "type": "color",
+            "id": "highlight",
+            "label": "Highlight",
+            "default": "#4A8794"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Borders",
+            "default": "#E3E3E3"
+          },
+          {
+            "type": "color",
+            "id": "card_background",
+            "label": "Card background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color_background",
+            "id": "card_background_gradient",
+            "label": "Card background gradient",
+            "info": "Shown instead of the card background color when set."
+          },
+          {
+            "type": "color",
+            "id": "card_border",
+            "label": "Card border",
+            "default": "#E1E3DA"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Primary button background",
+            "default": "#67269D"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Primary button text",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "button_border",
+            "label": "Primary button border",
+            "default": "#67269D"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button",
+            "label": "Secondary button background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_label",
+            "label": "Secondary button text",
+            "default": "#172A2E"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_border",
+            "label": "Secondary button border",
+            "default": "#E3E3E3"
+          },
+          {
+            "type": "color",
+            "id": "pill",
+            "label": "Pill background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "pill_text",
+            "label": "Pill text",
+            "default": "#575757"
+          },
+          {
+            "type": "color",
+            "id": "pill_border",
+            "label": "Pill border",
+            "default": "#E3E8E9"
+          },
+          {
+            "type": "color",
+            "id": "pill_active",
+            "label": "Active pill background",
+            "default": "#0E1C1F"
+          },
+          {
+            "type": "color",
+            "id": "pill_active_text",
+            "label": "Active pill text",
+            "default": "#FFFFFF"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "text": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button_border",
+          "secondary_button": "secondary_button",
+          "on_secondary_button": "secondary_button_label",
+          "secondary_button_border": "secondary_button_border",
+          "icons": "text",
+          "links": "highlight"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Brand gradients",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Gradients that any demo section can use as its background."
+      },
+      {
+        "type": "color_background",
+        "id": "gradient_1",
+        "label": "Gradient 1",
+        "default": "linear-gradient(110deg, #DCF1EC 0%, #EDF5F4 55%, #E3EDD1 100%)"
+      },
+      {
+        "type": "color_background",
+        "id": "gradient_2",
+        "label": "Gradient 2",
+        "default": "linear-gradient(90deg, #F1F5E6 0%, #F1F5E6 45%, #D3EDE2 100%)"
+      },
+      {
+        "type": "color_background",
+        "id": "gradient_3",
+        "label": "Gradient 3",
+        "default": "linear-gradient(180deg, #FBFFF0 0%, #FFFFFF 100%)"
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {
@@ -82,6 +259,13 @@
         "label": "t:settings.page_text_color",
         "default": "{{ settings.color_palette.foreground }}",
         "info": "t:info.page_text_color_default_info"
+      },
+      {
+        "type": "color",
+        "id": "page_heading_color",
+        "label": "Heading color",
+        "default": "#172A2E",
+        "info": "Used where a section has no color scheme. Color schemes set their own heading color."
       },
       {
         "type": "paragraph",
@@ -116,6 +300,12 @@
         "label": "t:options.accent"
       },
       {
+        "type": "font_picker",
+        "id": "type_footer_font",
+        "label": "Footer",
+        "default": "dm_sans_n6"
+      },
+      {
         "type": "header",
         "content": "t:content.text_presets"
       },
@@ -128,32 +318,14 @@
         "content": "t:content.paragraph"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_paragraph",
         "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          }
-        ],
-        "default": "14"
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "default": 14,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -196,76 +368,24 @@
         "default": "heading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h1",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "72"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 72,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h1_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 32,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -344,76 +464,24 @@
         "default": "heading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h2",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "48"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 48,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h2_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 28,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -500,76 +568,24 @@
         "default": "heading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h3",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "32"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 32,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h3_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 24,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -656,76 +672,24 @@
         "default": "subheading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h4",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "24"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 24,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h4_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 20,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -812,76 +776,24 @@
         "default": "subheading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h5",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "18"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 18,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h5_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 16,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -968,76 +880,24 @@
         "default": "subheading"
       },
       {
-        "type": "select",
+        "type": "range",
         "id": "type_size_h6",
-        "label": "t:settings.size",
-        "options": [
-          {
-            "value": "10",
-            "label": "10px"
-          },
-          {
-            "value": "12",
-            "label": "12px"
-          },
-          {
-            "value": "14",
-            "label": "14px"
-          },
-          {
-            "value": "16",
-            "label": "16px"
-          },
-          {
-            "value": "18",
-            "label": "18px"
-          },
-          {
-            "value": "20",
-            "label": "20px"
-          },
-          {
-            "value": "24",
-            "label": "24px"
-          },
-          {
-            "value": "32",
-            "label": "32px"
-          },
-          {
-            "value": "40",
-            "label": "40px"
-          },
-          {
-            "value": "48",
-            "label": "48px"
-          },
-          {
-            "value": "56",
-            "label": "56px"
-          },
-          {
-            "value": "72",
-            "label": "72px"
-          },
-          {
-            "value": "88",
-            "label": "88px"
-          },
-          {
-            "value": "120",
-            "label": "120px"
-          },
-          {
-            "value": "152",
-            "label": "152px"
-          },
-          {
-            "value": "184",
-            "label": "184px"
-          }
-        ],
-        "default": "16"
+        "label": "Size (desktop)",
+        "min": 10,
+        "max": 120,
+        "step": 2,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "type_size_h6_mobile",
+        "label": "Size (mobile)",
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "default": 12,
+        "unit": "px"
       },
       {
         "type": "select",
@@ -1094,6 +954,21 @@
           }
         ],
         "default": "none"
+      },
+      {
+        "type": "header",
+        "content": "Heading highlight"
+      },
+      {
+        "type": "header",
+        "content": "Heading highlight"
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_highlight_italic",
+        "label": "Color italic words in headings",
+        "default": true,
+        "info": "Italic words in a heading show in the color scheme's highlight color instead of italics. Example: Loved by *110K+* merchants."
       }
     ]
   },
@@ -1122,9 +997,104 @@
           {
             "value": "wide",
             "label": "t:options.wide"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
           }
         ],
         "default": "narrow"
+      },
+      {
+        "type": "range",
+        "id": "page_width_custom",
+        "label": "Custom content width",
+        "min": 960,
+        "max": 2000,
+        "step": 20,
+        "default": 1700,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_desktop",
+        "label": "Side margin (desktop)",
+        "min": 16,
+        "max": 200,
+        "step": 2,
+        "default": 110,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_mobile",
+        "label": "Side margin (mobile)",
+        "min": 8,
+        "max": 40,
+        "step": 1,
+        "default": 16,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "header",
+        "content": "Section defaults"
+      },
+      {
+        "type": "paragraph",
+        "content": "Default spacing and corner radius for the demo sections (hero, testimonials, steps and others). Each section can override them."
+      },
+      {
+        "type": "range",
+        "id": "section_spacing_desktop",
+        "label": "Space between sections (desktop)",
+        "min": 0,
+        "max": 200,
+        "step": 4,
+        "default": 120,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "section_spacing_mobile",
+        "label": "Space between sections (mobile)",
+        "min": 0,
+        "max": 160,
+        "step": 4,
+        "default": 64,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "container_radius",
+        "label": "Boxed container corner radius",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "default": 30,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "container_padding_desktop",
+        "label": "Boxed container padding (desktop)",
+        "min": 0,
+        "max": 160,
+        "step": 4,
+        "default": 96,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "container_padding_mobile",
+        "label": "Boxed container padding (mobile)",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "default": 18,
+        "unit": "px"
       }
     ]
   },
@@ -1441,6 +1411,180 @@
       },
       {
         "type": "header",
+        "content": "Dark button (tertiary)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Used by Add to cart and any button set to the Dark style."
+      },
+      {
+        "type": "color",
+        "id": "palette_tertiary_button_background",
+        "label": "Background",
+        "default": "#272727",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_tertiary_button_text",
+        "label": "Text",
+        "default": "#F6F6F6",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_tertiary_button_border",
+        "label": "Border",
+        "default": "#272727",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_tertiary_button_hover_background",
+        "label": "Hover background",
+        "default": "#000000",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_tertiary_button_hover_text",
+        "label": "Hover text",
+        "default": "#FFFFFF",
+        "alpha": true
+      },
+      {
+        "type": "range",
+        "id": "tertiary_button_border_width",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "default": 0,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "button_border_radius_tertiary",
+        "label": "t:settings.border_radius",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Accent button"
+      },
+      {
+        "type": "paragraph",
+        "content": "Used by buttons set to the Accent style, such as Install app."
+      },
+      {
+        "type": "color",
+        "id": "palette_accent_button_background",
+        "label": "Background",
+        "default": "#90A733",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_accent_button_text",
+        "label": "Text",
+        "default": "#FFFFFF",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_accent_button_border",
+        "label": "Border",
+        "default": "#90A733",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_accent_button_hover_background",
+        "label": "Hover background",
+        "default": "#7D9229",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "palette_accent_button_hover_text",
+        "label": "Hover text",
+        "default": "#FFFFFF",
+        "alpha": true
+      },
+      {
+        "type": "range",
+        "id": "accent_button_border_width",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "default": 0,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "button_border_radius_accent",
+        "label": "t:settings.border_radius",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 40,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Size"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_bold",
+        "label": "Bold text",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "button_font_size",
+        "label": "Text size",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "default": 14,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "button_padding_block",
+        "label": "Vertical padding",
+        "min": 4,
+        "max": 32,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "button_padding_inline",
+        "label": "Horizontal padding",
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "default": 26,
+        "unit": "px"
+      },
+      {
+        "type": "paragraph",
+        "content": "Used by Add to cart and any button set to the Dark style."
+      },
+      {
+        "type": "paragraph",
+        "content": "Used by buttons set to the Accent style, such as Install app."
+      },
+      {
+        "type": "header",
         "content": "t:names.pills"
       },
       {
@@ -1456,6 +1600,385 @@
         "step": 1,
         "unit": "px",
         "default": 40
+      }
+    ]
+  },
+  {
+    "name": "Pills and highlight badge",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Pill colors come from each section's color scheme."
+      },
+      {
+        "type": "header",
+        "content": "Pills"
+      },
+      {
+        "type": "range",
+        "id": "pill_height",
+        "label": "Height",
+        "min": 24,
+        "max": 56,
+        "step": 1,
+        "default": 36,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "pill_padding_inline",
+        "label": "Horizontal padding",
+        "min": 6,
+        "max": 40,
+        "step": 1,
+        "default": 15,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "pill_font_size",
+        "label": "Text size",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "default": 14,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "pill_border_width",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "default": 1,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "pill_gap",
+        "label": "Gap between pills",
+        "min": 4,
+        "max": 32,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "color",
+        "id": "pill_more_background",
+        "label": "\"More\" pill background",
+        "default": "#E8EFC4"
+      },
+      {
+        "type": "color",
+        "id": "pill_more_text",
+        "label": "\"More\" pill text",
+        "default": "#414C15"
+      },
+      {
+        "type": "header",
+        "content": "Highlight badge"
+      },
+      {
+        "type": "paragraph",
+        "content": "The small badge above a heading, such as \"Built for Shopify\"."
+      },
+      {
+        "type": "color",
+        "id": "highlight_badge_background",
+        "label": "Background",
+        "default": "#D1E9FF",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "highlight_badge_text",
+        "label": "Text",
+        "default": "#303030"
+      },
+      {
+        "type": "range",
+        "id": "highlight_badge_radius",
+        "label": "t:settings.border_radius",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "default": 50,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "highlight_badge_padding_block",
+        "label": "Vertical padding",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "highlight_badge_padding_inline",
+        "label": "Horizontal padding",
+        "min": 4,
+        "max": 32,
+        "step": 1,
+        "default": 15,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "highlight_badge_font_size",
+        "label": "Text size",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "default": 14,
+        "unit": "px"
+      },
+      {
+        "type": "select",
+        "id": "highlight_badge_font",
+        "label": "Font",
+        "default": "accent",
+        "options": [
+          {
+            "value": "body",
+            "label": "Body"
+          },
+          {
+            "value": "subheading",
+            "label": "Subheading"
+          },
+          {
+            "value": "heading",
+            "label": "Heading"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cards",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Style of demo cards (testimonials, steps, product types). Card colors come from the color scheme."
+      },
+      {
+        "type": "range",
+        "id": "zp_card_radius",
+        "label": "t:settings.border_radius",
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "zp_card_border_width",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "default": 1,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "zp_card_padding_block",
+        "label": "Vertical padding",
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "default": 32,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "zp_card_padding_inline",
+        "label": "Horizontal padding",
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "default": 22,
+        "unit": "px"
+      },
+      {
+        "type": "select",
+        "id": "zp_card_shadow",
+        "label": "Shadow",
+        "default": "soft",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "soft",
+            "label": "Soft"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "strong",
+            "label": "Strong"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "zp_card_shadow_color",
+        "label": "Shadow color",
+        "default": "#000000"
+      },
+      {
+        "type": "range",
+        "id": "zp_card_shadow_opacity",
+        "label": "Shadow opacity",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "default": 8,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "zp_card_image_radius",
+        "label": "Image corner radius",
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Decorations",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Background ornaments behind the hero and call-to-action sections. Each section can turn them off."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_decorations",
+        "label": "Show decorations",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "decoration_ornament_color",
+        "label": "Gear ornament color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "range",
+        "id": "decoration_ornament_opacity",
+        "label": "Gear ornament opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 45,
+        "unit": "%"
+      },
+      {
+        "type": "color",
+        "id": "decoration_dots_color",
+        "label": "Dot grid color",
+        "default": "#9FB7BC"
+      },
+      {
+        "type": "range",
+        "id": "decoration_dots_opacity",
+        "label": "Dot grid opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 35,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "decoration_dots_spacing",
+        "label": "Dot grid spacing",
+        "min": 12,
+        "max": 64,
+        "step": 2,
+        "default": 32,
+        "unit": "px"
+      },
+      {
+        "type": "color",
+        "id": "decoration_blob_color_1",
+        "label": "Glow color 1",
+        "default": "#C9ECE3"
+      },
+      {
+        "type": "color",
+        "id": "decoration_blob_color_2",
+        "label": "Glow color 2",
+        "default": "#E4EFC8"
+      },
+      {
+        "type": "range",
+        "id": "decoration_blob_blur",
+        "label": "Glow softness",
+        "min": 20,
+        "max": 200,
+        "step": 10,
+        "default": 120,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "decoration_blob_opacity",
+        "label": "Glow opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "Demo store links",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Default links for the trial and install buttons. A button with no link of its own can be set to use one of these."
+      },
+      {
+        "type": "text",
+        "id": "trial_label",
+        "label": "Trial button label",
+        "default": "Start 15 day free trial"
+      },
+      {
+        "type": "url",
+        "id": "trial_url",
+        "label": "Trial link"
+      },
+      {
+        "type": "text",
+        "id": "install_label",
+        "label": "Install button label",
+        "default": "Install app"
+      },
+      {
+        "type": "url",
+        "id": "install_url",
+        "label": "Install link"
       }
     ]
   },
@@ -1809,6 +2332,66 @@
         "default": "{{ settings.color_palette.foreground }}",
         "alpha": true,
         "visible_if": "{{ settings.popover_drop_shadow == true }}"
+      },
+      {
+        "type": "header",
+        "content": "Zepto: Search modal"
+      },
+      {
+        "type": "range",
+        "id": "search_modal_width",
+        "label": "Width",
+        "min": 400,
+        "max": 1200,
+        "step": 10,
+        "unit": "px",
+        "default": 740
+      },
+      {
+        "type": "range",
+        "id": "search_modal_top",
+        "label": "Distance from top",
+        "min": 0,
+        "max": 400,
+        "step": 4,
+        "unit": "px",
+        "default": 200
+      },
+      {
+        "type": "range",
+        "id": "search_modal_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "color",
+        "id": "search_backdrop_color",
+        "label": "Page overlay color",
+        "default": "#DCE3E5"
+      },
+      {
+        "type": "range",
+        "id": "search_backdrop_opacity",
+        "label": "Page overlay opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 60
+      },
+      {
+        "type": "range",
+        "id": "search_backdrop_blur",
+        "label": "Page blur",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 8
       }
     ]
   },
@@ -1941,6 +2524,66 @@
           }
         ],
         "default": "default"
+      },
+      {
+        "type": "header",
+        "content": "Zepto: Search box"
+      },
+      {
+        "type": "text",
+        "id": "search_placeholder",
+        "label": "Placeholder text",
+        "default": "Search products, types & styles"
+      },
+      {
+        "type": "select",
+        "id": "search_results_layout",
+        "label": "Product results",
+        "default": "list",
+        "options": [
+          {
+            "value": "list",
+            "label": "List with small image"
+          },
+          {
+            "value": "grid",
+            "label": "Grid"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "search_thumb_size",
+        "label": "List image size",
+        "min": 32,
+        "max": 96,
+        "step": 2,
+        "unit": "px",
+        "default": 46,
+        "visible_if": "{{ settings.search_results_layout == 'list' }}"
+      },
+      {
+        "type": "range",
+        "id": "search_thumb_radius",
+        "label": "List image corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 4,
+        "visible_if": "{{ settings.search_results_layout == 'list' }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "search_show_price",
+        "label": "Show prices in results",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "search_show_queries",
+        "label": "Show suggested searches",
+        "default": false
       }
     ]
   },

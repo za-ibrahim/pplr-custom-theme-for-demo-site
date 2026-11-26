@@ -1,0 +1,17 @@
+{%- doc -%}
+  Zepto demo theme: star rating (supports half stars). Colors and size come from the section
+  (--zp-star-color, --zp-star-empty, --zp-star-size).
+
+  @param {number} rating - 0 to 5.
+{%- enddoc -%}
+{%- liquid
+  assign zp_rating = rating | default: 0 | times: 1.0
+  assign zp_pct = zp_rating | divided_by: 5.0 | times: 100
+-%}
+{%- capture zp_star_row -%}
+  {%- for i in (1..5) -%}<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7L10 1.8Z"/></svg>{%- endfor -%}
+{%- endcapture -%}
+<span class="zp-stars" role="img" aria-label="{{ zp_rating }} / 5">
+  <span class="zp-stars__empty">{{ zp_star_row }}</span>
+  <span class="zp-stars__full" style="width: {{ zp_pct }}%;">{{ zp_star_row }}</span>
+</span>

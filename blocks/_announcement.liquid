@@ -29,6 +29,14 @@
   >
     <p class="announcement-bar__text">
       {{ block.settings.text }}
+      {%- if block_settings.link_label != blank %}
+        <span
+          class="zp-announcement__cta zp-announcement__cta--{{ block_settings.link_label_mobile }}"
+          style="--zp-cta-weight: {{ block_settings.link_label_weight }};{% if block_settings.link_label_color != blank %} --zp-cta-color: {{ block_settings.link_label_color }};{% endif %}"
+        >
+          {{- block_settings.link_label -}}
+        </span>
+      {%- endif %}
     </p>
 
     {% if block_settings.link != blank %}
@@ -59,6 +67,61 @@
       "type": "url",
       "id": "link",
       "label": "t:settings.link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "See whats new",
+      "info": "Shown after the text. The whole announcement is clickable when a link is set."
+    },
+    {
+      "type": "select",
+      "id": "link_label_weight",
+      "label": "Link label weight",
+      "default": "600",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "visible_if": "{{ block.settings.link_label != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "link_label_color",
+      "label": "Link label color",
+      "visible_if": "{{ block.settings.link_label != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "link_label_mobile",
+      "label": "Link label on mobile",
+      "default": "below",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Same line"
+        },
+        {
+          "value": "below",
+          "label": "Own line"
+        }
+      ],
+      "visible_if": "{{ block.settings.link_label != blank }}"
     },
     {
       "type": "header",

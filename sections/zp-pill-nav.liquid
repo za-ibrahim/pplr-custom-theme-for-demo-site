@@ -1,0 +1,471 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_boxed = false
+  if s.container == 'boxed'
+    assign zp_boxed = true
+  endif
+  assign zp_scheme_class = 'color-' | append: s.color_scheme.id
+  capture zp_bg
+    case s.background_style
+      when 'color'
+        echo s.background_color
+      when 'gradient_1'
+        echo 'var(--zp-gradient-1)'
+      when 'gradient_2'
+        echo 'var(--zp-gradient-2)'
+      when 'gradient_3'
+        echo 'var(--zp-gradient-3)'
+      when 'image'
+        echo 'transparent'
+    endcase
+  endcapture
+  assign zp_bg = zp_bg | strip
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-spacing-top: {{ s.padding_top }}px;
+    --zp-spacing-bottom: {{ s.padding_bottom }}px;
+    --zp-spacing-top-mobile: {{ s.padding_top_mobile }}px;
+    --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
+    --zp-radius: {{ s.container_radius }}px;
+    --zp-padding: {{ s.container_padding }}px;
+    --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+  }
+
+  #shopify-section-{{ section.id }} .zp-surface,
+  #shopify-section-{{ section.id }} .zp-colors {
+    {%- if zp_bg != blank %}
+      --zp-scheme-background: {{ zp_bg }};
+    {%- endif %}
+    {%- if s.heading_color != blank %}
+      --color-heading: {{ s.heading_color }};
+    {%- endif %}
+    {%- if s.text_color != blank %}
+      --color: {{ s.text_color }};
+      --color-foreground: {{ s.text_color }};
+      --color-foreground-rgb: {{ s.text_color.rgb }};
+    {%- endif %}
+  }
+{% endstyle %}
+<div class="section-background{% unless zp_boxed %} zp-surface zp-scheme {{ zp_scheme_class }}{% endunless %}"></div>
+<div
+  class="section section--page-width zp-section zp-pill-nav{% if s.hide_mobile %} zp-hide-mobile{% endif %}{% if s.hide_desktop %} zp-hide-desktop{% endif %}"
+>
+  <div class="zp-container zp-colors {{ zp_scheme_class }}{% if zp_boxed %} zp-container--boxed zp-surface zp-scheme{% else %} zp-container--full{% endif %}">
+    {%- if s.background_style == 'image' and s.background_image != blank -%}
+      <div class="zp-bg-image" style="--zp-overlay: {{ s.background_overlay | divided_by: 100.0 }};">
+        {{ s.background_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400' }}
+      </div>
+    {%- endif -%}
+    {%- if s.show_decorations -%}
+      {% render 'zp-decorations', layout: s.decoration_layout %}
+    {%- endif -%}
+
+    {%- liquid
+      assign zp_links = blank
+      if s.source == 'menu' and s.menu != blank
+        assign zp_links = s.menu.links
+        if s.parent_title != blank
+          for top in s.menu.links
+            assign top_title = top.title | downcase | strip
+            assign wanted = s.parent_title | downcase | strip
+            if top_title == wanted and top.links.size > 0
+              assign zp_links = top.links
+              break
+            endif
+          endfor
+        endif
+      endif
+      assign zp_current = request.path
+      assign zp_count = 0
+    -%}
+    <nav class="zp-pill-nav zp-pill-nav--{{ s.alignment }} zp-pill-nav--mobile-{{ s.mobile_layout }}" aria-label="{{ s.aria_label | escape }}">
+      <ul class="zp-pills list-unstyled" role="list" style="--zp-pill-max: {{ s.max_visible }};">
+        {%- if s.show_all -%}
+          {%- assign zp_count = zp_count | plus: 1 -%}
+          <li class="zp-pills__item">
+            <a href="{{ s.all_link | default: routes.all_products_collection_url }}" class="zp-pill{% if zp_current == routes.all_products_collection_url or zp_current == s.all_link %} is-active{% endif %}"{% if zp_current == routes.all_products_collection_url %} aria-current="page"{% endif %}>{{ s.all_label }}</a>
+          </li>
+        {%- endif -%}
+        {%- if s.source == 'menu' -%}
+          {%- for link in zp_links -%}
+            {%- assign zp_count = zp_count | plus: 1 -%}
+            <li class="zp-pills__item{% if zp_count > s.max_visible %} zp-pills__item--extra{% endif %}">
+              <a href="{{ link.url }}" class="zp-pill{% if link.active or link.current or link.url == zp_current %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for c in s.collections -%}
+            {%- assign zp_count = zp_count | plus: 1 -%}
+            <li class="zp-pills__item{% if zp_count > s.max_visible %} zp-pills__item--extra{% endif %}">
+              <a href="{{ c.url }}" class="zp-pill{% if c.url == zp_current or collection.id == c.id %} is-active{% endif %}"{% if collection.id == c.id %} aria-current="page"{% endif %}>{{ c.title }}</a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+        {%- assign zp_hidden = zp_count | minus: s.max_visible -%}
+        {%- if zp_hidden > 0 -%}
+          <li class="zp-pills__item zp-pills__item--more">
+            <button
+              type="button"
+              class="zp-pill zp-pill--more"
+              onclick="this.closest('.zp-pills').classList.add('is-expanded'); this.parentElement.remove();"
+            >
+              {{ s.more_label | replace: '[count]', zp_hidden }}
+            </button>
+          </li>
+        {%- endif -%}
+        {%- if request.design_mode and zp_count == 0 -%}
+          <li class="zp-pills__item"><span class="zp-pill">Choose a menu or collections in this section's settings</span></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Pill navigation",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Pills come from",
+      "default": "menu",
+      "options": [
+        {
+          "value": "menu",
+          "label": "A navigation menu"
+        },
+        {
+          "value": "collections",
+          "label": "A list of collections"
+        }
+      ]
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "parent_title",
+      "label": "Use the sub-links of this menu item",
+      "default": "Product examples",
+      "info": "Leave empty to use the menu's top-level links.",
+      "visible_if": "{{ section.settings.source == 'menu' }}"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "info": "Used when pills come from a list of collections."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all",
+      "label": "Show an \"All\" pill first",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "\"All\" label",
+      "default": "All",
+      "visible_if": "{{ section.settings.show_all }}"
+    },
+    {
+      "type": "url",
+      "id": "all_link",
+      "label": "\"All\" link",
+      "info": "Leave empty to link to all products.",
+      "visible_if": "{{ section.settings.show_all }}"
+    },
+    {
+      "type": "range",
+      "id": "max_visible",
+      "label": "Pills shown before \"more\"",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "\"More\" label",
+      "default": "+ [count] more",
+      "info": "[count] shows the number of hidden pills."
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessible name",
+      "default": "Product types"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile",
+      "default": "scroll",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Scroll sideways"
+        },
+        {
+          "value": "wrap",
+          "label": "Wrap onto new lines"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "default": "scheme",
+      "options": [
+        {
+          "value": "scheme",
+          "label": "From color scheme"
+        },
+        {
+          "value": "color",
+          "label": "Custom color"
+        },
+        {
+          "value": "gradient_1",
+          "label": "Brand gradient 1"
+        },
+        {
+          "value": "gradient_2",
+          "label": "Brand gradient 2"
+        },
+        {
+          "value": "gradient_3",
+          "label": "Brand gradient 3"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "visible_if": "{{ section.settings.background_style == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 0,
+      "unit": "%",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color override"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color override"
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "full",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Boxed card"
+        },
+        {
+          "value": "full",
+          "label": "Full width background"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "label": "Inner padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding_mobile",
+      "label": "Inner padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show decorations",
+      "default": false,
+      "info": "Glows, dot grid and gear ornament. Styled in Theme settings > Decorations."
+    },
+    {
+      "type": "select",
+      "id": "decoration_layout",
+      "label": "Decoration placement",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "cta",
+          "label": "Call to action"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pill navigation",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

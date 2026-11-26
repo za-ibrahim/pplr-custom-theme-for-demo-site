@@ -1,0 +1,1143 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_boxed = false
+  if s.container == 'boxed'
+    assign zp_boxed = true
+  endif
+  assign zp_scheme_class = 'color-' | append: s.color_scheme.id
+  capture zp_bg
+    case s.background_style
+      when 'color'
+        echo s.background_color
+      when 'gradient_1'
+        echo 'var(--zp-gradient-1)'
+      when 'gradient_2'
+        echo 'var(--zp-gradient-2)'
+      when 'gradient_3'
+        echo 'var(--zp-gradient-3)'
+      when 'image'
+        echo 'transparent'
+    endcase
+  endcapture
+  assign zp_bg = zp_bg | strip
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-spacing-top: {{ s.padding_top }}px;
+    --zp-spacing-bottom: {{ s.padding_bottom }}px;
+    --zp-spacing-top-mobile: {{ s.padding_top_mobile }}px;
+    --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
+    --zp-radius: {{ s.container_radius }}px;
+    --zp-padding: {{ s.container_padding }}px;
+    --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+  }
+
+  #shopify-section-{{ section.id }} .zp-surface,
+  #shopify-section-{{ section.id }} .zp-colors {
+    {%- if zp_bg != blank %}
+      --zp-scheme-background: {{ zp_bg }};
+    {%- endif %}
+    {%- if s.heading_color != blank %}
+      --color-heading: {{ s.heading_color }};
+    {%- endif %}
+    {%- if s.text_color != blank %}
+      --color: {{ s.text_color }};
+      --color-foreground: {{ s.text_color }};
+      --color-foreground-rgb: {{ s.text_color.rgb }};
+    {%- endif %}
+  }
+{% endstyle %}
+<div class="section-background{% unless zp_boxed %} zp-surface zp-scheme {{ zp_scheme_class }}{% endunless %}"></div>
+<div
+  class="section section--page-width zp-section zp-split-banner{% if s.hide_mobile %} zp-hide-mobile{% endif %}{% if s.hide_desktop %} zp-hide-desktop{% endif %}"
+>
+  <div class="zp-container zp-colors {{ zp_scheme_class }}{% if zp_boxed %} zp-container--boxed zp-surface zp-scheme{% else %} zp-container--full{% endif %}">
+    {%- if s.background_style == 'image' and s.background_image != blank -%}
+      <div class="zp-bg-image" style="--zp-overlay: {{ s.background_overlay | divided_by: 100.0 }};">
+        {{ s.background_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400' }}
+      </div>
+    {%- endif -%}
+    {%- if s.show_decorations -%}
+      {% render 'zp-decorations', layout: s.decoration_layout %}
+    {%- endif -%}
+
+    <div
+      class="zp-split zp-split--media-{{ s.media_position }} zp-split--valign-{{ s.vertical_alignment }} zp-split--mobile-{{ s.mobile_order }}"
+      style="
+        --zp-split-content-width: {{ s.content_width }}%;
+        --zp-split-gap: {{ s.gap }}px;
+        --zp-split-gap-mobile: {{ s.gap_mobile }}px;
+        --zp-split-min-height: {{ s.min_height }}px;
+        --zp-split-align: {{ s.text_alignment }};
+        --zp-split-align-mobile: {{ s.text_alignment_mobile }};
+        --zp-content-max: {{ s.content_max_width }}px;
+        --zp-content-gap: {{ s.content_gap }}px;
+      "
+    >
+      <div class="zp-split__content">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'badge' -%}
+              <span
+                class="zp-badge"
+                style="--zp-badge-icon: {{ block.settings.icon_color }};{% if block.settings.background_color != blank %} --zp-badge-background: {{ block.settings.background_color }};{% endif %}{% if block.settings.text_color != blank %} --zp-badge-text: {{ block.settings.text_color }};{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.icon_image != blank -%}
+                  {{ block.settings.icon_image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy' }}
+                {%- elsif block.settings.icon != 'none' -%}
+                  {%- render 'zp-icon', icon: block.settings.icon -%}
+                {%- endif -%}
+                <span>{{ block.settings.text }}</span>
+              </span>
+            {%- when 'heading' -%}
+              <div
+                class="zp-split__heading {{ block.settings.size }}"
+                style="--zp-block-max-width: {{ block.settings.max_width }}px;"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.heading }}
+              </div>
+            {%- when 'text' -%}
+              <div
+                class="zp-split__text rte"
+                style="--zp-block-max-width: {{ block.settings.max_width }}px;{% if block.settings.font_size > 0 %} --zp-text-size: {{ block.settings.font_size }}px;{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.text }}
+              </div>
+            {%- when 'button' -%}
+              <div class="zp-split__buttons">
+                {%- liquid
+  assign zp_label = block.settings.label
+  assign zp_link = block.settings.link
+  case block.settings.link_source
+    when 'trial'
+      assign zp_label = zp_label | default: settings.trial_label
+      assign zp_link = zp_link | default: settings.trial_url
+    when 'install'
+      assign zp_label = zp_label | default: settings.install_label
+      assign zp_link = zp_link | default: settings.install_url
+  endcase
+-%}
+{%- if zp_label != blank -%}
+  <a
+    class="{{ block.settings.style_class }} zp-button{% if block.settings.icon != 'none' %} zp-button-icon{% endif %}{% if block.settings.full_width_mobile %} zp-button--full-mobile{% endif %}"
+    {% if zp_link != blank %}href="{{ zp_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+    {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.icon == 'shopify' or block.settings.icon == 'upload' -%}
+      {%- render 'zp-icon', icon: block.settings.icon -%}
+    {%- endif -%}
+    <span>{{ zp_label }}</span>
+    {%- if block.settings.icon == 'arrow' -%}
+      {%- render 'zp-icon', icon: 'arrow' -%}
+    {%- endif -%}
+  </a>
+{%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if s.media_type != 'none' -%}
+        <div class="zp-split__media" style="--zp-media-max: {{ s.media_max_width }}%; --zp-media-justify: {{ s.media_alignment }};">
+          {%- if s.media_type == 'image' -%}
+            {%- if s.image != blank -%}
+              {%- if s.image_mobile != blank -%}
+                <div class="zp-split__image zp-hide-mobile">
+                  {{ s.image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 55vw, 100vw', widths: '600, 900, 1200, 1600, 2000' }}
+                </div>
+                <div class="zp-split__image zp-hide-desktop">
+                  {{ s.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '100vw', widths: '400, 600, 900, 1200' }}
+                </div>
+              {%- else -%}
+                <div class="zp-split__image">
+                  {{ s.image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 55vw, 100vw', widths: '600, 900, 1200, 1600, 2000' }}
+                </div>
+              {%- endif -%}
+            {%- else -%}
+              <div class="zp-split__image zp-split__image--placeholder">
+                {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <div
+              class="zp-layers{% if s.layer_animation != 'none' %} zp-layers--animate zp-layers--{{ s.layer_animation }}{% endif %}"
+              style="--zp-layers-ratio: {{ s.layers_height }}; --zp-layers-ref: {{ s.layers_reference_width }}; --zp-layers-duration: {{ s.layer_animation_duration }}ms;"
+            >
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'layer' -%}
+                  <div
+                    class="zp-layer zp-layer--shadow-{{ block.settings.shadow }}{% if block.settings.hide_mobile %} zp-hide-mobile{% endif %}"
+                    style="
+                      --x: {{ block.settings.x }}%;
+                      --y: {{ block.settings.y }}%;
+                      --w: {{ block.settings.width }}%;
+                      --r: {{ block.settings.rotation }}deg;
+                      --z: {{ block.settings.z_index }};
+                      --b: {{ block.settings.border_width }};
+                      --bc: {{ block.settings.border_color }};
+                      --rad: {{ block.settings.radius }};
+                      --delay: {{ block.settings.animation_delay }}ms;
+                      {% if block.settings.aspect_ratio > 0 %}--ar: {{ block.settings.aspect_ratio | divided_by: 100.0 }};{% endif %}
+                    "
+                    {{ block.shopify_attributes }}
+                  >
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 30vw, 60vw', widths: '300, 500, 800, 1200', alt: block.settings.image.alt }}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Split banner",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media position (desktop)",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Text column width",
+      "min": 30,
+      "max": 70,
+      "step": 1,
+      "default": 48,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Text max width",
+      "min": 320,
+      "max": 1000,
+      "step": 10,
+      "default": 720,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Space between text blocks",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between columns (desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap between text and media (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "end",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (desktop)",
+      "min": 0,
+      "max": 900,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment (desktop)",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_mobile",
+      "label": "Text alignment (mobile)",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_order",
+      "label": "Mobile order",
+      "default": "content-first",
+      "options": [
+        {
+          "value": "content-first",
+          "label": "Text first"
+        },
+        {
+          "value": "media-first",
+          "label": "Media first"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media",
+      "default": "layers",
+      "options": [
+        {
+          "value": "layers",
+          "label": "Layered images (use Layer blocks)"
+        },
+        {
+          "value": "image",
+          "label": "Single image"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "visible_if": "{{ section.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image (optional)",
+      "visible_if": "{{ section.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "range",
+      "id": "media_max_width",
+      "label": "Media max width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "select",
+      "id": "media_alignment",
+      "label": "Media alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "layers_height",
+      "label": "Layer area height (% of its width)",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "default": 64,
+      "unit": "%",
+      "visible_if": "{{ section.settings.media_type == 'layers' }}"
+    },
+    {
+      "type": "range",
+      "id": "layers_reference_width",
+      "label": "Layer design width",
+      "min": 300,
+      "max": 1300,
+      "step": 10,
+      "default": 800,
+      "unit": "px",
+      "visible_if": "{{ section.settings.media_type == 'layers' }}",
+      "info": "Width the layer borders, corners and shadows were designed at. They scale from this width."
+    },
+    {
+      "type": "select",
+      "id": "layer_animation",
+      "label": "Layer animation",
+      "default": "float-in",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "float-in",
+          "label": "Float in"
+        },
+        {
+          "value": "fade-in",
+          "label": "Fade in"
+        },
+        {
+          "value": "float-loop",
+          "label": "Gentle float"
+        }
+      ],
+      "visible_if": "{{ section.settings.media_type == 'layers' }}"
+    },
+    {
+      "type": "range",
+      "id": "layer_animation_duration",
+      "label": "Animation duration",
+      "min": 200,
+      "max": 3000,
+      "step": 100,
+      "default": 900,
+      "unit": "ms",
+      "visible_if": "{{ section.settings.media_type == 'layers' and section.settings.layer_animation != 'none' }}"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "default": "scheme",
+      "options": [
+        {
+          "value": "scheme",
+          "label": "From color scheme"
+        },
+        {
+          "value": "color",
+          "label": "Custom color"
+        },
+        {
+          "value": "gradient_1",
+          "label": "Brand gradient 1"
+        },
+        {
+          "value": "gradient_2",
+          "label": "Brand gradient 2"
+        },
+        {
+          "value": "gradient_3",
+          "label": "Brand gradient 3"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "visible_if": "{{ section.settings.background_style == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 0,
+      "unit": "%",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color override"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color override"
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "boxed",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Boxed card"
+        },
+        {
+          "value": "full",
+          "label": "Full width background"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "label": "Inner padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding_mobile",
+      "label": "Inner padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 18,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show decorations",
+      "default": true,
+      "info": "Glows, dot grid and gear ornament. Styled in Theme settings > Decorations."
+    },
+    {
+      "type": "select",
+      "id": "decoration_layout",
+      "label": "Decoration placement",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "cta",
+          "label": "Call to action"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Built for Shopify"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "diamond",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Custom icon image",
+          "info": "Replaces the icon above."
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon color",
+          "default": "#2E8BF0"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background override"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text override"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<h1>Personalize your product made simple and easy</h1>",
+          "info": "Italic words use the color scheme's highlight color."
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "default": "h1",
+          "options": [
+            {
+              "value": "h1",
+              "label": "Heading 1"
+            },
+            {
+              "value": "h2",
+              "label": "Heading 2"
+            },
+            {
+              "value": "h3",
+              "label": "Heading 3"
+            },
+            {
+              "value": "h4",
+              "label": "Heading 4"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "label": "Max width",
+          "min": 200,
+          "max": 1200,
+          "step": 10,
+          "default": 720,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Browse real products built with Zepto Product Personalizer. Names, photos, monograms and swatches, previewed live on the product before your shopper adds it to cart.</p>"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Custom text size",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "default": 0,
+          "unit": "px",
+          "info": "0 uses the body text size."
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "label": "Max width",
+          "min": 200,
+          "max": 1200,
+          "step": 10,
+          "default": 600,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "link_source",
+          "label": "Button link",
+          "default": "trial",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Custom"
+            },
+            {
+              "value": "trial",
+              "label": "Trial (Theme settings)"
+            },
+            {
+              "value": "install",
+              "label": "Install (Theme settings)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Start free trial",
+          "info": "Trial and Install buttons use the label from Theme settings when this is empty."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open in new tab",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "style_class",
+          "label": "Style",
+          "default": "button",
+          "options": [
+            {
+              "value": "button",
+              "label": "Primary"
+            },
+            {
+              "value": "button-secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "button-tertiary",
+              "label": "Dark"
+            },
+            {
+              "value": "button-accent",
+              "label": "Accent"
+            },
+            {
+              "value": "zp-text-link",
+              "label": "Text link"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "arrow",
+              "label": "Arrow after text"
+            },
+            {
+              "value": "shopify",
+              "label": "Shopping bag before text"
+            },
+            {
+              "value": "upload",
+              "label": "Upload before text"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width_mobile",
+          "label": "Full width on mobile",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "layer",
+      "name": "Layer image",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Layers are positioned inside the media area. 0% / 0% is its top-left corner."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Left position",
+          "min": -10,
+          "max": 90,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Top position",
+          "min": -10,
+          "max": 90,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Width",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "default": 40,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "aspect_ratio",
+          "label": "Crop to height (% of width)",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "default": 0,
+          "unit": "%",
+          "info": "0 keeps the image shape."
+        },
+        {
+          "type": "range",
+          "id": "rotation",
+          "label": "Rotation",
+          "min": -45,
+          "max": 45,
+          "step": 1,
+          "default": 0,
+          "unit": "deg"
+        },
+        {
+          "type": "range",
+          "id": "z_index",
+          "label": "Stack order",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "border_width",
+          "label": "Border thickness (at design width)",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "range",
+          "id": "radius",
+          "label": "Corner radius (at design width)",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "shadow",
+          "label": "Shadow",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "card",
+              "label": "Card shadow"
+            },
+            {
+              "value": "drop",
+              "label": "Shadow around the image shape"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "animation_delay",
+          "label": "Animation delay",
+          "min": 0,
+          "max": 2000,
+          "step": 50,
+          "default": 0,
+          "unit": "ms"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_mobile",
+          "label": "Hide on mobile",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Hero: split banner",
+      "category": "Zepto demo",
+      "blocks": {
+        "badge": {
+          "type": "badge"
+        },
+        "heading": {
+          "type": "heading"
+        },
+        "text": {
+          "type": "text"
+        },
+        "button": {
+          "type": "button"
+        }
+      },
+      "block_order": ["badge", "heading", "text", "button"]
+    },
+    {
+      "name": "Call to action: split banner",
+      "category": "Zepto demo",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "decoration_layout": "cta",
+        "padding_top": 60,
+        "padding_bottom": 60
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Try it on your own store</h2>",
+            "size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Set up your first personalized product today. Free for 14 days, cancel anytime from Shopify.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "link_source": "install",
+            "label": "Install from shopify store",
+            "icon": "shopify"
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"]
+    }
+  ]
+}
+{% endschema %}

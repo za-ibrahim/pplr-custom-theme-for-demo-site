@@ -1,0 +1,752 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_boxed = false
+  if s.container == 'boxed'
+    assign zp_boxed = true
+  endif
+  assign zp_scheme_class = 'color-' | append: s.color_scheme.id
+  capture zp_bg
+    case s.background_style
+      when 'color'
+        echo s.background_color
+      when 'gradient_1'
+        echo 'var(--zp-gradient-1)'
+      when 'gradient_2'
+        echo 'var(--zp-gradient-2)'
+      when 'gradient_3'
+        echo 'var(--zp-gradient-3)'
+      when 'image'
+        echo 'transparent'
+    endcase
+  endcapture
+  assign zp_bg = zp_bg | strip
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-spacing-top: {{ s.padding_top }}px;
+    --zp-spacing-bottom: {{ s.padding_bottom }}px;
+    --zp-spacing-top-mobile: {{ s.padding_top_mobile }}px;
+    --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
+    --zp-radius: {{ s.container_radius }}px;
+    --zp-padding: {{ s.container_padding }}px;
+    --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+  }
+
+  #shopify-section-{{ section.id }} .zp-surface,
+  #shopify-section-{{ section.id }} .zp-colors {
+    {%- if zp_bg != blank %}
+      --zp-scheme-background: {{ zp_bg }};
+    {%- endif %}
+    {%- if s.heading_color != blank %}
+      --color-heading: {{ s.heading_color }};
+    {%- endif %}
+    {%- if s.text_color != blank %}
+      --color: {{ s.text_color }};
+      --color-foreground: {{ s.text_color }};
+      --color-foreground-rgb: {{ s.text_color.rgb }};
+    {%- endif %}
+  }
+{% endstyle %}
+<div class="section-background{% unless zp_boxed %} zp-surface zp-scheme {{ zp_scheme_class }}{% endunless %}"></div>
+<div
+  class="section section--page-width zp-section zp-collection-grid{% if s.hide_mobile %} zp-hide-mobile{% endif %}{% if s.hide_desktop %} zp-hide-desktop{% endif %}"
+>
+  <div class="zp-container zp-colors {{ zp_scheme_class }}{% if zp_boxed %} zp-container--boxed zp-surface zp-scheme{% else %} zp-container--full{% endif %}">
+    {%- if s.background_style == 'image' and s.background_image != blank -%}
+      <div class="zp-bg-image" style="--zp-overlay: {{ s.background_overlay | divided_by: 100.0 }};">
+        {{ s.background_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400' }}
+      </div>
+    {%- endif -%}
+    {%- if s.show_decorations -%}
+      {% render 'zp-decorations', layout: s.decoration_layout %}
+    {%- endif -%}
+
+    {%- if s.heading != blank -%}
+      <div
+        class="zp-heading-row zp-heading-row--{{ s.heading_alignment }} zp-heading-row--mobile-{{ s.heading_alignment_mobile }}"
+        style="--zp-heading-gap: {{ s.heading_gap }}px; --zp-heading-gap-mobile: {{ s.heading_gap_mobile }}px;"
+      >
+        <div class="zp-heading-row__title {{ s.heading_size }}">{{ s.heading }}</div>
+        
+      </div>
+    {%- endif -%}
+
+    <div
+      class="zp-grid zp-type-grid"
+      style="
+        --zp-cols: {{ s.columns }};
+        --zp-cols-tablet: {{ s.columns_tablet }};
+        --zp-cols-mobile: {{ s.columns_mobile }};
+        --zp-col-gap: {{ s.column_gap }}px;
+        --zp-row-gap: {{ s.row_gap }}px;
+        --zp-col-gap-mobile: {{ s.column_gap_mobile }}px;
+        --zp-row-gap-mobile: {{ s.row_gap_mobile }}px;
+        --zp-img-ratio: {% if s.image_ratio == 'adapt' %}auto{% else %}{{ s.image_ratio }}{% endif %};
+        --zp-img-radius: {{ s.image_radius }}px;
+        --zp-img-border: {{ s.image_border }}px;
+        --zp-title-size: {{ s.title_size }}px;
+        --zp-title-size-mobile: {{ s.title_size_mobile }}px;
+        --zp-subtitle-size: {{ s.subtitle_size }}px;
+        --zp-card-text-gap: {{ s.card_text_gap }}px;
+        --zp-arrow-size: {{ s.arrow_size }}px;
+        --zp-arrow-bg: {{ s.arrow_background }};
+        --zp-arrow-icon: {{ s.arrow_icon_color }};
+        --zp-arrow-border: {{ s.arrow_border_color }};
+        --zp-arrow-bg-hover: {{ s.arrow_hover_background }};
+        --zp-arrow-icon-hover: {{ s.arrow_hover_icon_color }};
+      "
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign card_title = block.settings.title | default: c.title
+          assign card_subtitle = block.settings.subtitle
+          if card_subtitle == blank and c != blank
+            assign card_subtitle = c.description | strip_html | truncatewords: 6
+          endif
+          assign card_link = block.settings.link | default: c.url
+          assign card_image = block.settings.image | default: c.featured_image
+        -%}
+        <div class="zp-type-card" {{ block.shopify_attributes }}>
+          {%- if card_link != blank -%}<a class="zp-type-card__link" href="{{ card_link }}" aria-label="{{ card_title | escape }}"></a>{%- endif -%}
+          <div class="zp-type-card__media">
+            {%- if card_image != blank -%}
+              {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: card_title }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'zp-placeholder' }}
+            {%- endif -%}
+          </div>
+          <div class="zp-type-card__info">
+            <div class="zp-type-card__text">
+              {%- if card_title != blank -%}<p class="zp-type-card__title">{{ card_title }}</p>{%- endif -%}
+              {%- if card_subtitle != blank -%}<p class="zp-type-card__subtitle">{{ card_subtitle }}</p>{%- endif -%}
+            </div>
+            {%- if s.show_arrow != 'never' -%}
+              <span class="zp-arrow zp-arrow--{{ s.arrow_style }}{% if s.show_arrow == 'desktop' %} zp-hide-mobile{% endif %}" aria-hidden="true">
+                {%- render 'zp-icon', icon: 'arrow' -%}
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection cards grid",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<h2>Popular product types</h2>",
+      "info": "Italic words use the color scheme's highlight color."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment (desktop)",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_mobile",
+      "label": "Heading alignment (mobile)",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_gap",
+      "label": "Space below heading (desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_gap_mobile",
+      "label": "Space below heading (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap (desktop)",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Row gap (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "column_gap_mobile",
+      "label": "Column gap (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "row_gap_mobile",
+      "label": "Row gap (mobile)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "default": "1.333",
+      "options": [
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1.333",
+          "label": "Landscape"
+        },
+        {
+          "value": "1.778",
+          "label": "Wide"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_border",
+      "label": "Image border",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size (desktop)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title size (mobile)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_text_gap",
+      "label": "Space between image and text",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Arrow button"
+    },
+    {
+      "type": "select",
+      "id": "show_arrow",
+      "label": "Show arrow",
+      "default": "desktop",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "arrow_style",
+      "label": "Style",
+      "default": "outline",
+      "options": [
+        {
+          "value": "outline",
+          "label": "Outline, fills on hover"
+        },
+        {
+          "value": "filled",
+          "label": "Always filled"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "arrow_size",
+      "label": "Size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "arrow_background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "arrow_icon_color",
+      "label": "Icon",
+      "default": "#282828"
+    },
+    {
+      "type": "color",
+      "id": "arrow_border_color",
+      "label": "Border",
+      "default": "#DCE7EA"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_background",
+      "label": "Hover background",
+      "default": "#282828"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_icon_color",
+      "label": "Hover icon",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "default": "scheme",
+      "options": [
+        {
+          "value": "scheme",
+          "label": "From color scheme"
+        },
+        {
+          "value": "color",
+          "label": "Custom color"
+        },
+        {
+          "value": "gradient_1",
+          "label": "Brand gradient 1"
+        },
+        {
+          "value": "gradient_2",
+          "label": "Brand gradient 2"
+        },
+        {
+          "value": "gradient_3",
+          "label": "Brand gradient 3"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "visible_if": "{{ section.settings.background_style == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 0,
+      "unit": "%",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color override"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color override"
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "full",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Boxed card"
+        },
+        {
+          "value": "full",
+          "label": "Full width background"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "label": "Inner padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding_mobile",
+      "label": "Inner padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show decorations",
+      "default": false,
+      "info": "Glows, dot grid and gear ornament. Styled in Theme settings > Decorations."
+    },
+    {
+      "type": "select",
+      "id": "decoration_layout",
+      "label": "Decoration placement",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "cta",
+          "label": "Call to action"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Fills in the image, title, description and link. The fields below override them."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Collection cards grid",
+      "category": "Zepto demo",
+      "blocks": {
+        "c1": {
+          "type": "collection"
+        },
+        "c2": {
+          "type": "collection"
+        },
+        "c3": {
+          "type": "collection"
+        },
+        "c4": {
+          "type": "collection"
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    }
+  ]
+}
+{% endschema %}

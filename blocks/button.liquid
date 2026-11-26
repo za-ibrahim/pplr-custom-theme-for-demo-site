@@ -17,6 +17,27 @@
       "label": "t:settings.link"
     },
     {
+      "type": "select",
+      "id": "zp_fallback_link",
+      "label": "When no link is set, use",
+      "options": [
+        {
+          "value": "none",
+          "label": "No link"
+        },
+        {
+          "value": "trial",
+          "label": "Trial link"
+        },
+        {
+          "value": "install",
+          "label": "Install link"
+        }
+      ],
+      "default": "none",
+      "info": "Links are set in Theme settings > Demo store links."
+    },
+    {
       "type": "checkbox",
       "id": "open_in_new_tab",
       "label": "t:settings.open_new_tab",
@@ -34,6 +55,14 @@
         {
           "value": "button-secondary",
           "label": "t:options.secondary"
+        },
+        {
+          "value": "button-tertiary",
+          "label": "Dark"
+        },
+        {
+          "value": "button-accent",
+          "label": "Accent"
         },
         {
           "value": "button-unstyled",

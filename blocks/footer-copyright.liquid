@@ -1,4 +1,5 @@
 {% assign block_settings = block.settings %}
+{%- assign zp_year = 'now' | date: '%Y' -%}
 <div
   class="
     footer-utilities__group-copyright
@@ -12,10 +13,14 @@
   {{ block.shopify_attributes }}
 >
   <span class="footer-utilities__text">
+    {%- if block_settings.zp_text != blank -%}
+      {{- block_settings.zp_text | replace: '[year]', zp_year -}}
+    {%- else -%}
     &copy; {{ 'now' | date: '%Y' }}
     {{ shop.name | link_to: routes.root_url -}}
     {%- if block_settings.show_powered_by -%}
       , {{ powered_by_link }}
+    {%- endif -%}
     {%- endif -%}
   </span>
 </div>
@@ -31,6 +36,12 @@
   "name": "t:names.copyright",
   "tag": null,
   "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "zp_text",
+      "label": "Custom text",
+      "info": "Replaces the default text. [year] shows the current year. Example: © [year] Product Personalizer. All Rights Reserved"
+    },
     {
       "type": "checkbox",
       "id": "show_powered_by",

@@ -1,0 +1,205 @@
+{%- doc -%}
+  Zepto demo theme: outputs the CSS custom properties for the settings added on top of Horizon
+  (color schemes, brand gradients, heading color, custom page width, extra button styles, pills,
+  highlight badge, cards, decorations, mobile heading sizes and the footer font).
+  Rendered in the layout after 'color-palette'. assets/zepto.css only reads these variables.
+{%- enddoc -%}
+
+{%- liquid
+  assign footer_font = settings.type_footer_font
+  assign footer_font_bold = footer_font | font_modify: 'weight', 'bold'
+  assign default_highlight = settings.page_heading_color
+  for scheme in settings.color_schemes
+    assign default_highlight = scheme.settings.highlight
+    break
+  endfor
+-%}
+
+{% style %}
+  {{ footer_font | font_face: font_display: 'swap' }}
+  {{ footer_font_bold | font_face: font_display: 'swap' }}
+
+  :root {
+    /* Headings */
+    --color-heading: {{ settings.page_heading_color }};
+    --color-heading-rgb: {{ settings.page_heading_color.rgb }};
+    --color-highlight: {{ default_highlight }};
+
+    /* Footer font */
+    --font-footer--family: {{ footer_font.family }}, {{ footer_font.fallback_families }};
+    --font-footer--style: {{ footer_font.style }};
+    --font-footer--weight: {{ footer_font.weight }};
+
+    /* Custom page width */
+    --zp-page-width: {{ settings.page_width_custom }}px;
+    --zp-gutter-desktop: {{ settings.page_gutter_desktop }}px;
+    --zp-gutter-mobile: {{ settings.page_gutter_mobile }}px;
+
+    /* Section defaults */
+    --zp-section-spacing-desktop: {{ settings.section_spacing_desktop }}px;
+    --zp-section-spacing-mobile: {{ settings.section_spacing_mobile }}px;
+    --zp-container-radius: {{ settings.container_radius }}px;
+    --zp-container-padding-desktop: {{ settings.container_padding_desktop }}px;
+    --zp-container-padding-mobile: {{ settings.container_padding_mobile }}px;
+
+    /* Brand gradients */
+    --zp-gradient-1: {{ settings.gradient_1 | default: 'none' }};
+    --zp-gradient-2: {{ settings.gradient_2 | default: 'none' }};
+    --zp-gradient-3: {{ settings.gradient_3 | default: 'none' }};
+
+    /* Buttons: size */
+    --button-padding-block: {{ settings.button_padding_block }}px;
+    --button-padding-inline: {{ settings.button_padding_inline }}px;
+    --zp-button-font-size: {{ settings.button_font_size }}px;
+    --zp-button-font-weight: {% if settings.button_bold %}700{% else %}var(--font-body--weight){% endif %};
+
+    /* Buttons: dark (tertiary) */
+    --color-tertiary-button-background: {{ settings.palette_tertiary_button_background }};
+    --color-tertiary-button-text: {{ settings.palette_tertiary_button_text }};
+    --color-tertiary-button-border: {{ settings.palette_tertiary_button_border }};
+    --color-tertiary-button-hover-background: {{ settings.palette_tertiary_button_hover_background }};
+    --color-tertiary-button-hover-text: {{ settings.palette_tertiary_button_hover_text }};
+    --style-border-width-tertiary: {{ settings.tertiary_button_border_width }}px;
+    --style-border-radius-buttons-tertiary: {{ settings.button_border_radius_tertiary }}px;
+
+    /* Buttons: accent */
+    --color-accent-button-background: {{ settings.palette_accent_button_background }};
+    --color-accent-button-text: {{ settings.palette_accent_button_text }};
+    --color-accent-button-border: {{ settings.palette_accent_button_border }};
+    --color-accent-button-hover-background: {{ settings.palette_accent_button_hover_background }};
+    --color-accent-button-hover-text: {{ settings.palette_accent_button_hover_text }};
+    --style-border-width-accent: {{ settings.accent_button_border_width }}px;
+    --style-border-radius-buttons-accent: {{ settings.button_border_radius_accent }}px;
+
+    /* Pills (colors come from the color scheme) */
+    --zp-pill-height: {{ settings.pill_height }}px;
+    --zp-pill-padding-inline: {{ settings.pill_padding_inline }}px;
+    --zp-pill-font-size: {{ settings.pill_font_size }}px;
+    --zp-pill-border-width: {{ settings.pill_border_width }}px;
+    --zp-pill-gap: {{ settings.pill_gap }}px;
+    --zp-pill-more-background: {{ settings.pill_more_background }};
+    --zp-pill-more-text: {{ settings.pill_more_text }};
+    --color-pill: var(--color-background);
+    --color-pill-text: var(--color-foreground);
+    --color-pill-border: var(--color-border);
+    --color-pill-active: var(--color-foreground);
+    --color-pill-active-text: var(--color-background);
+
+    /* Highlight badge */
+    --zp-badge-background: {{ settings.highlight_badge_background }};
+    --zp-badge-text: {{ settings.highlight_badge_text }};
+    --zp-badge-radius: {{ settings.highlight_badge_radius }}px;
+    --zp-badge-padding-block: {{ settings.highlight_badge_padding_block }}px;
+    --zp-badge-padding-inline: {{ settings.highlight_badge_padding_inline }}px;
+    --zp-badge-font-size: {{ settings.highlight_badge_font_size }}px;
+    --zp-badge-font-family: var(--font-{{ settings.highlight_badge_font }}--family);
+    --zp-badge-font-weight: var(--font-{{ settings.highlight_badge_font }}--weight);
+
+    /* Cards (colors come from the color scheme) */
+    --zp-card-radius: {{ settings.zp_card_radius }}px;
+    --zp-card-border-width: {{ settings.zp_card_border_width }}px;
+    --zp-card-padding-block: {{ settings.zp_card_padding_block }}px;
+    --zp-card-padding-inline: {{ settings.zp_card_padding_inline }}px;
+    --zp-card-image-radius: {{ settings.zp_card_image_radius }}px;
+    {%- liquid
+      assign shadow_alpha = settings.zp_card_shadow_opacity | divided_by: 100.0
+      assign shadow_rgb = settings.zp_card_shadow_color.rgb
+      case settings.zp_card_shadow
+        when 'soft'
+          assign card_shadow = '2px 3px 19px 0 rgb(' | append: shadow_rgb | append: ' / ' | append: shadow_alpha | append: ')'
+        when 'medium'
+          assign card_shadow = '0 8px 28px -4px rgb(' | append: shadow_rgb | append: ' / ' | append: shadow_alpha | append: ')'
+        when 'strong'
+          assign card_shadow = '0 16px 40px -8px rgb(' | append: shadow_rgb | append: ' / ' | append: shadow_alpha | append: ')'
+        else
+          assign card_shadow = 'none'
+      endcase
+    -%}
+    --zp-card-shadow: {{ card_shadow }};
+    --color-card-background: var(--color-background);
+    --color-card-border: var(--color-border);
+
+    /* Decorations */
+    --zp-deco-ornament-color: {{ settings.decoration_ornament_color }};
+    --zp-deco-ornament-opacity: {{ settings.decoration_ornament_opacity | divided_by: 100.0 }};
+    --zp-deco-dots-color: {{ settings.decoration_dots_color }};
+    --zp-deco-dots-opacity: {{ settings.decoration_dots_opacity | divided_by: 100.0 }};
+    --zp-deco-dots-spacing: {{ settings.decoration_dots_spacing }}px;
+    --zp-deco-blob-1: {{ settings.decoration_blob_color_1 }};
+    --zp-deco-blob-2: {{ settings.decoration_blob_color_2 }};
+    --zp-deco-blob-blur: {{ settings.decoration_blob_blur }}px;
+    --zp-deco-blob-opacity: {{ settings.decoration_blob_opacity | divided_by: 100.0 }};
+
+    /* Search modal */
+    --zp-search-width: {{ settings.search_modal_width }}px;
+    --zp-search-top: {{ settings.search_modal_top }}px;
+    --zp-search-radius: {{ settings.search_modal_radius }}px;
+    --zp-search-backdrop-rgb: {{ settings.search_backdrop_color.rgb }};
+    --zp-search-backdrop-opacity: {{ settings.search_backdrop_opacity | divided_by: 100.0 }};
+    --zp-search-backdrop-blur: {{ settings.search_backdrop_blur }}px;
+    --zp-search-thumb: {{ settings.search_thumb_size }}px;
+    --zp-search-thumb-radius: {{ settings.search_thumb_radius }}px;
+  }
+
+  /* Mobile heading sizes */
+  @media screen and (max-width: 749px) {
+    :root {
+      {%- for h in (1..6) -%}
+        {%- assign mobile_key = 'type_size_h' | append: h | append: '_mobile' -%}
+        --font-size--h{{ h }}: {{ settings[mobile_key] | divided_by: 16.0 }}rem;
+      {%- endfor -%}
+    }
+  }
+
+  /* Color schemes */
+  {%- for scheme in settings.color_schemes -%}
+    {%- liquid
+      assign s = scheme.settings
+      assign hero_bg = s.background_gradient | default: s.background
+      assign card_bg = s.card_background_gradient | default: s.card_background
+      capture primary_hover
+        render 'util-palette-hover-shift', color: s.button
+      endcapture
+      capture secondary_hover
+        render 'util-palette-hover-shift', color: s.secondary_button
+      endcapture
+    -%}
+    .color-{{ scheme.id }} {
+      --color-background: {{ s.background }};
+      --color-background-rgb: {{ s.background.rgb }};
+      --zp-scheme-background: {{ hero_bg }};
+      --color: {{ s.text }};
+      --color-rgb: {{ s.text.rgb }};
+      --color-foreground: {{ s.text }};
+      --color-foreground-rgb: {{ s.text.rgb }};
+      --color-foreground-muted: rgb({{ s.text.rgb }} / var(--opacity-muted-text));
+      --color-foreground-subdued: rgb({{ s.text.rgb }} / var(--opacity-subdued-text));
+      --color-heading: {{ s.heading }};
+      --color-heading-rgb: {{ s.heading.rgb }};
+      --color-highlight: {{ s.highlight }};
+      --color-border: {{ s.border }};
+      --color-border-rgb: {{ s.border.rgb }};
+      --color-card-background: {{ card_bg }};
+      --color-card-border: {{ s.card_border }};
+      --color-primary-button-background: {{ s.button }};
+      --color-primary-button-text: {{ s.button_label }};
+      --color-primary-button-border: {{ s.button_border }};
+      --color-primary-button-focus-outline: {{ s.button }};
+      --color-primary-button-hover-background: {{ primary_hover | strip }};
+      --color-primary-button-hover-text: {{ s.button_label }};
+      --color-primary-button-hover-border: {{ primary_hover | strip }};
+      --color-secondary-button-background: {{ s.secondary_button }};
+      --color-secondary-button-text: {{ s.secondary_button_label }};
+      --color-secondary-button-border: {{ s.secondary_button_border }};
+      --color-secondary-button-hover-background: {{ secondary_hover | strip }};
+      --color-secondary-button-hover-text: {{ s.secondary_button_label }};
+      --color-secondary-button-hover-border: {{ s.secondary_button_border }};
+      --color-pill: {{ s.pill }};
+      --color-pill-text: {{ s.pill_text }};
+      --color-pill-border: {{ s.pill_border }};
+      --color-pill-active: {{ s.pill_active }};
+      --color-pill-active-text: {{ s.pill_active_text }};
+      {% render 'brightness-opacities', background: s.background %}
+    }
+  {%- endfor -%}
+{% endstyle %}

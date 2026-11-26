@@ -1,0 +1,37 @@
+{%- doc -%}
+  Zepto demo theme: background decorations (soft glows, dot grid, gear ornament) for hero and
+  call-to-action containers. Colors, opacity, blur and spacing come from Theme settings > Decorations.
+  Place inside a positioned container; it fills it and sits behind the content.
+
+  @param {string} [layout] - 'hero' (default) or 'cta'. Controls where each ornament sits.
+  @param {boolean} [show_dots] - Show the dot grid. Default true.
+  @param {boolean} [show_glows] - Show the soft color glows. Default true.
+  @param {boolean} [show_gear] - Show the gear ornament. Default true.
+
+  @example
+  {% render 'zp-decorations', layout: 'hero' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign layout = layout | default: 'hero'
+  assign show_dots = show_dots | default: true, allow_false: true
+  assign show_glows = show_glows | default: true, allow_false: true
+  assign show_gear = show_gear | default: true, allow_false: true
+-%}
+
+{%- if settings.show_decorations -%}
+  <div class="zp-deco zp-deco--{{ layout }}" aria-hidden="true">
+    {%- if show_glows -%}
+      <span class="zp-deco__glow zp-deco__glow--1"></span>
+      <span class="zp-deco__glow zp-deco__glow--2"></span>
+    {%- endif -%}
+    {%- if show_dots -%}
+      <span class="zp-deco__dots"></span>
+    {%- endif -%}
+    {%- if show_gear -%}
+      <svg class="zp-deco__gear" viewBox="0 0 220 220" focusable="false">
+        <path fill-rule="evenodd" d="M192.0 110.0 L191.8 116.2 L209.2 122.5 L206.0 137.9 L187.5 136.8 L176.3 158.2 L176.3 158.2 L172.5 163.1 L182.9 178.5 L171.3 189.0 L156.9 177.2 L135.3 188.0 L135.3 188.0 L129.4 189.7 L128.7 208.2 L113.1 210.0 L108.5 192.0 L84.7 188.0 L84.7 188.0 L78.9 185.9 L67.4 200.5 L53.8 192.7 L60.6 175.4 L43.7 158.2 L43.7 158.2 L40.2 153.1 L22.4 158.2 L15.9 143.9 L31.5 133.9 L28.0 110.0 L28.0 110.0 L28.2 103.8 L10.8 97.5 L14.0 82.1 L32.5 83.2 L43.7 61.8 L43.7 61.8 L47.5 56.9 L37.1 41.5 L48.7 31.0 L63.1 42.8 L84.7 32.0 L84.7 32.0 L90.6 30.3 L91.3 11.8 L106.9 10.0 L111.5 28.0 L135.3 32.0 L135.3 32.0 L141.1 34.1 L152.6 19.5 L166.2 27.3 L159.4 44.6 L176.3 61.8 L176.3 61.8 L179.8 66.9 L197.6 61.8 L204.1 76.1 L188.5 86.1 L192.0 110.0 Z M144 110 A34 34 0 1 0 76 110 A34 34 0 1 0 144 110 Z"/>
+      </svg>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -9,6 +9,16 @@
 {%- enddoc -%}
 
 {% assign block_settings = block.settings %}
+{%- liquid
+  if link == blank
+    case block_settings.zp_fallback_link
+      when 'trial'
+        assign link = settings.trial_url
+      when 'install'
+        assign link = settings.install_url
+    endcase
+  endif
+-%}
 {% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
 
 <a

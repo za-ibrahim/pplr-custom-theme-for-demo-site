@@ -229,6 +229,24 @@
     },
     {
       "type": "header",
+      "content": "Color scheme"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_color_scheme",
+      "label": "Use a color scheme",
+      "default": false,
+      "info": "Applies a reusable scheme from Theme settings > Color schemes. Colors set below override it."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.use_color_scheme }}"
+    },
+    {
+      "type": "header",
       "content": "t:content.appearance"
     },
     {

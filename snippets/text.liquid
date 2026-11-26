@@ -64,6 +64,7 @@
     {% if block_settings.text_color != blank %}
       --color: {{ block_settings.text_color }};
       --color-rgb: {{ block_settings.text_color.rgb }};
+      --color-heading: {{ block_settings.text_color }};
     {% endif %}
 
     --width: {{ text_width }};

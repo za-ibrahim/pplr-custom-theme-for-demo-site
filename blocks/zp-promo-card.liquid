@@ -1,0 +1,288 @@
+{%- doc -%}
+  Zepto demo theme: promotional card, for example "Build this product in your store" on the product page.
+  Can be added to the product details, groups and any section that accepts theme blocks.
+{%- enddoc -%}
+{%- liquid
+  assign b = block.settings
+  assign zp_label = b.label
+  assign zp_link = b.link
+  case b.link_source
+    when 'trial'
+      assign zp_label = zp_label | default: settings.trial_label
+      assign zp_link = zp_link | default: settings.trial_url
+    when 'install'
+      assign zp_label = zp_label | default: settings.install_label
+      assign zp_link = zp_link | default: settings.install_url
+  endcase
+-%}
+<div
+  class="zp-promo zp-scheme color-{{ b.color_scheme.id }} zp-promo--{{ b.layout }}"
+  style="
+    --zp-promo-radius: {{ b.radius }}px;
+    --zp-promo-padding-block: {{ b.padding_block }}px;
+    --zp-promo-padding-inline: {{ b.padding_inline }}px;
+    --zp-promo-gap: {{ b.gap }}px;
+    --zp-promo-heading-size: {{ b.heading_size }}px;
+    --zp-promo-text-size: {{ b.text_size }}px;
+    --zp-promo-max-width: {{ b.max_width }}%;
+    {% if b.background_style != 'scheme' %}--zp-scheme-background: var(--zp-{{ b.background_style | replace: '_', '-' }});{% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="zp-promo__text">
+    {%- if b.heading != blank -%}<p class="zp-promo__heading">{{ b.heading }}</p>{%- endif -%}
+    {%- if b.text != blank -%}<div class="zp-promo__body">{{ b.text }}</div>{%- endif -%}
+  </div>
+  {%- if zp_label != blank -%}
+    <a
+      class="{{ b.style_class }} zp-button{% if b.icon != 'none' %} zp-button-icon{% endif %} zp-promo__button"
+      {% if zp_link != blank %}href="{{ zp_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+      {% if b.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+    >
+      {%- if b.icon == 'shopify' or b.icon == 'upload' -%}{%- render 'zp-icon', icon: b.icon -%}{%- endif -%}
+      <span>{{ zp_label }}</span>
+      {%- if b.icon == 'arrow' -%}{%- render 'zp-icon', icon: 'arrow' -%}{%- endif -%}
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Promo card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build this product in your store"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Every option on this page is set up in Zepto Product Personalizer. No code needed.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "select",
+      "id": "link_source",
+      "label": "Button link",
+      "default": "install",
+      "options": [
+        {
+          "value": "custom",
+          "label": "Custom"
+        },
+        {
+          "value": "trial",
+          "label": "Trial (Theme settings)"
+        },
+        {
+          "value": "install",
+          "label": "Install (Theme settings)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Install app",
+      "info": "Trial and Install buttons use the label from Theme settings when this is empty."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open in new tab",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "style_class",
+      "label": "Style",
+      "default": "button",
+      "options": [
+        {
+          "value": "button",
+          "label": "Primary"
+        },
+        {
+          "value": "button-secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "button-tertiary",
+          "label": "Dark"
+        },
+        {
+          "value": "button-accent",
+          "label": "Accent"
+        },
+        {
+          "value": "zp-text-link",
+          "label": "Text link"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "default": "shopify",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow after text"
+        },
+        {
+          "value": "shopify",
+          "label": "Shopping bag before text"
+        },
+        {
+          "value": "upload",
+          "label": "Upload before text"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-6"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "default": "scheme",
+      "options": [
+        {
+          "value": "scheme",
+          "label": "From color scheme"
+        },
+        {
+          "value": "gradient_1",
+          "label": "Brand gradient 1"
+        },
+        {
+          "value": "gradient_2",
+          "label": "Brand gradient 2"
+        },
+        {
+          "value": "gradient_3",
+          "label": "Brand gradient 3"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "row",
+      "options": [
+        {
+          "value": "row",
+          "label": "Text and button side by side"
+        },
+        {
+          "value": "stack",
+          "label": "Button below text"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Width",
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_inline",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo card",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

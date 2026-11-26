@@ -5,14 +5,14 @@
 %}
 
 <div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.settings.use_color_scheme %} zp-scheme color-{{ section.settings.color_scheme.id }}{% endif %}"
 ></div>
 <div
-  class="section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  class="section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.settings.use_color_scheme %} zp-scheme color-{{ section.settings.color_scheme.id }}{% endif %}{% if section.settings.zp_use_footer_font %} zp-footer-font{% endif %}"
   {{ section.shopify_attributes }}
 >
   <div
-    class="utilities utilities--blocks-{{ section.blocks.size }} spacing-style"
+    class="utilities utilities--blocks-{{ section.blocks.size }} spacing-style{% if section.settings.zp_layout == 'center' %} zp-utilities--center{% endif %}"
     style="{% render 'spacing-style', settings: section.settings %} --border-width: {{ section.settings.divider_thickness }}px;{% if section.settings.divider_color != blank %} --divider-color: {{ section.settings.divider_color }};{% endif %} --gap: {{ section.settings.gap }}px;"
     data-testid="footer-utilities"
   >
@@ -132,6 +132,24 @@
       "default": 24
     },
     {
+      "type": "header",
+      "content": "Zepto: Color scheme"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_color_scheme",
+      "label": "Use a color scheme",
+      "default": false,
+      "info": "Applies a reusable scheme from Theme settings > Color schemes. Colors set below override it."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-5",
+      "visible_if": "{{ section.settings.use_color_scheme }}"
+    },
+    {
       "type": "color",
       "id": "background_color",
       "label": "t:settings.background_color",
@@ -176,6 +194,33 @@
       "step": 1,
       "unit": "px",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Zepto: Footer style"
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_use_footer_font",
+      "label": "Use the footer font",
+      "default": true,
+      "info": "Set in Theme settings > Typography > Footer."
+    },
+    {
+      "type": "select",
+      "id": "zp_layout",
+      "label": "Layout",
+      "default": "row",
+      "options": [
+        {
+          "value": "row",
+          "label": "Spread across the row"
+        },
+        {
+          "value": "center",
+          "label": "Centered column"
+        }
+      ]
     }
   ],
   "blocks": [

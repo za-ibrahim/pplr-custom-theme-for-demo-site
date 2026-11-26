@@ -108,6 +108,7 @@
       /* Background */
       --color-background: {{ background_color }};
       --color-background-rgb: {{ background_color.rgb }};
+      --zp-scheme-background: {{ background_color }};
 
       /* Opacity values adjusted for background brightness */
       {% render 'brightness-opacities', background: background_color %}
@@ -122,6 +123,17 @@
         --color-foreground-subdued: rgb({{ effective_text_color_rgb }} / var(--opacity-subdued-text));
         --color-border: {{ effective_border_color }};
         --color-border-rgb: {{ effective_border_color_rgb }};
+        {%- comment -%} Zepto: keep the heading color readable on a custom background {%- endcomment -%}
+        {%- if text_color != blank -%}
+          --color-heading: {{ text_color }};
+        {%- else -%}
+          {%- assign heading_contrast = background_color | color_contrast: settings.page_heading_color -%}
+          {%- if heading_contrast >= 3 -%}
+            --color-heading: {{ settings.page_heading_color }};
+          {%- else -%}
+            --color-heading: {{ effective_text_color }};
+          {%- endif -%}
+        {%- endif -%}
       {% endunless %}
     }
 
@@ -140,6 +152,7 @@
     .color-custom-{{ section_id }} {
       color: var(--color, var(--color-foreground));
       background-color: var(--color-background);
+      background-image: none;
     }
   {% endstyle %}
 {% elsif text_color != blank %}
@@ -161,6 +174,7 @@
       --color-foreground-rgb: {{ text_color.rgb }};
       --color-foreground-muted: rgb({{ text_color.rgb }} / var(--opacity-muted-text));
       --color-foreground-subdued: rgb({{ text_color.rgb }} / var(--opacity-subdued-text));
+      --color-heading: {{ text_color }};
 
       {% if preset == 'ui' %}
         --color-border: {{ effective_no_bg_border }};

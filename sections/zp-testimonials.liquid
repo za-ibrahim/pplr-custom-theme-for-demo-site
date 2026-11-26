@@ -1,0 +1,702 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_boxed = false
+  if s.container == 'boxed'
+    assign zp_boxed = true
+  endif
+  assign zp_scheme_class = 'color-' | append: s.color_scheme.id
+  capture zp_bg
+    case s.background_style
+      when 'color'
+        echo s.background_color
+      when 'gradient_1'
+        echo 'var(--zp-gradient-1)'
+      when 'gradient_2'
+        echo 'var(--zp-gradient-2)'
+      when 'gradient_3'
+        echo 'var(--zp-gradient-3)'
+      when 'image'
+        echo 'transparent'
+    endcase
+  endcapture
+  assign zp_bg = zp_bg | strip
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-spacing-top: {{ s.padding_top }}px;
+    --zp-spacing-bottom: {{ s.padding_bottom }}px;
+    --zp-spacing-top-mobile: {{ s.padding_top_mobile }}px;
+    --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
+    --zp-radius: {{ s.container_radius }}px;
+    --zp-padding: {{ s.container_padding }}px;
+    --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+  }
+
+  #shopify-section-{{ section.id }} .zp-surface,
+  #shopify-section-{{ section.id }} .zp-colors {
+    {%- if zp_bg != blank %}
+      --zp-scheme-background: {{ zp_bg }};
+    {%- endif %}
+    {%- if s.heading_color != blank %}
+      --color-heading: {{ s.heading_color }};
+    {%- endif %}
+    {%- if s.text_color != blank %}
+      --color: {{ s.text_color }};
+      --color-foreground: {{ s.text_color }};
+      --color-foreground-rgb: {{ s.text_color.rgb }};
+    {%- endif %}
+  }
+{% endstyle %}
+<div class="section-background{% unless zp_boxed %} zp-surface zp-scheme {{ zp_scheme_class }}{% endunless %}"></div>
+<div
+  class="section section--page-width zp-section zp-testimonials{% if s.hide_mobile %} zp-hide-mobile{% endif %}{% if s.hide_desktop %} zp-hide-desktop{% endif %}"
+>
+  <div class="zp-container zp-colors {{ zp_scheme_class }}{% if zp_boxed %} zp-container--boxed zp-surface zp-scheme{% else %} zp-container--full{% endif %}">
+    {%- if s.background_style == 'image' and s.background_image != blank -%}
+      <div class="zp-bg-image" style="--zp-overlay: {{ s.background_overlay | divided_by: 100.0 }};">
+        {{ s.background_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400' }}
+      </div>
+    {%- endif -%}
+    {%- if s.show_decorations -%}
+      {% render 'zp-decorations', layout: s.decoration_layout %}
+    {%- endif -%}
+
+    <div
+      class="zp-testi-wrap"
+      style="--zp-star-color: {{ s.star_color }}; --zp-star-empty: {{ s.star_empty_color }}; --zp-star-size: {{ s.star_size }}px; --zp-summary-size: {{ s.summary_size }}px;"
+    >
+    <div
+      class="zp-testi-head zp-testi-head--{{ s.summary_position }}"
+      style="--zp-heading-gap: {{ s.heading_gap }}px; --zp-heading-gap-mobile: {{ s.heading_gap_mobile }}px;"
+    >
+      {%- if s.heading != blank -%}
+        <div class="zp-heading-row__title {{ s.heading_size }}">{{ s.heading }}</div>
+      {%- endif -%}
+      {%- if s.show_summary -%}
+        <div class="zp-rating-summary">
+          {%- render 'zp-stars', rating: s.summary_rating -%}
+          <p class="zp-rating-summary__text">
+            {%- if s.summary_score != blank -%}<strong>{{ s.summary_score }}</strong>{%- endif -%}
+            {%- if s.summary_score != blank and s.summary_text != blank -%}<span class="zp-rating-summary__dot" aria-hidden="true">·</span>{%- endif -%}
+            {{- s.summary_text -}}
+          </p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div
+      class="zp-grid zp-testi-grid{% if s.mobile_limit > 0 %} zp-testi-grid--limited{% endif %}"
+      id="ZpTesti-{{ section.id }}"
+      style="
+        --zp-cols: {{ s.columns }};
+        --zp-cols-tablet: {{ s.columns_tablet }};
+        --zp-cols-mobile: 1;
+        --zp-col-gap: {{ s.gap }}px;
+        --zp-row-gap: {{ s.gap }}px;
+        --zp-col-gap-mobile: {{ s.gap_mobile }}px;
+        --zp-row-gap-mobile: {{ s.gap_mobile }}px;
+        --zp-mobile-limit: {{ s.mobile_limit }};
+        --zp-quote-size: {{ s.quote_size }}px;
+        --zp-author-size: {{ s.author_size }}px;
+      "
+    >
+      {%- for block in section.blocks -%}
+        <figure class="zp-card zp-testi{% if s.mobile_limit > 0 and forloop.index > s.mobile_limit %} zp-testi--extra{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.rating > 0 -%}
+            {%- render 'zp-stars', rating: block.settings.rating -%}
+          {%- endif -%}
+          <blockquote class="zp-testi__quote">{{ block.settings.quote }}</blockquote>
+          <figcaption class="zp-testi__author">
+            {%- if block.settings.avatar != blank -%}
+              {{ block.settings.avatar | image_url: width: 120 | image_tag: loading: 'lazy', class: 'zp-testi__avatar', alt: block.settings.author }}
+            {%- endif -%}
+            <span>
+              <span class="zp-testi__name">{{ block.settings.author }}</span>
+              {%- if block.settings.location != blank -%}<span class="zp-testi__location">{{ block.settings.location }}</span>{%- endif -%}
+            </span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    {%- if s.mobile_limit > 0 and section.blocks.size > s.mobile_limit -%}
+      <div class="zp-testi-more zp-hide-desktop">
+        <button
+          type="button"
+          class="{{ s.more_style }}"
+          onclick="this.closest('.zp-container').querySelector('.zp-testi-grid').classList.add('is-expanded'); this.parentElement.remove();"
+        >
+          {{ s.more_label }}
+        </button>
+      </div>
+    {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<h2>Loved by <em>110K+</em><br>merchants worldwide</h2>",
+      "info": "Italic words use the color scheme's highlight color."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment (desktop)",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_mobile",
+      "label": "Heading alignment (mobile)",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_gap",
+      "label": "Space below heading (desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_gap_mobile",
+      "label": "Space below heading (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Rating summary"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Show rating summary",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "summary_position",
+      "label": "Position",
+      "default": "side",
+      "options": [
+        {
+          "value": "side",
+          "label": "Beside the heading"
+        },
+        {
+          "value": "below",
+          "label": "Below the heading"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "summary_rating",
+      "label": "Stars",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "summary_score",
+      "label": "Score",
+      "default": "5/5"
+    },
+    {
+      "type": "text",
+      "id": "summary_text",
+      "label": "Text",
+      "default": "1200+ trusted Shopify Brands"
+    },
+    {
+      "type": "range",
+      "id": "summary_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (tablet)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap (desktop)",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_limit",
+      "label": "Cards shown on mobile before \"Show more\"",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "info": "0 shows all."
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Show more label",
+      "default": "Show more reviews"
+    },
+    {
+      "type": "select",
+      "id": "more_style",
+      "label": "Show more style",
+      "default": "button-secondary",
+      "options": [
+        {
+          "value": "button",
+          "label": "Primary"
+        },
+        {
+          "value": "button-secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "button-tertiary",
+          "label": "Dark"
+        },
+        {
+          "value": "button-accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "label": "Quote size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "author_size",
+      "label": "Name size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Stars"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#FFC42C"
+    },
+    {
+      "type": "color",
+      "id": "star_empty_color",
+      "label": "Empty star color",
+      "default": "#E3E3E3"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "Star size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "default": "scheme",
+      "options": [
+        {
+          "value": "scheme",
+          "label": "From color scheme"
+        },
+        {
+          "value": "color",
+          "label": "Custom color"
+        },
+        {
+          "value": "gradient_1",
+          "label": "Brand gradient 1"
+        },
+        {
+          "value": "gradient_2",
+          "label": "Brand gradient 2"
+        },
+        {
+          "value": "gradient_3",
+          "label": "Brand gradient 3"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "visible_if": "{{ section.settings.background_style == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 0,
+      "unit": "%",
+      "visible_if": "{{ section.settings.background_style == 'image' }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color override"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color override"
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "full",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Boxed card"
+        },
+        {
+          "value": "full",
+          "label": "Full width background"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "label": "Inner padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "range",
+      "id": "container_padding_mobile",
+      "label": "Inner padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show decorations",
+      "default": false,
+      "info": "Glows, dot grid and gear ornament. Styled in Theme settings > Decorations."
+    },
+    {
+      "type": "select",
+      "id": "decoration_layout",
+      "label": "Decoration placement",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "cta",
+          "label": "Call to action"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Stars",
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Quote",
+          "default": "<p>Our customers love being able to visualise their customised product, it really helps to differentiate our website in a competitive marketplace.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name",
+          "default": "Flexitags"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "United Kingdom"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Logo or photo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 18,
+  "presets": [
+    {
+      "name": "Testimonials",
+      "category": "Zepto demo",
+      "blocks": {
+        "t1": {
+          "type": "testimonial"
+        },
+        "t2": {
+          "type": "testimonial"
+        },
+        "t3": {
+          "type": "testimonial"
+        }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    }
+  ]
+}
+{% endschema %}

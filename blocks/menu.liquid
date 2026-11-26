@@ -34,11 +34,15 @@
       class="
         menu__details
         spacing-style
+        zp-menu--{{ block_settings.zp_layout | default: 'vertical' }}
+        zp-menu--align-{{ block_settings.zp_alignment | default: 'start' }}
+        {% if block_settings.zp_hide_heading %}zp-menu--no-heading{% endif %}
         {% if block_settings.background_color != blank or block_settings.text_color != blank %} color-custom-{{ block.id }}{% endif %}
       "
       data-testid="menu-details"
       style="
         --spacing--size: {{ block_settings.menu_spacing }}px;
+        {% if block_settings.zp_link_size > 0 %}--zp-menu-link-size: {{ block_settings.zp_link_size }}px;{% endif %}
         {% render 'spacing-style', settings: block_settings %}
       "
       {% if show_as_accordion == false %}
@@ -178,6 +182,63 @@
       "step": 1,
       "unit": "px",
       "default": 12
+    },
+    {
+      "type": "select",
+      "id": "zp_layout",
+      "label": "Link layout",
+      "default": "vertical",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "Stacked"
+        },
+        {
+          "value": "inline",
+          "label": "In a row"
+        },
+        {
+          "value": "inline-desktop",
+          "label": "In a row on desktop, stacked on mobile"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "zp_alignment",
+      "label": "Alignment",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_hide_heading",
+      "label": "Hide heading",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "zp_link_size",
+      "label": "Custom link size",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "0 uses the link preset size."
     },
     {
       "type": "checkbox",

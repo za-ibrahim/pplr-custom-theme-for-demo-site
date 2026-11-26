@@ -19,9 +19,15 @@
   skip_contrast: skip_contrast
 %}
 
-<div class="section-background color-custom-{{ section_id }}"></div>
+{%- liquid
+  assign zp_scheme_class = ''
+  if section.settings.use_color_scheme
+    assign zp_scheme_class = ' zp-scheme color-' | append: section.settings.color_scheme.id
+  endif
+-%}
+<div class="section-background color-custom-{{ section_id }}{{ zp_scheme_class }}"></div>
 <div
-  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}"
+  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}{{ zp_scheme_class }}"
   data-testid="ui-test-section"
 
   {% if request.visual_preview_mode %}
