@@ -445,6 +445,50 @@
       "default": 16
     },
     {
+      "type": "header",
+      "content": "Zepto: Desktop layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_custom_layout",
+      "label": "Use custom column layout",
+      "info": "Overrides the column options above on desktop. Matches the demo store design.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "zp_max_width",
+      "label": "Content max width",
+      "min": 800,
+      "max": 1700,
+      "step": 10,
+      "unit": "px",
+      "default": 1380,
+      "visible_if": "{{ section.settings.zp_custom_layout }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_media_width",
+      "label": "Media column width",
+      "min": 30,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 58,
+      "visible_if": "{{ section.settings.zp_custom_layout }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_column_gap",
+      "label": "Gap between columns",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "visible_if": "{{ section.settings.zp_custom_layout }}"
+    },
+    {
       "type": "checkbox",
       "id": "enable_sticky_add_to_cart",
       "label": "t:settings.enable_sticky_add_to_cart",

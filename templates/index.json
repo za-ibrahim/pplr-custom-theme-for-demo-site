@@ -400,11 +400,15 @@
         "product": "",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": true,
+        "equal_columns": false,
         "limit_details_width": true,
         "gap": 48,
         "padding-block-start": 0,
-        "padding-block-end": 60
+        "padding-block-end": 60,
+        "zp_custom_layout": true,
+        "zp_max_width": 1300,
+        "zp_media_width": 50,
+        "zp_column_gap": 80
       }
     },
     "styles": {

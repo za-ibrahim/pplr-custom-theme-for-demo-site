@@ -603,3 +603,27 @@ header-component:has(.header-menu--zp-dropdown) .header__underlay-open {
 .zp-search--no-queries .predictive-search-results__wrapper-queries {
   display: none;
 }
+
+/* ---------- Zepto: product information desktop layout ---------- */
+@media screen and (min-width: 750px) {
+  .product-information.zp-product-layout > .product-information__grid.product-information__grid.product-information__grid:not(.product-information--media-none) {
+    grid-column: 2;
+    width: 100%;
+    max-width: var(--zp-pi-max, 100%);
+    justify-self: center;
+    column-gap: var(--zp-pi-gap, 0px);
+    grid-template-columns: minmax(0, calc((100% - var(--zp-pi-gap, 0px)) * var(--zp-pi-media, 50) / 100)) minmax(0, 1fr);
+  }
+  .product-information.zp-product-layout > .product-information__grid.product-information__grid.product-information__grid.product-information--media-right:not(.product-information--media-none) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--zp-pi-gap, 0px)) * var(--zp-pi-media, 50) / 100));
+  }
+  .product-information.zp-product-layout > .product-information__grid.product-information__grid.product-information__grid > .product-information__media,
+  .product-information.zp-product-layout > .product-information__grid.product-information__grid.product-information__grid > .product-information__media:has(.media-gallery--extend),
+  .product-information.zp-product-layout > .product-information__grid.product-information__grid.product-information__grid > .product-details {
+    grid-column: auto;
+    padding-inline: 0;
+  }
+  .product-information.zp-product-layout .product-details > .group-block {
+    max-width: none;
+  }
+}
