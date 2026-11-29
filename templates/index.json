@@ -294,7 +294,7 @@
         "image_radius": 12,
         "image_border": 0,
         "title_size": 24,
-        "title_size_mobile": 20,
+        "title_size_mobile": 24,
         "subtitle_size": 16,
         "card_text_gap": 10,
         "show_arrow": "desktop",
@@ -730,6 +730,7 @@
           "settings": {
             "heading": "<h2>Try it on your own store</h2>",
             "size": "h2",
+            "size_mobile": "h1",
             "max_width": 590,
             "zp_space_before": 0
           }

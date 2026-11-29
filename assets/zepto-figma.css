@@ -162,6 +162,13 @@ body {
 }
 
 .zp-testi__quote,
+.zp-testi__quote p,
+.zp-testi__name,
+.zp-testi__location {
+  letter-spacing: 0;
+}
+
+.zp-testi__quote,
 .zp-testi__quote p {
   color: #282828;
   line-height: 23px;
@@ -311,18 +318,16 @@ body {
 }
 
 /* footer */
-.zp-font-footer,
-.zp-font-footer .menu a,
-.zp-font-footer .footer-utilities__text {
+.zp-footer-font.zp-footer-font,
+.zp-footer-font.zp-footer-font :is(.menu a, .menu__item a, .footer-utilities__text, .footer-utilities__text a, .policy-list a) {
   letter-spacing: -0.5px;
 }
 
-.zp-font-footer .menu__item,
-.zp-font-footer .menu a {
+.zp-footer-font.zp-footer-font :is(.menu__item, .menu a, .menu__item a) {
   line-height: 24px;
 }
 
-.zp-font-footer .footer-utilities__text {
+.zp-footer-font.zp-footer-font .footer-utilities__text {
   font-weight: 500;
   line-height: 24px;
 }
@@ -667,3 +672,43 @@ body {
   opacity: 1;
   cursor: default;
 }
+
+/* Star icons use currentColor: drive it from the section's star colors (Figma #FFC42C) */
+.zp-stars .zp-stars__empty { color: var(--zp-star-empty, #e3e3e3); }
+.zp-stars .zp-stars__full { color: var(--zp-star-color, #ffc42c); }
+
+/* Split banner heading: separate size on mobile */
+@media screen and (max-width: 749px) {
+  .zp-split__heading.zp-m-h1.zp-m-h1,
+  .zp-split__heading.zp-m-h1 :is(h1, h2, h3, h4, h5, h6, p) {
+    font-family: var(--font-h1--family);
+    font-style: var(--font-h1--style);
+    font-weight: var(--font-h1--weight);
+    font-size: var(--font-h1--size);
+    line-height: var(--font-h1--line-height);
+    letter-spacing: var(--font-h1--letter-spacing);
+    text-transform: var(--font-h1--case);
+  }
+  .zp-split__heading.zp-m-h2.zp-m-h2,
+  .zp-split__heading.zp-m-h2 :is(h1, h2, h3, h4, h5, h6, p) {
+    font-family: var(--font-h2--family);
+    font-style: var(--font-h2--style);
+    font-weight: var(--font-h2--weight);
+    font-size: var(--font-h2--size);
+    line-height: var(--font-h2--line-height);
+    letter-spacing: var(--font-h2--letter-spacing);
+    text-transform: var(--font-h2--case);
+  }
+  .zp-split__heading.zp-m-h3.zp-m-h3,
+  .zp-split__heading.zp-m-h3 :is(h1, h2, h3, h4, h5, h6, p) {
+    font-family: var(--font-h3--family);
+    font-style: var(--font-h3--style);
+    font-weight: var(--font-h3--weight);
+    font-size: var(--font-h3--size);
+    line-height: var(--font-h3--line-height);
+    letter-spacing: var(--font-h3--letter-spacing);
+    text-transform: var(--font-h3--case);
+  }
+}
+
+.zp-promo .zp-promo__heading { letter-spacing: 0; }

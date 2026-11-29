@@ -103,7 +103,7 @@
               </span>
             {%- when 'heading' -%}
               <div
-                class="zp-split__heading {{ block.settings.size }}"
+                class="zp-split__heading {{ block.settings.size }}{% if block.settings.size_mobile != blank %} zp-m-{{ block.settings.size_mobile }}{% endif %}"
                 data-zp-space="{{ block.settings.zp_space_before }}"
                 style="--zp-space: {{ block.settings.zp_space_before }}px; --zp-space-m: {{ block.settings.zp_space_before_mobile | default: block.settings.zp_space_before }}px; --zp-block-max-width: {{ block.settings.max_width }}px;"
                 {{ block.shopify_attributes }}
@@ -958,6 +958,18 @@
               "value": "h4",
               "label": "Heading 4"
             }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "size_mobile",
+          "label": "Size on mobile",
+          "default": "",
+          "options": [
+            { "value": "", "label": "Same as desktop" },
+            { "value": "h1", "label": "Heading 1" },
+            { "value": "h2", "label": "Heading 2" },
+            { "value": "h3", "label": "Heading 3" }
           ]
         },
         {
