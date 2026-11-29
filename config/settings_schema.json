@@ -1884,18 +1884,28 @@
       {
         "type": "range",
         "id": "decoration_ornament_opacity",
-        "label": "Gear ornament opacity",
+        "label": "Gear ornament opacity (hero)",
         "min": 0,
         "max": 100,
         "step": 5,
-        "default": 45,
+        "default": 70,
         "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "decoration_ornament_opacity_cta",
+        "label": "Gear ornament opacity (call to action)",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 40
       },
       {
         "type": "color",
         "id": "decoration_dots_color",
         "label": "Dot grid color",
-        "default": "#9FB7BC"
+        "default": "#172A2E"
       },
       {
         "type": "range",
@@ -1903,8 +1913,8 @@
         "label": "Dot grid opacity",
         "min": 0,
         "max": 100,
-        "step": 5,
-        "default": 35,
+        "step": 1,
+        "default": 13,
         "unit": "%"
       },
       {
@@ -1918,25 +1928,47 @@
         "unit": "px"
       },
       {
+        "type": "range",
+        "id": "decoration_dots_size",
+        "label": "Dot size",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "default": 5
+      },
+      {
         "type": "color",
         "id": "decoration_blob_color_1",
-        "label": "Glow color 1",
-        "default": "#C9ECE3"
+        "label": "Hero glow color 1",
+        "default": "#26C27E"
       },
       {
         "type": "color",
         "id": "decoration_blob_color_2",
-        "label": "Glow color 2",
-        "default": "#E4EFC8"
+        "label": "Hero glow color 2",
+        "default": "#41A5BA"
+      },
+      {
+        "type": "color",
+        "id": "decoration_blob_color_3",
+        "label": "Hero glow color 3",
+        "default": "#B3CF3F"
+      },
+      {
+        "type": "color",
+        "id": "decoration_blob_color_cta",
+        "label": "Call to action glow color",
+        "default": "#3FC6CF"
       },
       {
         "type": "range",
         "id": "decoration_blob_blur",
         "label": "Glow softness",
         "min": 20,
-        "max": 200,
+        "max": 400,
         "step": 10,
-        "default": 120,
+        "default": 320,
         "unit": "px"
       },
       {
@@ -1946,7 +1978,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "default": 80,
+        "default": 100,
         "unit": "%"
       }
     ]

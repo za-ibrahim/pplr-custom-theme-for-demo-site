@@ -883,3 +883,23 @@ media-gallery .product-media-container {
   outline: var(--zp-media-border, 0) solid var(--zp-media-border-color, transparent);
   outline-offset: calc(var(--zp-media-border, 0px) * -1);
 }
+
+/* Media bleed: media fills the container's padding on desktop (top, bottom and its own side). */
+@media screen and (min-width: 750px) {
+  .zp-split--bleed {
+    align-items: stretch;
+  }
+
+  .zp-split--bleed .zp-split__media {
+    margin-block: calc(var(--zp-padding) * -1);
+    align-items: center;
+  }
+
+  .zp-split--bleed.zp-split--media-right .zp-split__media {
+    margin-inline-end: calc(var(--zp-padding) * -1);
+  }
+
+  .zp-split--bleed.zp-split--media-left .zp-split__media {
+    margin-inline-start: calc(var(--zp-padding) * -1);
+  }
+}

@@ -128,7 +128,7 @@
       "scheme-2": {
         "settings": {
           "background": "#EEF5F6",
-          "background_gradient": "linear-gradient(110deg, #DCF1EC 0%, #EDF5F4 55%, #E3EDD1 100%)",
+          "background_gradient": "",
           "heading": "#172A2E",
           "text": "#575757",
           "highlight": "#4A8794",
@@ -176,7 +176,7 @@
       "scheme-4": {
         "settings": {
           "background": "#F1F5E6",
-          "background_gradient": "linear-gradient(90deg, #F1F5E6 0%, #F1F5E6 45%, #D3EDE2 100%)",
+          "background_gradient": "",
           "heading": "#172A2E",
           "text": "#575757",
           "highlight": "#4A8794",
@@ -291,7 +291,20 @@
     "button_padding_inline": 26,
     "pills_border_radius": 40,
     "zp_bundled_logo": true,
-    "zp_bundled_images": true
+    "zp_bundled_images": true,
+    "decoration_ornament_color": "#FFFFFF",
+    "decoration_ornament_opacity": 70,
+    "decoration_ornament_opacity_cta": 40,
+    "decoration_dots_color": "#172A2E",
+    "decoration_dots_opacity": 13,
+    "decoration_dots_spacing": 32,
+    "decoration_dots_size": 5,
+    "decoration_blob_color_1": "#26C27E",
+    "decoration_blob_color_2": "#41A5BA",
+    "decoration_blob_color_3": "#B3CF3F",
+    "decoration_blob_color_cta": "#3FC6CF",
+    "decoration_blob_blur": 320,
+    "decoration_blob_opacity": 100
   },
   "presets": {
     "Default": {
@@ -413,7 +426,7 @@
         "scheme-2": {
           "settings": {
             "background": "#EEF5F6",
-            "background_gradient": "linear-gradient(110deg, #DCF1EC 0%, #EDF5F4 55%, #E3EDD1 100%)",
+            "background_gradient": "",
             "heading": "#172A2E",
             "text": "#575757",
             "highlight": "#4A8794",
@@ -461,7 +474,7 @@
         "scheme-4": {
           "settings": {
             "background": "#F1F5E6",
-            "background_gradient": "linear-gradient(90deg, #F1F5E6 0%, #F1F5E6 45%, #D3EDE2 100%)",
+            "background_gradient": "",
             "heading": "#172A2E",
             "text": "#575757",
             "highlight": "#4A8794",
@@ -576,7 +589,20 @@
       "button_padding_inline": 26,
       "pills_border_radius": 40,
       "zp_bundled_logo": true,
-      "zp_bundled_images": true
+      "zp_bundled_images": true,
+      "decoration_ornament_color": "#FFFFFF",
+      "decoration_ornament_opacity": 70,
+      "decoration_ornament_opacity_cta": 40,
+      "decoration_dots_color": "#172A2E",
+      "decoration_dots_opacity": 13,
+      "decoration_dots_spacing": 32,
+      "decoration_dots_size": 5,
+      "decoration_blob_color_1": "#26C27E",
+      "decoration_blob_color_2": "#41A5BA",
+      "decoration_blob_color_3": "#B3CF3F",
+      "decoration_blob_color_cta": "#3FC6CF",
+      "decoration_blob_blur": 320,
+      "decoration_blob_opacity": 100
     }
   }
 }

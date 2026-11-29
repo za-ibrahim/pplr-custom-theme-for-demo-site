@@ -63,7 +63,7 @@
     {%- endif -%}
 
     <div
-      class="zp-split zp-split--media-{{ s.media_position }} zp-split--valign-{{ s.vertical_alignment }} zp-split--mobile-{{ s.mobile_order }}"
+      class="zp-split zp-split--media-{{ s.media_position }} zp-split--valign-{{ s.vertical_alignment }} zp-split--mobile-{{ s.mobile_order }}{% if s.media_bleed %} zp-split--bleed{% endif %}"
       style="
         --zp-split-content-width: {{ s.content_width }}%;
         --zp-split-gap: {{ s.gap }}px;
@@ -158,6 +158,10 @@
                   {{ s.image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 55vw, 100vw', widths: '600, 900, 1200, 1600, 2000' }}
                 </div>
               {%- endif -%}
+            {%- elsif s.zp_default_image != blank and settings.zp_bundled_images -%}
+              <div class="zp-split__image">
+                {%- render 'zp-image', fallback: s.zp_default_image, loading: 'lazy', alt: s.image.alt -%}
+              </div>
             {%- else -%}
               <div class="zp-split__image zp-split__image--placeholder">
                 {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
@@ -390,6 +394,13 @@
       "visible_if": "{{ section.settings.media_type == 'image' }}"
     },
     {
+      "type": "text",
+      "id": "zp_default_image",
+      "label": "Default image file",
+      "info": "Bundled theme file shown when no image is selected, e.g. zp-cta-collage.png. Clear to turn off.",
+      "visible_if": "{{ section.settings.media_type == 'image' }}"
+    },
+    {
       "type": "range",
       "id": "media_max_width",
       "label": "Media max width",
@@ -418,6 +429,13 @@
           "label": "End"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "media_bleed",
+      "label": "Media reaches container edges",
+      "info": "On desktop, the media ignores the container padding on the top, bottom and media side.",
+      "default": false
     },
     {
       "type": "range",

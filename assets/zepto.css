@@ -282,8 +282,15 @@ h6,
   pointer-events: none;
 }
 
-.zp-deco__glow {
+/* Positions below are measured from the Figma frames (hero 1700x620, CTA 1700x470):
+   left/top = ornament center as a % of the container, width = % of container width. */
+.zp-deco__glow,
+.zp-deco__gear {
   position: absolute;
+  translate: -50% -50%;
+}
+
+.zp-deco__glow {
   border-radius: 50%;
   filter: blur(var(--zp-deco-blob-blur));
   opacity: var(--zp-deco-blob-opacity);
@@ -291,56 +298,103 @@ h6,
 
 .zp-deco__glow--1 {
   background: var(--zp-deco-blob-1);
-  width: 34%;
-  aspect-ratio: 0.8;
-  inset-block-start: -22%;
-  inset-inline-start: 3%;
+  width: 17.45%;
+  aspect-ratio: 296.6 / 517.6;
+  left: 5.04%;
+  top: 25.2%;
+  rotate: 21.8deg;
 }
 
 .zp-deco__glow--2 {
   background: var(--zp-deco-blob-2);
-  width: 32%;
-  aspect-ratio: 2.6;
-  inset-block-end: -10%;
-  inset-inline-end: -4%;
+  width: 11.34%;
+  aspect-ratio: 192.7 / 539;
+  left: 65.97%;
+  top: 100.8%;
+  rotate: 88.8deg;
+}
+
+.zp-deco__glow--3 {
+  background: var(--zp-deco-blob-3);
+  width: 31.94%;
+  aspect-ratio: 543 / 298.3;
+  left: 89.85%;
+  top: 10.84%;
+}
+
+.zp-deco__glow--cta {
+  background: var(--zp-deco-blob-cta);
+  width: 39.71%;
+  aspect-ratio: 675 / 252;
+  left: 88.91%;
+  top: 66.81%;
 }
 
 .zp-deco__dots {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 45%;
+  inset-inline-start: 44.06%;
   inset-inline-end: 0;
   opacity: var(--zp-deco-dots-opacity);
-  background-image: radial-gradient(circle, var(--zp-deco-dots-color) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(
+    circle,
+    var(--zp-deco-dots-color) 0,
+    color-mix(in srgb, var(--zp-deco-dots-color) 40%, transparent) calc(var(--zp-deco-dots-size) / 2),
+    transparent calc(var(--zp-deco-dots-size) / 2 + 0.5px)
+  );
   background-size: var(--zp-deco-dots-spacing) var(--zp-deco-dots-spacing);
-  mask-image: linear-gradient(to right, transparent, #000 25%);
+  background-position: calc(var(--zp-deco-dots-spacing) / -2 + 10px) 0;
 }
 
 .zp-deco__gear {
-  position: absolute;
-  width: clamp(140px, 22%, 360px);
   height: auto;
-  inset-block-end: -18%;
-  inset-inline-start: 20%;
   fill: var(--zp-deco-ornament-color);
   opacity: var(--zp-deco-ornament-opacity);
-}
-
-.zp-deco--cta .zp-deco__glow--1 {
-  inset-inline-start: auto;
-  inset-inline-end: 0;
-  inset-block-start: 10%;
-  background: var(--zp-deco-blob-1);
-}
-
-.zp-deco--cta .zp-deco__glow--2 {
-  display: none;
+  width: 25.06%;
+  aspect-ratio: 426.1 / 427.9;
+  left: 25.23%;
+  top: 98.7%;
+  rotate: 45deg;
 }
 
 .zp-deco--cta .zp-deco__gear {
-  inset-inline-start: auto;
-  inset-inline-end: 4%;
-  inset-block-end: -10%;
+  opacity: var(--zp-deco-ornament-opacity-cta);
+  width: 35.29%;
+  aspect-ratio: 600 / 603;
+  left: 93.18%;
+  top: 92.87%;
+  rotate: none;
+}
+
+@media screen and (max-width: 749px) {
+  .zp-deco__gear {
+    width: 70%;
+    left: 30%;
+    top: 100%;
+  }
+
+  .zp-deco--cta .zp-deco__gear {
+    width: 80%;
+    left: 95%;
+    top: 95%;
+  }
+
+  .zp-deco__dots {
+    inset-inline-start: 0;
+  }
+
+  .zp-deco__glow--1 {
+    width: 50%;
+  }
+
+  .zp-deco__glow--2 {
+    width: 30%;
+  }
+
+  .zp-deco__glow--3,
+  .zp-deco__glow--cta {
+    width: 80%;
+  }
 }
 
 /* ------------------------------------------------------------------ Footer font utility */
