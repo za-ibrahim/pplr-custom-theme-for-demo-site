@@ -210,6 +210,7 @@
       --color-border-rgb: {{ s.border.rgb }};
       --color-card-background: {{ card_bg }};
       --color-card-border: {{ s.card_border }};
+      {%- if settings.zp_scheme_buttons %}
       --color-primary-button-background: {{ s.button }};
       --color-primary-button-text: {{ s.button_label }};
       --color-primary-button-border: {{ s.button_border }};
@@ -223,6 +224,7 @@
       --color-secondary-button-hover-background: {{ secondary_hover | strip }};
       --color-secondary-button-hover-text: {{ s.secondary_button_label }};
       --color-secondary-button-hover-border: {{ s.secondary_button_border }};
+      {%- endif %}
       --color-pill: {{ s.pill }};
       --color-pill-text: {{ s.pill_text }};
       --color-pill-border: {{ s.pill_border }};

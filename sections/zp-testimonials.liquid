@@ -64,7 +64,7 @@
       </div>
     {%- endif -%}
     {%- if s.show_decorations -%}
-      {% render 'zp-decorations', layout: s.decoration_layout %}
+      {% render 'zp-decorations', layout: s.decoration_layout, show_glows: s.deco_show_glows, show_dots: s.deco_show_dots, show_gear: s.deco_show_gear, deco: s %}
     {%- endif -%}
 
     <div
@@ -589,7 +589,7 @@
       "id": "show_decorations",
       "label": "Show decorations",
       "default": false,
-      "info": "Glows, dot grid and gear ornament. Styled in Theme settings > Decorations."
+      "info": "Glows, dot grid and gear ornament. Defaults come from Theme settings > Decorations; override them for this section below."
     },
     {
       "type": "select",
@@ -607,6 +607,99 @@
         }
       ],
       "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "deco_show_glows",
+      "label": "Show color glows",
+      "default": true,
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "color",
+      "id": "deco_glow_1",
+      "label": "Glow color 1",
+      "info": "Empty = Theme settings > Decorations. Call to action placement uses color 1 only.",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_glows }}"
+    },
+    {
+      "type": "color",
+      "id": "deco_glow_2",
+      "label": "Glow color 2",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_glows and section.settings.decoration_layout == 'hero' }}"
+    },
+    {
+      "type": "color",
+      "id": "deco_glow_3",
+      "label": "Glow color 3",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_glows and section.settings.decoration_layout == 'hero' }}"
+    },
+    {
+      "type": "number",
+      "id": "deco_glow_opacity",
+      "label": "Glow opacity (%)",
+      "info": "Empty = theme setting.",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_glows }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "deco_show_dots",
+      "label": "Show dot grid",
+      "default": true,
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "color",
+      "id": "deco_dots_color",
+      "label": "Dot color",
+      "info": "Empty = theme setting.",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_dots }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "deco_show_gear",
+      "label": "Show gear ornament",
+      "default": true,
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "color",
+      "id": "deco_gear_color",
+      "label": "Gear color",
+      "info": "Empty = theme setting.",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_gear }}"
+    },
+    {
+      "type": "number",
+      "id": "deco_gear_opacity",
+      "label": "Gear opacity (%)",
+      "info": "Empty = theme setting.",
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_show_gear }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "deco_image",
+      "label": "Custom decoration image",
+      "info": "Shown behind the content, on top of the glows. Use a transparent PNG or SVG.",
+      "visible_if": "{{ section.settings.show_decorations }}"
+    },
+    {
+      "type": "select",
+      "id": "deco_image_fit",
+      "label": "Custom image fit",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Fill" },
+        { "value": "contain", "label": "Fit" }
+      ],
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_image != blank }}"
+    },
+    {
+      "type": "number",
+      "id": "deco_image_opacity",
+      "label": "Custom image opacity (%)",
+      "default": 100,
+      "visible_if": "{{ section.settings.show_decorations and section.settings.deco_image != blank }}"
     },
     {
       "type": "header",

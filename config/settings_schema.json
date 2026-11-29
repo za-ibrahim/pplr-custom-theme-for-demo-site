@@ -63,8 +63,8 @@
         "type": "color_palette",
         "id": "color_palette",
         "default": {
-          "background": "#ffffff",
-          "foreground": "#000000"
+          "background": "#FFFFFF",
+          "foreground": "#172A2E"
         }
       }
     ]
@@ -137,37 +137,37 @@
           {
             "type": "color",
             "id": "button",
-            "label": "Primary button background",
+            "label": "Primary button background (when enabled in Buttons)",
             "default": "#67269D"
           },
           {
             "type": "color",
             "id": "button_label",
-            "label": "Primary button text",
+            "label": "Primary button text (when enabled in Buttons)",
             "default": "#FFFFFF"
           },
           {
             "type": "color",
             "id": "button_border",
-            "label": "Primary button border",
+            "label": "Primary button border (when enabled in Buttons)",
             "default": "#67269D"
           },
           {
             "type": "color",
             "id": "secondary_button",
-            "label": "Secondary button background",
+            "label": "Secondary button background (when enabled in Buttons)",
             "default": "#FFFFFF"
           },
           {
             "type": "color",
             "id": "secondary_button_label",
-            "label": "Secondary button text",
+            "label": "Secondary button text (when enabled in Buttons)",
             "default": "#172A2E"
           },
           {
             "type": "color",
             "id": "secondary_button_border",
-            "label": "Secondary button border",
+            "label": "Secondary button border (when enabled in Buttons)",
             "default": "#E3E3E3"
           },
           {
@@ -230,19 +230,19 @@
         "type": "color_background",
         "id": "gradient_1",
         "label": "Gradient 1",
-        "default": "linear-gradient(110deg, #DCF1EC 0%, #EDF5F4 55%, #E3EDD1 100%)"
+        "default": "linear-gradient(180deg, #280F47 0%, #5A2E78 100%)"
       },
       {
         "type": "color_background",
         "id": "gradient_2",
         "label": "Gradient 2",
-        "default": "linear-gradient(90deg, #F1F5E6 0%, #F1F5E6 45%, #D3EDE2 100%)"
+        "default": "linear-gradient(90deg, #2A1248 0%, #5F2A82 100%)"
       },
       {
         "type": "color_background",
         "id": "gradient_3",
         "label": "Gradient 3",
-        "default": "linear-gradient(180deg, #FBFFF0 0%, #FFFFFF 100%)"
+        "default": "linear-gradient(135deg, #FBFFF0 0%, #FFFFFF 100%)"
       }
     ]
   },
@@ -257,7 +257,7 @@
         "type": "color",
         "id": "page_text_color",
         "label": "t:settings.page_text_color",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#575757",
         "info": "t:info.page_text_color_default_info"
       },
       {
@@ -1103,7 +1103,7 @@
         "type": "color",
         "id": "page_background_color",
         "label": "t:settings.page_background_color",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "#FFFFFF"
       },
       {
         "type": "select",
@@ -1311,24 +1311,25 @@
         "type": "color",
         "id": "badge_sale_background_color",
         "label": "t:settings.badge_sale_background_color",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#EA5967"
       },
       {
         "type": "color",
         "id": "badge_sale_text_color",
-        "label": "t:settings.badge_sale_text_color"
+        "label": "t:settings.badge_sale_text_color",
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "badge_sold_out_background_color",
         "label": "t:settings.badge_sold_out_background_color",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "#F7FAEB"
       },
       {
         "type": "color",
         "id": "badge_sold_out_text_color",
         "label": "t:settings.badge_sold_out_text_color",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#172A2E"
       },
       {
         "type": "header",
@@ -1380,6 +1381,13 @@
     "name": "t:names.buttons",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "zp_scheme_buttons",
+        "label": "Use button colors from color schemes",
+        "default": false,
+        "info": "Off: every button uses the colors below. On: each color scheme's own button colors are used instead. Single buttons can also have their own color in their block settings."
+      },
+      {
         "type": "header",
         "content": "t:options.button_primary"
       },
@@ -1387,21 +1395,21 @@
         "type": "color",
         "id": "palette_primary_button_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#67269D",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_primary_button_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#FFFFFF",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_primary_button_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#67269D",
         "alpha": true
       },
       {
@@ -1464,21 +1472,21 @@
         "type": "color",
         "id": "palette_secondary_button_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#FFFFFF",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_secondary_button_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#172A2E",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_secondary_button_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#E3E3E3",
         "alpha": true
       },
       {
@@ -2404,19 +2412,19 @@
         "type": "color",
         "id": "drawer_background_color",
         "label": "t:settings.background_color",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "drawer_text_color",
         "label": "t:settings.text_color",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#172A2E"
       },
       {
         "type": "color",
         "id": "drawer_border_color",
         "label": "t:settings.border_color",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#E3E3E3",
         "alpha": true
       }
     ]
@@ -2453,19 +2461,19 @@
         "type": "color",
         "id": "palette_input_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "palette_input_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#172A2E"
       },
       {
         "type": "color",
         "id": "palette_input_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#E3E3E3"
       },
       {
         "type": "range",
@@ -2536,13 +2544,13 @@
         "type": "color",
         "id": "popover_background_color",
         "label": "t:settings.background_color",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "popover_text_color",
         "label": "t:settings.text_color",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "#172A2E"
       },
       {
         "type": "range",
@@ -2558,7 +2566,7 @@
         "type": "color",
         "id": "popover_border_color",
         "label": "t:settings.border_color",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#E3E3E3",
         "alpha": true
       },
       {
@@ -2581,7 +2589,7 @@
         "type": "color",
         "id": "popover_shadow_color",
         "label": "t:settings.shadow_color",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#172A2E",
         "alpha": true,
         "visible_if": "{{ settings.popover_drop_shadow == true }}"
       },
@@ -2615,7 +2623,7 @@
         "type": "color",
         "id": "search_backdrop_color",
         "label": "Page overlay color",
-        "default": "#DCE3E5"
+        "default": "#263D42"
       },
       {
         "type": "range",
@@ -2692,14 +2700,14 @@
         "type": "color",
         "id": "quick_add_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#FFFFFF",
         "visible_if": "{{ settings.quick_add == true }}"
       },
       {
         "type": "color",
         "id": "quick_add_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#172A2E",
         "visible_if": "{{ settings.quick_add == true }}"
       },
       {
@@ -2921,21 +2929,21 @@
         "type": "color",
         "id": "palette_variant_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#FFFFFF",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_variant_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#171717",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_variant_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#DDDDDD",
         "alpha": true
       },
       {
@@ -2946,21 +2954,21 @@
         "type": "color",
         "id": "palette_selected_variant_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#172A2E",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_selected_variant_text",
         "label": "t:settings.text",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "#FFFFFF",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_selected_variant_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#172A2E",
         "alpha": true
       },
       {

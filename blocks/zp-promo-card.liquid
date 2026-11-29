@@ -42,6 +42,7 @@
       class="{{ b.style_class }} zp-button{% if b.icon != 'none' %} zp-button-icon{% endif %} zp-promo__button"
       {% if zp_link != blank %}href="{{ zp_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
       {% if b.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+      style="{% render 'zp-button-colors', style: b.style_class, bg: b.button_bg, text: b.button_text %}"
     >
       {%- if b.icon == 'shopify' or b.icon == 'upload' -%}{%- render 'zp-icon', icon: b.icon -%}{%- endif -%}
       <span>{{ zp_label }}</span>
@@ -136,6 +137,17 @@
           "label": "Text link"
         }
       ]
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button color",
+      "info": "Empty = Theme settings > Buttons."
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color"
     },
     {
       "type": "select",

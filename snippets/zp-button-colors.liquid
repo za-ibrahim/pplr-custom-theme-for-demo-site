@@ -1,0 +1,38 @@
+{%- doc -%}
+  Outputs CSS custom properties that override a button's colors for one button.
+  Empty colors fall back to Theme settings > Buttons. Use inside a style attribute.
+
+  @param {string} style - Button style class: button, button-secondary, button-tertiary or button-accent
+  @param {color} [bg] - Background color
+  @param {color} [text] - Text color
+
+  @example
+  style="{% render 'zp-button-colors', style: block.settings.style_class, bg: block.settings.button_bg, text: block.settings.button_text %}"
+{%- enddoc -%}
+{%- liquid
+  case style
+    when 'button-secondary'
+      assign p = '--color-secondary-button-'
+    when 'button-tertiary'
+      assign p = '--color-tertiary-button-'
+    when 'button-accent'
+      assign p = '--color-accent-button-'
+    else
+      assign p = '--color-primary-button-'
+  endcase
+  if bg != blank and bg.alpha > 0
+    capture hover
+      render 'util-palette-hover-shift', color: bg
+    endcapture
+    assign hover = hover | strip
+    echo p | append: 'background:' | append: bg | append: ';'
+    echo p | append: 'border:' | append: bg | append: ';'
+    echo p | append: 'hover-background:' | append: hover | append: ';'
+    echo p | append: 'hover-border:' | append: hover | append: ';'
+    echo p | append: 'focus-outline:' | append: bg | append: ';'
+  endif
+  if text != blank and text.alpha > 0
+    echo p | append: 'text:' | append: text | append: ';'
+    echo p | append: 'hover-text:' | append: text | append: ';'
+  endif
+-%}

@@ -29,6 +29,8 @@
             "constrain_to_viewport": true,
             "media_fit": "cover",
             "media_radius": 0,
+            "zp_media_border": 1,
+            "zp_media_border_color": "#E3E3E3",
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -36,9 +38,7 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "zp_media_border": 1,
-            "zp_media_border_color": "#E3E3E3"
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -120,14 +120,14 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "text_color": "#1E1E1E",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "text_color": "#1E1E1E"
+                    "padding-inline-end": 0
                   },
                   "blocks": {}
                 },
@@ -145,16 +145,19 @@
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
+                    "text_color": "#280F47",
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0,
-                    "text_color": "#280F47"
+                    "padding-inline-end": 0
                   },
                   "blocks": {}
                 }
               },
-              "block_order": ["text_xpVMaM", "price_tVjtKg"]
+              "block_order": [
+                "text_xpVMaM",
+                "price_tVjtKg"
+              ]
             },
             "divider_VJhene": {
               "type": "_divider",
@@ -210,10 +213,10 @@
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
-                  "blocks": {},
-                  "disabled": true
+                  "blocks": {}
                 }
               },
               "block_order": []
@@ -241,16 +244,18 @@
                 "link_source": "install",
                 "label": "Install app",
                 "style_class": "button",
+                "button_bg": "#90A733",
+                "button_text": "#FFFFFF",
                 "icon": "shopify",
                 "color_scheme": "scheme-6",
                 "layout": "row",
+                "max_width": 100,
                 "radius": 16,
                 "padding_block": 27,
                 "padding_inline": 16,
                 "gap": 16,
                 "heading_size": 20,
                 "text_size": 14,
-                "max_width": 100,
                 "zp_space_above": 28,
                 "zp_text_gap": 10,
                 "zp_text_max_width": 307,
@@ -269,20 +274,19 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": false,
         "limit_details_width": false,
         "gap": 48,
-        "padding-block-start": 60,
-        "padding-block-end": 80,
         "zp_custom_layout": true,
         "zp_max_width": 1383,
         "zp_media_width": 57.6,
         "zp_column_gap": 80,
-        "zp_details_padding": 0
+        "zp_details_padding": 0,
+        "padding-block-start": 60,
+        "padding-block-end": 80
       }
     },
     "product_recommendations_qggXJq": {
@@ -391,10 +395,16 @@
               "blocks": {}
             }
           },
-          "block_order": ["product_card_gallery_DNizbJ", "product_title_M7MJkb", "price_gLWgA6"]
+          "block_order": [
+            "product_card_gallery_DNizbJ",
+            "product_title_M7MJkb",
+            "price_gLWgA6"
+          ]
         }
       },
-      "block_order": ["text_cbcgyb"],
+      "block_order": [
+        "text_cbcgyb"
+      ],
       "name": "t:names.product_recommendations",
       "settings": {
         "product": "{{ closest.product }}",
@@ -415,5 +425,8 @@
       }
     }
   },
-  "order": ["main", "product_recommendations_qggXJq"]
+  "order": [
+    "main",
+    "product_recommendations_qggXJq"
+  ]
 }
