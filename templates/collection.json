@@ -45,11 +45,11 @@
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
-            "type_preset": "paragraph",
+            "type_preset": "custom",
             "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "loose",
+            "font_size": "1.0625rem",
+            "line_height": "loose",
+            "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
             "background": false,
@@ -58,7 +58,8 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "text_color": "#575757"
           },
           "blocks": {}
         }
@@ -73,7 +74,7 @@
         "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 16,
+        "gap": 8,
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
@@ -88,8 +89,8 @@
         "border_width": 1,
         "border_opacity": 100,
         "border_radius": 0,
-        "padding-block-start": 64,
-        "padding-block-end": 56
+        "padding-block-start": 62,
+        "padding-block-end": 61
       }
     },
     "pills": {
@@ -110,7 +111,8 @@
         "padding_top": 0,
         "padding_bottom": 32,
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 24
+        "padding_bottom_mobile": 24,
+        "zp_content_max_width": 1552
       }
     },
     "main": {
@@ -158,7 +160,7 @@
                 "image_ratio": "square",
                 "border": "solid",
                 "border_width": 1,
-                "border_opacity": 100,
+                "border_opacity": 17,
                 "border_radius": 12,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -174,7 +176,7 @@
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h5",
+                "type_preset": "custom",
                 "font": "var(--font-subheading--family)",
                 "font_size": "1.125rem",
                 "line_height": "normal",
@@ -203,11 +205,13 @@
         "product_grid_width": "centered",
         "full_width_on_mobile": false,
         "columns_gap_horizontal": 32,
-        "columns_gap_vertical": 40,
+        "columns_gap_vertical": 42,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "padding-block-start": 0,
-        "padding-block-end": 80
+        "padding-block-end": 80,
+        "zp_columns_desktop": 4,
+        "zp_max_width": 1552
       }
     }
   },

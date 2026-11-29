@@ -87,7 +87,7 @@
 ></div>
 <div
   class="product-information section section--{{ content_width }} spacing-style{% if settings.zp_custom_layout %} zp-product-layout{% endif %}{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %} relative"
-  style="{% render 'spacing-style', settings: settings %} --gap: {{ settings.gap }}px;{% if settings.zp_custom_layout %} --zp-pi-max: {{ settings.zp_max_width }}px; --zp-pi-media: {{ settings.zp_media_width }}; --zp-pi-gap: {{ settings.zp_column_gap }}px;{% endif %}"
+  style="{% render 'spacing-style', settings: settings %} --gap: {{ settings.gap }}px;{% if settings.zp_custom_layout %} --zp-pi-max: {{ settings.zp_max_width }}px; --zp-pi-media: {{ settings.zp_media_width }}; --zp-pi-gap: {{ settings.zp_column_gap }}px; --zp-pi-details-pad: {{ settings.zp_details_padding | default: 0 }}px;{% endif %}"
   data-testid="product-information"
 >
   {% if settings.desktop_media_position == 'left' and product_has_media and request.page_type == 'product' %}

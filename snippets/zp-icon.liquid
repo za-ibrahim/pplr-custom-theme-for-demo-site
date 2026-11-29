@@ -1,7 +1,7 @@
 {%- doc -%}
   Zepto demo theme: small inline icons used by badges and buttons. Icons use currentColor.
 
-  @param {string} icon - One of: arrow, shopify, upload, diamond, star, check, sparkle.
+  @param {string} icon - One of: arrow, arrow-sm, shopify, upload, diamond, star, check, sparkle.
 {%- enddoc -%}
 {%- case icon -%}
   {%- when 'arrow' -%}
@@ -18,4 +18,6 @@
     <svg class="zp-icon zp-icon--check" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   {%- when 'sparkle' -%}
     <svg class="zp-icon zp-icon--sparkle" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 1.5c.6 4.3 2.4 6.6 7 8.5-4.6 1.9-6.4 4.2-7 8.5-.6-4.3-2.4-6.6-7-8.5 4.6-1.9 6.4-4.2 7-8.5Z" fill="currentColor"/></svg>
+  {%- when 'arrow-sm' -%}
+    <svg class="zp-icon zp-icon--arrow-sm" viewBox="0 0 14.0 12.0" width="14.0" height="12.0" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><path transform="matrix(1 0 0 1 0 0.002)" d="M7.86 0.22L13.06 5.08C13.14 5.15 13.2 5.24 13.24 5.33C13.28 5.42 13.3 5.52 13.3 5.62C13.3 5.72 13.28 5.82 13.24 5.91C13.2 6.01 13.14 6.09 13.06 6.16L7.86 11.02C7.79 11.09 7.7 11.15 7.6 11.19C7.5 11.23 7.39 11.25 7.29 11.25C7.18 11.25 7.07 11.23 6.97 11.19C6.87 11.15 6.78 11.09 6.71 11.02C6.63 10.95 6.57 10.87 6.53 10.77C6.49 10.68 6.47 10.58 6.47 10.48C6.47 10.38 6.49 10.28 6.53 10.19C6.57 10.1 6.63 10.01 6.71 9.94L10.51 6.39L0.82 6.39C0.6 6.39 0.39 6.3 0.24 6.16C0.09 6.02 0 5.82 0 5.62C0 5.42 0.09 5.22 0.24 5.08C0.39 4.94 0.6 4.86 0.82 4.86L10.51 4.86L6.71 1.3C6.56 1.16 6.47 0.97 6.47 0.76C6.47 0.66 6.49 0.56 6.53 0.47C6.57 0.38 6.63 0.29 6.71 0.22C6.78 0.15 6.87 0.1 6.97 0.06C7.07 0.02 7.18 -0 7.29 0C7.5 0 7.71 0.08 7.86 0.22L7.86 0.22Z" fill="currentColor" fill-rule="evenodd"/></svg>
 {%- endcase -%}

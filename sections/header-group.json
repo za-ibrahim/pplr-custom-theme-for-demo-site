@@ -26,7 +26,9 @@
             "case": "none",
             "link_label": "See whats new",
             "link_label_weight": "600",
-            "link_label_mobile": "below"
+            "link_label_mobile": "below",
+            "zp_letter_spacing": 0.5,
+            "zp_link_label_size": 14
           },
           "blocks": {}
         }
@@ -42,7 +44,7 @@
         "use_color_scheme": true,
         "color_scheme": "scheme-7",
         "zp_max_width": 760,
-        "zp_line_height": 1.4
+        "zp_line_height": 1.5
       }
     },
     "header_section": {
@@ -94,8 +96,8 @@
             "open_in_new_tab": false,
             "style_class": "button",
             "font_size": 0,
-            "padding_block": 14,
-            "padding_inline": 24,
+            "padding_block": 16,
+            "padding_inline": 26,
             "show_on_mobile": false
           },
           "blocks": {}
@@ -127,7 +129,16 @@
         "bottom_border_color": "#F0F0F0",
         "background_color_top": "#FFFFFF",
         "text_color_top": "#282828",
-        "zp_hide_account": true
+        "zp_hide_account": true,
+        "zp_padding_block": 14.5,
+        "zp_logo_menu_gap": 70,
+        "zp_menu_gap": 32,
+        "zp_menu_item_padding": 4,
+        "zp_menu_weight": "500",
+        "zp_menu_line_height": 24,
+        "zp_menu_no_dim": true,
+        "zp_actions_gap": 10,
+        "zp_cta_gap": 11
       }
     }
   },

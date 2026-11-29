@@ -27,6 +27,11 @@
         .product-grid--{{ section.id }}:is(.product-grid--grid) {
           --product-grid-columns-desktop: repeat(auto-fill, minmax({{ product_card_size }}, 1fr));
         }
+        {%- if section.settings.zp_columns_desktop != blank %}
+        .product-grid--{{ section.id }}:is(.product-grid--grid):not([product-grid-view='zoom-out']) {
+          --product-grid-columns-desktop: repeat({{ section.settings.zp_columns_desktop }}, minmax(0, 1fr));
+        }
+        {%- endif %}
 
 
       {% when 'organic' %}

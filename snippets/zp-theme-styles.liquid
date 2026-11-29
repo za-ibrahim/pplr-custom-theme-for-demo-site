@@ -18,6 +18,7 @@
 {% style %}
   {{ footer_font | font_face: font_display: 'swap' }}
   {{ footer_font_bold | font_face: font_display: 'swap' }}
+  {{ footer_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
 
   :root {
     /* Headings */
@@ -51,6 +52,30 @@
     --button-padding-block: {{ settings.button_padding_block }}px;
     --button-padding-inline: {{ settings.button_padding_inline }}px;
     --zp-button-font-size: {{ settings.button_font_size }}px;
+    --zp-button-line-height: {{ settings.button_line_height }}px;
+    --zp-button-icon-size: {{ settings.button_icon_size }}px;
+    --zp-button-icon-gap: {{ settings.button_icon_gap }}px;
+{%- for h in (1..6) -%}
+  {%- assign lh_key = 'zp_lh_h' | append: h -%}{%- assign ls_key = 'zp_ls_h' | append: h -%}
+    --font-h{{ h }}--line-height: {{ settings[lh_key] | divided_by: 100.0 }};
+    --font-h{{ h }}--letter-spacing: {{ settings[ls_key] }}px;
+{%- endfor %}
+    --font-paragraph--line-height: {{ settings.zp_lh_paragraph | divided_by: 100.0 }};
+    --zp-body-letter-spacing: {{ settings.zp_ls_body }}px;
+    --zp-button-line-height: {{ settings.button_line_height }}px;
+    --zp-tertiary-font: var(--font-{{ settings.zp_tertiary_font }}--family);
+    --zp-tertiary-weight: var(--font-{{ settings.zp_tertiary_font }}--weight);
+    --zp-tertiary-size: {{ settings.zp_tertiary_font_size }}px;
+    --zp-tertiary-pad: {{ settings.zp_tertiary_padding_block }}px;
+    --zp-button-icon-size: {{ settings.button_icon_size }}px;
+    --zp-button-icon-gap: {{ settings.button_icon_gap }}px;
+{%- for h in (1..6) -%}
+  {%- assign lh_key = 'zp_lh_h' | append: h -%}{%- assign ls_key = 'zp_ls_h' | append: h -%}
+    --font-h{{ h }}--line-height: {% if settings[lh_key] != blank %}{{ settings[lh_key] | divided_by: 100.0 }}{% else %}normal{% endif %};
+    --font-h{{ h }}--letter-spacing: {{ settings[ls_key] }}px;
+{%- endfor %}
+    --font-paragraph--line-height: {{ settings.zp_lh_paragraph | divided_by: 100.0 }};
+    --zp-body-letter-spacing: {{ settings.zp_ls_body }}px;
     --zp-button-font-weight: {% if settings.button_bold %}700{% else %}var(--font-body--weight){% endif %};
 
     /* Buttons: dark (tertiary) */

@@ -126,36 +126,31 @@
       "default": true
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "zp_max_width",
-      "label": "Content max width",
-      "min": 800,
-      "max": 1700,
-      "step": 10,
-      "unit": "px",
+      "label": "Content max width (px)",
       "default": 1300,
       "visible_if": "{{ section.settings.zp_custom_layout }}"
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "zp_media_width",
-      "label": "Media column width",
-      "min": 30,
-      "max": 70,
-      "step": 1,
-      "unit": "%",
+      "label": "Media column width (%)",
       "default": 50,
       "visible_if": "{{ section.settings.zp_custom_layout }}"
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "zp_column_gap",
-      "label": "Gap between columns",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
+      "label": "Gap between columns (px)",
       "default": 80,
+      "visible_if": "{{ section.settings.zp_custom_layout }}"
+    },
+    {
+      "type": "number",
+      "id": "zp_details_padding",
+      "label": "Details side padding (px)",
+      "default": 0,
       "visible_if": "{{ section.settings.zp_custom_layout }}"
     },
     {

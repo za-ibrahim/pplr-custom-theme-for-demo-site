@@ -6,8 +6,8 @@
   @param {string} alt - Alt text
 {%- enddoc -%}
 {%- liquid
-  assign zp_w = height | times: 3.0233 | ceil
-  assign zp_wm = height_mobile | times: 3.0233 | ceil
+  assign zp_w = height | times: 3.0233 | round
+  assign zp_wm = height_mobile | times: 3.0233 | round
 -%}
 <img
   src="{{ 'zp-logo.svg' | asset_url }}"

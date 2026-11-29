@@ -969,6 +969,130 @@
         "label": "Color italic words in headings",
         "default": true,
         "info": "Italic words in a heading show in the color scheme's highlight color instead of italics. Example: Loved by *110K+* merchants."
+      },
+      {
+        "type": "header",
+        "content": "Zepto: Exact line height and letter spacing"
+      },
+      {
+        "type": "paragraph",
+        "content": "Line height is a percentage of the font size. Empty = the font's natural line height."
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h1",
+        "label": "H1 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h1",
+        "label": "H1 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 1
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h2",
+        "label": "H2 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h2",
+        "label": "H2 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h3",
+        "label": "H3 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h3",
+        "label": "H3 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h4",
+        "label": "H4 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h4",
+        "label": "H4 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0.5
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h5",
+        "label": "H5 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h5",
+        "label": "H5 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0.5
+      },
+      {
+        "type": "number",
+        "id": "zp_lh_h6",
+        "label": "H6 line height (%)",
+        "info": "Leave empty for the font's natural line height (Figma \"Auto\")."
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_h6",
+        "label": "H6 letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "zp_lh_paragraph",
+        "label": "Paragraph line height",
+        "min": 80,
+        "max": 180,
+        "step": 1,
+        "unit": "%",
+        "default": 150
+      },
+      {
+        "type": "range",
+        "id": "zp_ls_body",
+        "label": "Body letter spacing",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "unit": "px",
+        "default": 0.5
       }
     ]
   },
@@ -1557,6 +1681,36 @@
       },
       {
         "type": "range",
+        "id": "button_line_height",
+        "label": "Button line height",
+        "min": 10,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "button_icon_size",
+        "label": "Button icon size",
+        "min": 12,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "button_icon_gap",
+        "label": "Space between button icon and label",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "range",
         "id": "button_padding_block",
         "label": "Vertical padding",
         "min": 4,
@@ -1600,6 +1754,54 @@
         "step": 1,
         "unit": "px",
         "default": 40
+      },
+      {
+        "type": "header",
+        "content": "Dark button (Add to cart)"
+      },
+      {
+        "type": "select",
+        "id": "zp_tertiary_font",
+        "label": "Font",
+        "default": "accent",
+        "options": [
+          {
+            "value": "body",
+            "label": "Body"
+          },
+          {
+            "value": "subheading",
+            "label": "Subheading"
+          },
+          {
+            "value": "heading",
+            "label": "Heading"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "zp_tertiary_font_size",
+        "label": "Font size",
+        "min": 12,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "zp_tertiary_padding_block",
+        "label": "Vertical padding",
+        "min": 4,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 17
       }
     ]
   },
@@ -2388,24 +2590,16 @@
         "content": "Zepto: Search modal"
       },
       {
-        "type": "range",
+        "type": "number",
         "id": "search_modal_width",
-        "label": "Width",
-        "min": 400,
-        "max": 1200,
-        "step": 10,
-        "unit": "px",
-        "default": 740
+        "label": "Width (px)",
+        "default": 743
       },
       {
-        "type": "range",
+        "type": "number",
         "id": "search_modal_top",
-        "label": "Distance from top",
-        "min": 0,
-        "max": 400,
-        "step": 4,
-        "unit": "px",
-        "default": 200
+        "label": "Distance from top (px)",
+        "default": 199
       },
       {
         "type": "range",

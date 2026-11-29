@@ -1,3 +1,18 @@
+{%- style -%}
+  @media screen and (min-width: 750px) {
+    #header-component {
+      --zp-header-pad-block: {{ section.settings.zp_padding_block }}px;
+      --zp-logo-menu-gap: {{ section.settings.zp_logo_menu_gap }}px;
+      --zp-menu-gap: {{ section.settings.zp_menu_gap }}px;
+      --zp-menu-item-pad: {{ section.settings.zp_menu_item_padding }}px;
+      --zp-menu-weight: {{ section.settings.zp_menu_weight }};
+      --zp-menu-lh: {{ section.settings.zp_menu_line_height }}px;
+      --zp-actions-gap: {{ section.settings.zp_actions_gap }}px;
+      --zp-cta-gap: {{ section.settings.zp_cta_gap }}px;
+      {%- if section.settings.zp_menu_no_dim %} --zp-menu-dim: 1;{% endif %}
+    }
+  }
+{%- endstyle -%}
 {% liquid
   assign order = 'logo,menu,localization,search,drawer_search,actions'
 
@@ -1370,6 +1385,110 @@
       "id": "zp_hide_account",
       "label": "Hide account icon",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Zepto: Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "zp_padding_block",
+      "label": "Header vertical padding",
+      "min": 0,
+      "max": 40,
+      "step": 0.5,
+      "unit": "px",
+      "default": 15.5
+    },
+    {
+      "type": "range",
+      "id": "zp_logo_menu_gap",
+      "label": "Space between logo and menu",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "zp_menu_gap",
+      "label": "Space between menu items",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "zp_menu_item_padding",
+      "label": "Menu item side padding",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "zp_menu_weight",
+      "label": "Menu font weight",
+      "default": "500",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "zp_menu_line_height",
+      "label": "Menu line height",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_menu_no_dim",
+      "label": "Keep all menu links full color",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "zp_actions_gap",
+      "label": "Space between header icons",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "zp_cta_gap",
+      "label": "Space before header button",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 11
     },
     {
       "type": "header",

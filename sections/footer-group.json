@@ -39,7 +39,7 @@
               "type": "logo",
               "settings": {
                 "unit": "pixel",
-                "pixel_height": 56,
+                "pixel_height": 60,
                 "custom_mobile_size": true,
                 "unit_mobile": "pixel",
                 "pixel_height_mobile": 48
@@ -57,7 +57,9 @@
                 "zp_hide_heading": true,
                 "zp_link_size": 20,
                 "show_as_accordion": false,
-                "link_preset": "paragraph"
+                "link_preset": "paragraph",
+                "padding-block-start": 0,
+                "padding-block-end": 0
               },
               "blocks": {}
             },
@@ -84,7 +86,7 @@
         "color_scheme": "scheme-5",
         "zp_use_footer_font": true,
         "padding-block-start": 44,
-        "padding-block-end": 16,
+        "padding-block-end": 0,
         "background_color": ""
       }
     },
@@ -113,7 +115,7 @@
         "zp_use_footer_font": true,
         "zp_layout": "center",
         "divider_thickness": 0,
-        "padding-block-start": 8,
+        "padding-block-start": 24,
         "padding-block-end": 44,
         "background_color": ""
       }

@@ -25,6 +25,10 @@
     --zp-promo-heading-size: {{ b.heading_size }}px;
     --zp-promo-text-size: {{ b.text_size }}px;
     --zp-promo-max-width: {{ b.max_width }}%;
+    --zp-promo-space-above: {{ b.zp_space_above | default: 0 }}px;
+    --zp-promo-text-gap: {{ b.zp_text_gap | default: 8 }}px;
+    {% if b.zp_text_max_width != blank %}--zp-promo-text-max: {{ b.zp_text_max_width }}px;{% endif %}
+    --zp-promo-btn-pad: {{ b.zp_button_padding_block | default: 16 }}px {{ b.zp_button_padding_inline | default: 26 }}px;
     {% if b.background_style != 'scheme' %}--zp-scheme-background: var(--zp-{{ b.background_style | replace: '_', '-' }});{% endif %}
   "
   {{ block.shopify_attributes }}
@@ -276,6 +280,36 @@
       "step": 1,
       "default": 14,
       "unit": "px"
+    },
+    {
+      "type": "number",
+      "id": "zp_space_above",
+      "label": "Extra space above (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "zp_text_gap",
+      "label": "Space between heading and text (px)",
+      "default": 10
+    },
+    {
+      "type": "number",
+      "id": "zp_text_max_width",
+      "label": "Text max width (px)",
+      "info": "Empty = no limit."
+    },
+    {
+      "type": "number",
+      "id": "zp_button_padding_block",
+      "label": "Button vertical padding (px)",
+      "default": 10
+    },
+    {
+      "type": "number",
+      "id": "zp_button_padding_inline",
+      "label": "Button side padding (px)",
+      "default": 14
     }
   ],
   "presets": [

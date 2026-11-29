@@ -30,7 +30,15 @@
     --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
     --zp-radius: {{ s.container_radius }}px;
     --zp-padding: {{ s.container_padding }}px;
+    {%- if s.container_padding_top != blank %} --zp-pad-top: {{ s.container_padding_top }}px;{% endif %}
+    {%- if s.container_padding_bottom != blank %} --zp-pad-bottom: {{ s.container_padding_bottom }}px;{% endif %}
     --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+    {%- if s.container_padding_top_mobile != blank %} --zp-pad-top-m: {{ s.container_padding_top_mobile }}px;{% endif %}
+    {%- if s.container_padding_bottom_mobile != blank %} --zp-pad-bottom-m: {{ s.container_padding_bottom_mobile }}px;{% endif %}
+    {%- if s.zp_container_radius_mobile != blank %} --zp-radius-m: {{ s.zp_container_radius_mobile }}px;{% endif %}
+    {%- if s.zp_padding_block != blank %}
+    --zp-padding-block: {{ s.zp_padding_block }}px;
+    {%- endif %}
   }
 
   #shopify-section-{{ section.id }} .zp-surface,
@@ -73,6 +81,7 @@
         --zp-split-align-mobile: {{ s.text_alignment_mobile }};
         --zp-content-max: {{ s.content_max_width }}px;
         --zp-content-gap: {{ s.content_gap }}px;
+        --zp-padding-block: {{ s.zp_padding_block }}px;
       "
     >
       <div class="zp-split__content">
@@ -81,7 +90,8 @@
             {%- when 'badge' -%}
               <span
                 class="zp-badge"
-                style="--zp-badge-icon: {{ block.settings.icon_color }};{% if block.settings.background_color != blank %} --zp-badge-background: {{ block.settings.background_color }};{% endif %}{% if block.settings.text_color != blank %} --zp-badge-text: {{ block.settings.text_color }};{% endif %}"
+                data-zp-space="{{ block.settings.zp_space_before }}"
+                style="--zp-space: {{ block.settings.zp_space_before }}px; --zp-space-m: {{ block.settings.zp_space_before_mobile | default: block.settings.zp_space_before }}px; --zp-badge-icon: {{ block.settings.icon_color }};{% if block.settings.background_color != blank %} --zp-badge-background: {{ block.settings.background_color }};{% endif %}{% if block.settings.text_color != blank %} --zp-badge-text: {{ block.settings.text_color }};{% endif %}"
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.icon_image != blank -%}
@@ -94,7 +104,8 @@
             {%- when 'heading' -%}
               <div
                 class="zp-split__heading {{ block.settings.size }}"
-                style="--zp-block-max-width: {{ block.settings.max_width }}px;"
+                data-zp-space="{{ block.settings.zp_space_before }}"
+                style="--zp-space: {{ block.settings.zp_space_before }}px; --zp-space-m: {{ block.settings.zp_space_before_mobile | default: block.settings.zp_space_before }}px; --zp-block-max-width: {{ block.settings.max_width }}px;"
                 {{ block.shopify_attributes }}
               >
                 {{ block.settings.heading }}
@@ -102,13 +113,14 @@
             {%- when 'text' -%}
               <div
                 class="zp-split__text rte"
-                style="--zp-block-max-width: {{ block.settings.max_width }}px;{% if block.settings.font_size > 0 %} --zp-text-size: {{ block.settings.font_size }}px;{% endif %}"
+                data-zp-space="{{ block.settings.zp_space_before }}"
+                style="--zp-space: {{ block.settings.zp_space_before }}px; --zp-space-m: {{ block.settings.zp_space_before_mobile | default: block.settings.zp_space_before }}px; --zp-block-max-width: {{ block.settings.max_width }}px;{% if block.settings.font_size > 0 %} --zp-text-size: {{ block.settings.font_size }}px;{% endif %}"
                 {{ block.shopify_attributes }}
               >
                 {{ block.settings.text }}
               </div>
             {%- when 'button' -%}
-              <div class="zp-split__buttons">
+              <div class="zp-split__buttons" data-zp-space="{{ block.settings.zp_space_before }}" style="--zp-space: {{ block.settings.zp_space_before }}px; --zp-space-m: {{ block.settings.zp_space_before_mobile | default: block.settings.zp_space_before }}px;">
                 {%- liquid
   assign zp_label = block.settings.label
   assign zp_link = block.settings.link
@@ -159,9 +171,20 @@
                 </div>
               {%- endif -%}
             {%- elsif s.zp_default_image != blank and settings.zp_bundled_images -%}
-              <div class="zp-split__image">
-                {%- render 'zp-image', fallback: s.zp_default_image, loading: 'lazy', alt: s.image.alt -%}
+              {%- liquid
+                assign zp_loading = 'lazy'
+                if section.index <= 2
+                  assign zp_loading = 'eager'
+                endif
+              -%}
+              <div class="zp-split__image{% if s.zp_default_image_mobile != blank %} zp-hide-mobile{% endif %}">
+                {%- render 'zp-image', fallback: s.zp_default_image, loading: zp_loading, alt: s.image.alt -%}
               </div>
+              {%- if s.zp_default_image_mobile != blank -%}
+                <div class="zp-split__image zp-hide-desktop">
+                  {%- render 'zp-image', fallback: s.zp_default_image_mobile, loading: zp_loading, alt: s.image.alt -%}
+                </div>
+              {%- endif -%}
             {%- else -%}
               <div class="zp-split__image zp-split__image--placeholder">
                 {{ 'image' | placeholder_svg_tag: 'zp-placeholder' }}
@@ -401,6 +424,13 @@
       "visible_if": "{{ section.settings.media_type == 'image' }}"
     },
     {
+      "type": "text",
+      "id": "zp_default_image_mobile",
+      "label": "Default mobile image file",
+      "info": "Bundled theme file shown on mobile when no mobile image is selected.",
+      "visible_if": "{{ section.settings.media_type == 'image' }}"
+    },
+    {
       "type": "range",
       "id": "media_max_width",
       "label": "Media max width",
@@ -603,15 +633,28 @@
       "visible_if": "{{ section.settings.container == 'boxed' }}"
     },
     {
-      "type": "range",
+      "type": "number",
+      "id": "zp_container_radius_mobile",
+      "label": "Container corner radius on mobile (px)",
+      "info": "Empty = same as desktop."
+    },
+    {
+      "type": "number",
       "id": "container_padding",
-      "label": "Inner padding (desktop)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 96,
-      "unit": "px",
-      "visible_if": "{{ section.settings.container == 'boxed' }}"
+      "label": "Container padding (px)",
+      "default": 96
+    },
+    {
+      "type": "number",
+      "id": "container_padding_top",
+      "label": "Container top padding (desktop, px)",
+      "info": "Empty = container padding."
+    },
+    {
+      "type": "number",
+      "id": "container_padding_bottom",
+      "label": "Container bottom padding (desktop, px)",
+      "info": "Empty = container padding."
     },
     {
       "type": "range",
@@ -623,6 +666,24 @@
       "default": 18,
       "unit": "px",
       "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "number",
+      "id": "container_padding_top_mobile",
+      "label": "Container top padding (mobile, px)",
+      "info": "Empty = mobile container padding."
+    },
+    {
+      "type": "number",
+      "id": "container_padding_bottom_mobile",
+      "label": "Container bottom padding (mobile, px)",
+      "info": "Empty = mobile container padding."
+    },
+    {
+      "type": "number",
+      "id": "zp_padding_block",
+      "label": "Container vertical padding (desktop, px)",
+      "default": 96
     },
     {
       "type": "checkbox",
@@ -653,44 +714,28 @@
       "content": "Spacing"
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_top",
-      "label": "Top (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 40,
-      "unit": "px"
+      "label": "Top padding (px)",
+      "default": 40
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_bottom",
-      "label": "Bottom (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 40,
-      "unit": "px"
+      "label": "Bottom padding (px)",
+      "default": 40
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_top_mobile",
-      "label": "Top (mobile)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 16,
-      "unit": "px"
+      "label": "Top padding mobile (px)",
+      "default": 16
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_bottom_mobile",
-      "label": "Bottom (mobile)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 32,
-      "unit": "px"
+      "label": "Bottom padding mobile (px)",
+      "default": 32
     },
     {
       "type": "header",
@@ -770,6 +815,18 @@
           "type": "color",
           "id": "text_color",
           "label": "Text override"
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before",
+          "label": "Space above (px)",
+          "info": "Leave empty to use the section's content gap."
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before_mobile",
+          "label": "Space above on mobile (px)",
+          "info": "Empty = same as desktop."
         }
       ]
     },
@@ -818,6 +875,18 @@
           "step": 10,
           "default": 720,
           "unit": "px"
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before",
+          "label": "Space above (px)",
+          "info": "Leave empty to use the section's content gap."
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before_mobile",
+          "label": "Space above on mobile (px)",
+          "info": "Empty = same as desktop."
         }
       ]
     },
@@ -852,6 +921,18 @@
           "step": 10,
           "default": 600,
           "unit": "px"
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before",
+          "label": "Space above (px)",
+          "info": "Leave empty to use the section's content gap."
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before_mobile",
+          "label": "Space above on mobile (px)",
+          "info": "Empty = same as desktop."
         }
       ]
     },
@@ -955,6 +1036,18 @@
           "id": "full_width_mobile",
           "label": "Full width on mobile",
           "default": false
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before",
+          "label": "Space above (px)",
+          "info": "Leave empty to use the section's content gap."
+        },
+        {
+          "type": "number",
+          "id": "zp_space_before_mobile",
+          "label": "Space above on mobile (px)",
+          "info": "Empty = same as desktop."
         }
       ]
     },

@@ -17,7 +17,21 @@
 {%- if image != blank -%}
   {{ image | image_url: width: width | image_tag: loading: zp_loading, sizes: sizes, widths: widths, alt: alt }}
 {%- elsif zp_fb != blank and settings.zp_bundled_images -%}
-  <img src="{{ zp_fb | asset_url }}" alt="{{ alt | escape }}" loading="{{ zp_loading }}" decoding="async">
+  {%- liquid
+    assign zp_dims = 'zp-cta-collage.png:1800x1022|zp-cta-collage.webp:1740x940|zp-cta-tumbler-decal.png:500x500|zp-cta-tumbler.png:700x1139|zp-hero-collage-mobile.webp:1086x801|zp-hero-collage.webp:1740x1240|zp-hero-mug-decal.png:300x300|zp-hero-mug.png:900x900|zp-hero-photo-ornament.jpg:800x800|zp-hero-photo-pillow.jpg:700x700|zp-hero-ring.png:1000x1000|zp-step-1.png:900x651|zp-step-2.png:900x609|zp-step-3.png:900x619|zp-step-4.png:900x492|zp-style-font-color-picker.jpg:900x1348|zp-style-image-color-choice.jpg:900x1200|zp-style-monogram-text.jpg:900x656|zp-style-single-multiple-image-upload.jpg:900x675|zp-style-text-and-engraving-effect.jpg:900x900|zp-style-text-embossing-effect.jpg:900x600|zp-type-apparel.jpg:900x900|zp-type-jewelry.jpg:600x600|zp-type-leather-bags.jpg:900x900|zp-type-mug-drinkware.jpg:900x900|zp-type-ornaments.jpg:900x900|zp-type-phone.jpg:900x900|zp-type-pillow-blanket.jpg:900x900|zp-type-wall-art-frames.jpg:900x900' | split: '|'
+    assign zp_w = 1000
+    assign zp_h = 1000
+    for zp_d in zp_dims
+      assign zp_pair = zp_d | split: ':'
+      if zp_pair[0] == zp_fb
+        assign zp_wh = zp_pair[1] | split: 'x'
+        assign zp_w = zp_wh[0]
+        assign zp_h = zp_wh[1]
+        break
+      endif
+    endfor
+  -%}
+  <img src="{{ zp_fb | asset_url }}" alt="{{ alt | escape }}" width="{{ zp_w }}" height="{{ zp_h }}" loading="{{ zp_loading }}" decoding="async">
 {%- elsif placeholder != blank -%}
   {{ placeholder | placeholder_svg_tag: 'zp-placeholder' }}
 {%- endif -%}

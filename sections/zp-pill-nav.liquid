@@ -30,7 +30,12 @@
     --zp-spacing-bottom-mobile: {{ s.padding_bottom_mobile }}px;
     --zp-radius: {{ s.container_radius }}px;
     --zp-padding: {{ s.container_padding }}px;
+    {%- if s.container_padding_top != blank %} --zp-pad-top: {{ s.container_padding_top }}px;{% endif %}
+    {%- if s.container_padding_bottom != blank %} --zp-pad-bottom: {{ s.container_padding_bottom }}px;{% endif %}
     --zp-padding-mobile: {{ s.container_padding_mobile }}px;
+    {%- if s.container_padding_top_mobile != blank %} --zp-pad-top-m: {{ s.container_padding_top_mobile }}px;{% endif %}
+    {%- if s.container_padding_bottom_mobile != blank %} --zp-pad-bottom-m: {{ s.container_padding_bottom_mobile }}px;{% endif %}
+    {%- if s.zp_container_radius_mobile != blank %} --zp-radius-m: {{ s.zp_container_radius_mobile }}px;{% endif %}
   }
 
   #shopify-section-{{ section.id }} .zp-surface,
@@ -80,7 +85,7 @@
       assign zp_current = request.path
       assign zp_count = 0
     -%}
-    <nav class="zp-pill-nav zp-pill-nav--{{ s.alignment }} zp-pill-nav--mobile-{{ s.mobile_layout }}" aria-label="{{ s.aria_label | escape }}">
+    <nav{% if s.zp_content_max_width != blank %} style="--zp-content-max: {{ s.zp_content_max_width }}px;"{% endif %} class="zp-pill-nav zp-pill-nav--{{ s.alignment }} zp-pill-nav--mobile-{{ s.mobile_layout }}" aria-label="{{ s.aria_label | escape }}">
       <ul class="zp-pills list-unstyled" role="list" style="--zp-pill-max: {{ s.max_visible }};">
         {%- if s.show_all -%}
           {%- assign zp_count = zp_count | plus: 1 -%}
@@ -233,6 +238,12 @@
       ]
     },
     {
+      "type": "number",
+      "id": "zp_content_max_width",
+      "label": "Content max width (px)",
+      "info": "Empty = page width."
+    },
+    {
       "type": "select",
       "id": "mobile_layout",
       "label": "Mobile",
@@ -355,15 +366,28 @@
       "visible_if": "{{ section.settings.container == 'boxed' }}"
     },
     {
-      "type": "range",
+      "type": "number",
+      "id": "zp_container_radius_mobile",
+      "label": "Container corner radius on mobile (px)",
+      "info": "Empty = same as desktop."
+    },
+    {
+      "type": "number",
       "id": "container_padding",
-      "label": "Inner padding (desktop)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 0,
-      "unit": "px",
-      "visible_if": "{{ section.settings.container == 'boxed' }}"
+      "label": "Container padding (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "container_padding_top",
+      "label": "Container top padding (desktop, px)",
+      "info": "Empty = container padding."
+    },
+    {
+      "type": "number",
+      "id": "container_padding_bottom",
+      "label": "Container bottom padding (desktop, px)",
+      "info": "Empty = container padding."
     },
     {
       "type": "range",
@@ -375,6 +399,18 @@
       "default": 0,
       "unit": "px",
       "visible_if": "{{ section.settings.container == 'boxed' }}"
+    },
+    {
+      "type": "number",
+      "id": "container_padding_top_mobile",
+      "label": "Container top padding (mobile, px)",
+      "info": "Empty = mobile container padding."
+    },
+    {
+      "type": "number",
+      "id": "container_padding_bottom_mobile",
+      "label": "Container bottom padding (mobile, px)",
+      "info": "Empty = mobile container padding."
     },
     {
       "type": "checkbox",
@@ -405,44 +441,28 @@
       "content": "Spacing"
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_top",
-      "label": "Top (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 0,
-      "unit": "px"
+      "label": "Top padding (px)",
+      "default": 0
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_bottom",
-      "label": "Bottom (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 32,
-      "unit": "px"
+      "label": "Bottom padding (px)",
+      "default": 32
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_top_mobile",
-      "label": "Top (mobile)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 0,
-      "unit": "px"
+      "label": "Top padding mobile (px)",
+      "default": 0
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "padding_bottom_mobile",
-      "label": "Bottom (mobile)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "default": 24,
-      "unit": "px"
+      "label": "Bottom padding mobile (px)",
+      "default": 24
     },
     {
       "type": "header",

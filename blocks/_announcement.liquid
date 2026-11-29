@@ -27,12 +27,12 @@
     {{ block.shopify_attributes }}
     aria-hidden="{% if block_index == 0 %}false{% else %}true{% endif %}"
   >
-    <p class="announcement-bar__text">
+    <p class="announcement-bar__text"{% if block_settings.zp_letter_spacing > 0 %} style="letter-spacing: {{ block_settings.zp_letter_spacing }}px;"{% endif %}>
       {{ block.settings.text }}
       {%- if block_settings.link_label != blank %}
         <span
           class="zp-announcement__cta zp-announcement__cta--{{ block_settings.link_label_mobile }}"
-          style="--zp-cta-weight: {{ block_settings.link_label_weight }};{% if block_settings.link_label_color != blank %} --zp-cta-color: {{ block_settings.link_label_color }};{% endif %}"
+          style="--zp-cta-weight: {{ block_settings.link_label_weight }}; --zp-cta-size: {{ block_settings.zp_link_label_size }}px;{% if block_settings.link_label_color != blank %} --zp-cta-color: {{ block_settings.link_label_color }};{% endif %}"
         >
           {{- block_settings.link_label -}}
         </span>
@@ -99,6 +99,16 @@
         }
       ],
       "visible_if": "{{ block.settings.link_label != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "zp_link_label_size",
+      "label": "Link label size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
     },
     {
       "type": "color",
@@ -286,6 +296,17 @@
         }
       ],
       "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "zp_letter_spacing",
+      "label": "Custom letter spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "unit": "px",
+      "default": 0.5,
+      "info": "Overrides the letter spacing above when not 0."
     },
     {
       "type": "select",
