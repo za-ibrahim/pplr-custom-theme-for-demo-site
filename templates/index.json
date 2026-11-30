@@ -225,6 +225,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
             "subtitle": "Initials, charms, engraving",
@@ -235,6 +236,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-ornaments.jpg",
             "title": "Ornaments",
             "subtitle": "Couples, dates, holiday names",
@@ -245,6 +247,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
             "subtitle": "Family names, birth flowers",
@@ -255,6 +258,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
             "subtitle": "Photo prints, posters, canvas",
@@ -265,6 +269,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-phone.jpg",
             "title": "Phone",
             "subtitle": "Initials, colors, photos",
@@ -275,6 +280,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
             "subtitle": "Monograms, embossing",
@@ -285,6 +291,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
             "subtitle": "Mugs, tumblers, bottles",
@@ -295,6 +302,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
+            "zp_custom_text": false,
             "zp_default_image": "zp-type-apparel.jpg",
             "title": "Apparel",
             "subtitle": "Names, photos, team numbers",
@@ -493,6 +501,12 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "zepto_product_personalizer_product_personalizer_page_7MLxbT": {
+              "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_page/7411210d-7b32-4c09-9455-e129e3be4729",
+              "settings": {
+                "product": "{{closest.product}}"
+              }
+            },
             "title": {
               "type": "text",
               "name": "t:names.title",
@@ -649,6 +663,7 @@
             }
           },
           "block_order": [
+            "zepto_product_personalizer_product_personalizer_page_7MLxbT",
             "title",
             "price",
             "options",
