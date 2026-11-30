@@ -815,9 +815,9 @@
           "type": "testimonial",
           "settings": {
             "rating": 5,
-            "quote": "<p>Our customers love being able to visualise their customised product, it really helps to differentiate our website in a competitive marketplace. Support is often very quick and if required the team will access our site to help fix the issue promptly, great if you’re a small business and lack technical confidence.</p>",
-            "author": "Flexitags",
-            "location": "United Kingdom"
+            "quote": "<p>Great customer service period. I recomend anyone to test the product and contact support for any issues first befor jumping into conclusions. The guys know what they do. They helped me from changing theme to custom colours to correcly setup price updates and Qty in the cart. I have tried many of the top products here, almost all, but Zepto support is second to none. Well done guys!!</p>",
+            "author": "Printeroo",
+            "location": "Australia"
           }
         },
         "t2": {
@@ -875,7 +875,7 @@
         "t6"
       ],
       "settings": {
-        "heading": "<h2>Loved by <em>110K+</em><br>merchants worldwide</h2>",
+        "heading": "<h2>Loved by <em>110K+</em><br/>merchants worldwide</h2>",
         "heading_size": "h2",
         "heading_alignment": "start",
         "heading_alignment_mobile": "start",
