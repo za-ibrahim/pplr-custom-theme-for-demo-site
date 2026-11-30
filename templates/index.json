@@ -246,7 +246,7 @@
         "type_pillow-blanket": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-pillow-blanket",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
@@ -257,7 +257,7 @@
         "type_wall-art-frames": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-wall-art-frames",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
@@ -268,7 +268,7 @@
         "type_phone": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-phone",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-phone.jpg",
             "title": "Phone",
@@ -279,7 +279,7 @@
         "type_leather-bags": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-leather-bags",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
@@ -290,7 +290,7 @@
         "type_mug-drinkware": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-mug-drinkware",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
@@ -301,7 +301,7 @@
         "type_apparel": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-apparel",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-apparel.jpg",
             "title": "Apparel",
