@@ -447,13 +447,6 @@
     "product_demo": {
       "type": "featured-product-information",
       "blocks": {
-        "zepto_product_personalizer_product_personalizer_page_BpWr6N": {
-          "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_page/7411210d-7b32-4c09-9455-e129e3be4729",
-          "disabled": true,
-          "settings": {
-            "product": "{{closest.product}}"
-          }
-        },
         "media-gallery": {
           "type": "_featured-product-information-carousel",
           "static": true,
@@ -508,12 +501,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "zepto_product_personalizer_product_personalizer_page_wrzYht": {
-              "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_page/7411210d-7b32-4c09-9455-e129e3be4729",
-              "settings": {
-                "product": "{{closest.product}}"
-              }
-            },
             "title": {
               "type": "text",
               "name": "t:names.title",
@@ -627,16 +614,12 @@
             }
           },
           "block_order": [
-            "zepto_product_personalizer_product_personalizer_page_wrzYht",
             "title",
             "price",
             "buy_buttons"
           ]
         }
       },
-      "block_order": [
-        "zepto_product_personalizer_product_personalizer_page_BpWr6N"
-      ],
       "settings": {
         "product": "chronos-c-200-series",
         "content_width": "content-center-aligned",

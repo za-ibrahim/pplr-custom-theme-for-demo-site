@@ -189,6 +189,13 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
+    "blocks": {
+      "5130444560245160269": {
+        "type": "shopify://apps/ipplr-v3/blocks/product_personalizer_main/019fac96-258f-7c99-81f5-6a0b1fdc4904",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
