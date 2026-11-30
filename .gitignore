@@ -1,3 +1,4 @@
 _design-assets/
 .DS_Store
 node_modules/
+*.zip

@@ -221,21 +221,6 @@
               },
               "block_order": []
             },
-            "personalizer_options": {
-              "type": "group",
-              "name": "Personalizer options",
-              "settings": {
-                "content_direction": "column",
-                "gap": 16,
-                "width": "fill",
-                "border": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "promo_card": {
               "type": "zp-promo-card",
               "settings": {
@@ -267,7 +252,6 @@
           "block_order": [
             "group_icgrde",
             "divider_VJhene",
-            "personalizer_options",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "promo_card"

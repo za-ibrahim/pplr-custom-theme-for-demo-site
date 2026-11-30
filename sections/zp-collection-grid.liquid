@@ -105,19 +105,20 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign c = block.settings.collection
-          assign card_title = block.settings.title | default: c.title
+          assign card_title = block.settings.title
           assign card_subtitle = block.settings.subtitle
-          if card_subtitle == blank and c != blank
-            assign card_subtitle = c.description | strip_html | truncatewords: 6
+          if c != blank and block.settings.zp_custom_text == false
+            assign card_title = c.title
+            assign card_subtitle = c.description | strip_html | strip | truncatewords: 6, ''
           endif
           assign card_link = block.settings.link | default: c.url
           assign card_image = block.settings.image
+          if card_image == blank and c != blank
+            assign card_image = c.featured_image
+          endif
           assign card_fallback = block.settings.zp_default_image | strip
           if settings.zp_bundled_images == false
             assign card_fallback = blank
-          endif
-          if card_image == blank and card_fallback == blank
-            assign card_image = c.featured_image
           endif
         -%}
         <div class="zp-type-card" {{ block.shopify_attributes }}>
@@ -828,18 +829,27 @@
           "type": "collection",
           "id": "collection",
           "label": "Collection",
-          "info": "Fills in the image, title, description and link. The fields below override them."
+          "info": "Uses the collection's image, title, description and link."
+        },
+        {
+          "type": "checkbox",
+          "id": "zp_custom_text",
+          "label": "Use custom title and subtitle",
+          "default": false,
+          "info": "Off: title and subtitle come from the selected collection. On: the fields below are shown instead.",
+          "visible_if": "{{ block.settings.collection != blank }}"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Image",
+          "info": "Overrides the collection image."
         },
         {
           "type": "text",
           "id": "zp_default_image",
           "label": "Default image file",
-          "info": "Bundled theme file shown when no image is selected, e.g. zp-hero-mug.png. Clear to turn off."
+          "info": "Bundled theme file shown when there is no image and no collection image, e.g. zp-hero-mug.png. Clear to turn off."
         },
         {
           "type": "text",
