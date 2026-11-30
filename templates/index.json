@@ -17,7 +17,9 @@
           "settings": {
             "text": "Built for Shopify",
             "icon": "diamond",
-            "icon_color": "#2E8BF0",
+            "icon_color": "#2e8bf0",
+            "background_color": "",
+            "text_color": "",
             "zp_space_before": 0
           }
         },
@@ -26,6 +28,7 @@
           "settings": {
             "heading": "<h1>Personalize your product made simple and easy</h1>",
             "size": "h1",
+            "size_mobile": "",
             "max_width": 720,
             "zp_space_before": 24,
             "zp_space_before_mobile": 9
@@ -46,7 +49,11 @@
           "settings": {
             "link_source": "trial",
             "label": "Start free trial",
+            "link": "",
+            "open_in_new_tab": false,
             "style_class": "button",
+            "button_bg": "",
+            "button_text": "",
             "icon": "none",
             "full_width_mobile": true,
             "zp_space_before": 32,
@@ -56,100 +63,105 @@
         "l1": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-hero-photo-ornament.jpg",
+            "zp_default_image": "zp-hero-photo-ornament.jpg",
             "x": 19,
             "y": 10,
             "width": 41,
+            "aspect_ratio": 100,
             "rotation": -9,
             "z_index": 2,
             "border_width": 7,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 19,
             "shadow": "card",
             "animation_delay": 0,
-            "aspect_ratio": 100,
-            "hide_mobile": false,
-            "zp_default_image": "zp-hero-photo-ornament.jpg"
+            "hide_mobile": false
           }
         },
         "l2": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-hero-photo-pillow.jpg",
+            "zp_default_image": "zp-hero-photo-pillow.jpg",
             "x": 60,
             "y": 6,
             "width": 34,
+            "aspect_ratio": 100,
             "rotation": 3,
             "z_index": 1,
             "border_width": 7,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 19,
             "shadow": "card",
             "animation_delay": 100,
-            "aspect_ratio": 100,
-            "hide_mobile": false,
-            "zp_default_image": "zp-hero-photo-pillow.jpg"
+            "hide_mobile": false
           }
         },
         "l3": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-hero-mug.png",
+            "zp_default_image": "zp-hero-mug.png",
             "x": 0,
             "y": 30,
             "width": 44,
+            "aspect_ratio": 0,
             "rotation": 0,
             "z_index": 3,
             "border_width": 0,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 0,
             "shadow": "none",
             "animation_delay": 200,
-            "aspect_ratio": 0,
-            "hide_mobile": false,
-            "zp_default_image": "zp-hero-mug.png"
+            "hide_mobile": false
           }
         },
         "l4": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-hero-mug-decal.png",
+            "zp_default_image": "zp-hero-mug-decal.png",
             "x": 13,
             "y": 54,
             "width": 17,
+            "aspect_ratio": 0,
             "rotation": 0,
             "z_index": 4,
             "border_width": 0,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 0,
             "shadow": "none",
             "animation_delay": 300,
-            "aspect_ratio": 0,
-            "hide_mobile": false,
-            "zp_default_image": "zp-hero-mug-decal.png"
+            "hide_mobile": false
           }
         },
         "l5": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-hero-ring.png",
+            "zp_default_image": "zp-hero-ring.png",
             "x": 49,
             "y": 58,
             "width": 51,
+            "aspect_ratio": 0,
             "rotation": 0,
             "z_index": 5,
             "border_width": 0,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 0,
             "shadow": "none",
             "animation_delay": 400,
-            "aspect_ratio": 0,
-            "hide_mobile": false,
-            "zp_default_image": "zp-hero-ring.png"
+            "hide_mobile": false
           }
         }
       },
-      "block_order": ["badge", "heading", "text", "button", "l1", "l2", "l3", "l4", "l5"],
+      "block_order": [
+        "badge",
+        "heading",
+        "text",
+        "button",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
       "settings": {
         "media_position": "right",
         "content_width": 46,
@@ -163,31 +175,47 @@
         "text_alignment_mobile": "start",
         "mobile_order": "content-first",
         "media_type": "image",
+        "zp_default_image": "zp-hero-collage.webp",
+        "zp_default_image_mobile": "zp-hero-collage-mobile.webp",
         "media_max_width": 100,
         "media_alignment": "center",
+        "media_bleed": true,
         "layers_height": 64,
         "layers_reference_width": 800,
         "layer_animation": "float-in",
         "layer_animation_duration": 900,
         "color_scheme": "scheme-2",
         "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "boxed",
         "container_radius": 30,
+        "zp_container_radius_mobile": 12,
         "container_padding": 96,
         "container_padding_mobile": 18,
+        "container_padding_top_mobile": 30,
+        "container_padding_bottom_mobile": 0,
+        "zp_padding_block": 83,
         "show_decorations": true,
         "decoration_layout": "hero",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 40,
         "padding_bottom": 40,
         "padding_top_mobile": 24,
         "padding_bottom_mobile": 32,
-        "zp_default_image": "zp-hero-collage.webp",
-        "media_bleed": true,
-        "zp_padding_block": 83,
-        "zp_default_image_mobile": "zp-hero-collage-mobile.webp",
-        "container_padding_top_mobile": 30,
-        "container_padding_bottom_mobile": 0,
-        "zp_container_radius_mobile": 12
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     },
     "product_types": {
@@ -196,73 +224,81 @@
         "type_jewelry": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-jewelry.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
             "subtitle": "Initials, charms, engraving",
-            "zp_default_image": "zp-type-jewelry.jpg"
+            "link": ""
           }
         },
         "type_ornaments": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-ornaments.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-ornaments.jpg",
             "title": "Ornaments",
             "subtitle": "Couples, dates, holiday names",
-            "zp_default_image": "zp-type-ornaments.jpg"
+            "link": ""
           }
         },
         "type_pillow-blanket": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-pillow-blanket.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
             "subtitle": "Family names, birth flowers",
-            "zp_default_image": "zp-type-pillow-blanket.jpg"
+            "link": ""
           }
         },
         "type_wall-art-frames": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-wall-art-frames.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
             "subtitle": "Photo prints, posters, canvas",
-            "zp_default_image": "zp-type-wall-art-frames.jpg"
+            "link": ""
           }
         },
         "type_phone": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-phone.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-phone.jpg",
             "title": "Phone",
             "subtitle": "Initials, colors, photos",
-            "zp_default_image": "zp-type-phone.jpg"
+            "link": ""
           }
         },
         "type_leather-bags": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-leather-bags.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
             "subtitle": "Monograms, embossing",
-            "zp_default_image": "zp-type-leather-bags.jpg"
+            "link": ""
           }
         },
         "type_mug-drinkware": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-mug-drinkware.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
             "subtitle": "Mugs, tumblers, bottles",
-            "zp_default_image": "zp-type-mug-drinkware.jpg"
+            "link": ""
           }
         },
         "type_apparel": {
           "type": "collection",
           "settings": {
-            "image": "shopify://shop_images/zp-type-apparel.jpg",
+            "collection": "",
+            "zp_default_image": "zp-type-apparel.jpg",
             "title": "Apparel",
             "subtitle": "Names, photos, team numbers",
-            "zp_default_image": "zp-type-apparel.jpg"
+            "link": ""
           }
         }
       },
@@ -291,6 +327,8 @@
         "column_gap_mobile": 16,
         "row_gap_mobile": 28,
         "image_ratio": "custom",
+        "zp_image_ratio_w": 401,
+        "zp_image_ratio_h": 362,
         "image_radius": 12,
         "image_border": 0,
         "title_size": 24,
@@ -300,15 +338,39 @@
         "show_arrow": "desktop",
         "arrow_style": "outline",
         "arrow_size": 38,
+        "arrow_background": "",
+        "arrow_icon_color": "#282828",
+        "arrow_border_color": "#dce7ea",
+        "arrow_hover_background": "#282828",
+        "arrow_hover_icon_color": "#ffffff",
         "color_scheme": "scheme-1",
+        "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "full",
+        "container_radius": 0,
+        "container_padding": 0,
+        "container_padding_mobile": 0,
+        "show_decorations": false,
+        "decoration_layout": "hero",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 48,
         "padding_bottom": 104,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32,
-        "arrow_background": "",
-        "zp_image_ratio_w": 401,
-        "zp_image_ratio_h": 362
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     },
     "demo_heading": {
@@ -321,15 +383,55 @@
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
-            "type_preset": "h2"
-          }
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         }
       },
-      "block_order": ["heading"],
+      "block_order": [
+        "heading"
+      ],
       "settings": {
         "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
         "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "use_color_scheme": false,
+        "color_scheme": "",
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 94
       }
@@ -342,23 +444,53 @@
           "static": true,
           "settings": {
             "aspect_ratio": "1",
+            "constrain_to_viewport": false,
             "media_fit": "contain",
             "media_radius": 0,
+            "zp_media_border": 1,
+            "zp_media_border_color": "#e3e3e3",
             "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "dots",
             "slideshow_mobile_controls_style": "dots",
-            "zp_media_border": 1,
-            "zp_media_border_color": "#E3E3E3"
-          }
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "product-details": {
           "type": "_product-details",
           "static": true,
           "settings": {
             "width": "fill",
-            "gap": 0,
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
             "details_position": "flex-start",
-            "sticky_details_desktop": false
+            "gap": 0,
+            "sticky_details_desktop": false,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "title": {
@@ -367,44 +499,88 @@
               "settings": {
                 "text": "<h3>{{ closest.product.title }}</h3>",
                 "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
                 "type_preset": "custom",
                 "font": "var(--font-accent--family)",
                 "font_size": "2rem",
                 "line_height": "tight",
-                "text_color": "#1E1E1E",
-                "padding-block-end": 8
-              }
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#1e1e1e",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "price": {
               "type": "price",
               "settings": {
-                "type_preset": "custom",
+                "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
+                "type_preset": "custom",
+                "width": "100%",
+                "alignment": "left",
                 "font": "var(--font-accent--family)",
                 "font_size": "1.375rem",
                 "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
                 "text_color": "#686363",
-                "padding-block-end": 24
-              }
+                "padding-block-start": 0,
+                "padding-block-end": 24,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "options": {
               "type": "group",
               "name": "Personalizer options",
               "settings": {
                 "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
                 "gap": 20,
                 "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "use_color_scheme": false,
+                "color_scheme": "",
+                "background_media": "none",
+                "background_color": "#ffffff",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
                 "border": "solid",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "#dcdfd0",
                 "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 16,
                 "padding-block-end": 16,
                 "padding-inline-start": 16,
-                "padding-inline-end": 16,
-                "border_color": "#DCDFD0",
-                "background_color": "#FFFFFF"
+                "padding-inline-end": 16
               },
               "blocks": {}
             },
@@ -412,49 +588,89 @@
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "text_color": "",
                 "show_pickup_availability": false,
-                "padding-block-start": 20
+                "show_physical_stores": true,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 20,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "quantity": {
                   "type": "quantity",
+                  "disabled": true,
                   "static": true,
-                  "settings": {},
-                  "disabled": true
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button-tertiary"
-                  }
+                    "style_class": "button-tertiary",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
-                  "disabled": true
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": []
             }
           },
-          "block_order": ["title", "price", "options", "buy_buttons"]
+          "block_order": [
+            "title",
+            "price",
+            "options",
+            "buy_buttons"
+          ]
         }
       },
       "settings": {
-        "product": "custom-watch",
+        "product": "image-slider-test-jewellary",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": false,
         "limit_details_width": true,
         "gap": 48,
-        "padding-block-start": 0,
-        "padding-block-end": 60,
         "zp_custom_layout": true,
         "zp_max_width": 1298,
         "zp_media_width": 50.5,
         "zp_column_gap": 78,
-        "zp_details_padding": 20
+        "zp_details_padding": 20,
+        "background_color": "",
+        "padding-block-start": 0,
+        "padding-block-end": 60
       }
     },
     "styles": {
@@ -463,49 +679,55 @@
         "style_text-and-engraving-effect": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-text-and-engraving-effect.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-text-and-engraving-effect.jpg",
             "title": "Text and engraving effect",
-            "zp_default_image": "zp-style-text-and-engraving-effect.jpg"
+            "link": ""
           }
         },
         "style_monogram-text": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-monogram-text.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-monogram-text.jpg",
             "title": "Monogram text",
-            "zp_default_image": "zp-style-monogram-text.jpg"
+            "link": ""
           }
         },
         "style_text-embossing-effect": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-text-embossing-effect.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-text-embossing-effect.jpg",
             "title": "Text embossing effect",
-            "zp_default_image": "zp-style-text-embossing-effect.jpg"
+            "link": ""
           }
         },
         "style_single-multiple-image-upload": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-single-multiple-image-upload.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-single-multiple-image-upload.jpg",
             "title": "Single & multiple image upload",
-            "zp_default_image": "zp-style-single-multiple-image-upload.jpg"
+            "link": ""
           }
         },
         "style_font-color-picker": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-font-color-picker.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-font-color-picker.jpg",
             "title": "Font & color picker",
-            "zp_default_image": "zp-style-font-color-picker.jpg"
+            "link": ""
           }
         },
         "style_image-color-choice": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/zp-style-image-color-choice.jpg",
+            "collection": "",
+            "zp_default_image": "zp-style-image-color-choice.jpg",
             "title": "Image & color choice",
-            "zp_default_image": "zp-style-image-color-choice.jpg"
+            "link": ""
           }
         }
       },
@@ -527,8 +749,10 @@
         "button_link_source": "custom",
         "button_label": "See more personalization",
         "button_link": "/collections",
+        "button_open_in_new_tab": false,
         "button_style_class": "button",
         "button_icon": "arrow",
+        "button_full_width_mobile": false,
         "per_view": 4.2,
         "per_view_tablet": 2.4,
         "per_view_mobile": 1.4,
@@ -536,24 +760,45 @@
         "gap": 24,
         "gap_mobile": 25,
         "show_arrows": false,
+        "autoplay": false,
+        "autoplay_speed": 4,
         "image_ratio": "1",
         "image_radius": 12,
         "title_size": 20,
         "title_size_mobile": 18,
         "card_text_gap": 12,
         "color_scheme": "scheme-3",
+        "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "boxed",
         "container_radius": 30,
         "container_padding": 50,
+        "container_padding_top": 69,
+        "container_padding_bottom": 82,
         "container_padding_mobile": 16,
+        "container_padding_top_mobile": 34,
+        "container_padding_bottom_mobile": 34,
+        "show_decorations": false,
+        "decoration_layout": "hero",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 84,
         "padding_bottom": 60,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 0,
-        "container_padding_top": 69,
-        "container_padding_bottom": 82,
-        "container_padding_top_mobile": 34,
-        "container_padding_bottom_mobile": 34
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     },
     "testimonials": {
@@ -614,7 +859,14 @@
           }
         }
       },
-      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6"],
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
       "settings": {
         "heading": "<h2>Loved by <em>110K+</em><br>merchants worldwide</h2>",
         "heading_size": "h2",
@@ -633,17 +885,41 @@
         "gap": 40,
         "gap_mobile": 16,
         "mobile_limit": 3,
+        "more_label": "Show more reviews",
+        "more_style": "button-secondary",
         "quote_size": 14,
         "author_size": 20,
-        "star_color": "#FFC42C",
-        "star_empty_color": "#E3E3E3",
+        "star_color": "#ffc42c",
+        "star_empty_color": "#e3e3e3",
         "star_size": 15,
         "color_scheme": "scheme-1",
+        "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "full",
+        "container_radius": 0,
+        "container_padding": 0,
+        "container_padding_mobile": 0,
+        "show_decorations": false,
+        "decoration_layout": "hero",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 80,
         "padding_bottom": 60,
         "padding_top_mobile": 40,
-        "padding_bottom_mobile": 32
+        "padding_bottom_mobile": 32,
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     },
     "steps": {
@@ -652,45 +928,50 @@
         "step1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/zp-step-1.png",
+            "zp_default_image": "zp-step-1.png",
             "title": "Add Product",
             "text": "<p>Add Zepto Product Personalizer from the Shopify App Store and turn on the app embed.</p>",
-            "background_color": "#F2F7F8",
-            "zp_default_image": "zp-step-1.png"
+            "number": "",
+            "background_color": "#f2f7f8"
           }
         },
         "step2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/zp-step-2.png",
+            "zp_default_image": "zp-step-2.png",
             "title": "Build your options",
             "text": "<p>Drag in text, photo upload, swatches and more. Add logic and extra charges where you need them.</p>",
-            "background_color": "#EEF5FA",
-            "zp_default_image": "zp-step-2.png"
+            "number": "",
+            "background_color": "#eef5fa"
           }
         },
         "step3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/zp-step-3.png",
+            "zp_default_image": "zp-step-3.png",
             "title": "Match your store",
             "text": "<p>Set fonts, colors and layout so the personalizer looks like part of your theme.</p>",
-            "background_color": "#EAF7F2",
-            "zp_default_image": "zp-step-3.png"
+            "number": "",
+            "background_color": "#eaf7f2"
           }
         },
         "step4": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/zp-step-4.png",
+            "zp_default_image": "zp-step-4.png",
             "title": "Start selling",
             "text": "<p>Orders arrive with every choice and upload attached, ready to produce.</p>",
-            "background_color": "#F6F9EA",
-            "zp_default_image": "zp-step-4.png"
+            "number": "",
+            "background_color": "#f6f9ea"
           }
         }
       },
-      "block_order": ["step1", "step2", "step3", "step4"],
+      "block_order": [
+        "step1",
+        "step2",
+        "step3",
+        "step4"
+      ],
       "settings": {
         "heading": "<h2>Easily create your first personalized order</h2>",
         "heading_size": "h2",
@@ -704,6 +985,7 @@
         "gap_mobile": 16,
         "card_radius": 24,
         "card_padding": 23,
+        "zp_card_border_color": "#e3e3e3",
         "image_inset": 0,
         "image_radius": 12,
         "image_height": 65.7,
@@ -713,13 +995,37 @@
         "text_size": 16,
         "show_numbers": true,
         "number_size": 38,
+        "number_background": "#ffffff",
+        "number_color": "#172a2e",
+        "number_border": "#dce7ea",
         "color_scheme": "scheme-1",
+        "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "full",
+        "container_radius": 0,
+        "container_padding": 0,
+        "container_padding_mobile": 0,
+        "show_decorations": false,
+        "decoration_layout": "hero",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 80,
         "padding_bottom": 60,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32,
-        "zp_card_border_color": "#E3E3E3"
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     },
     "cta": {
@@ -749,7 +1055,11 @@
           "settings": {
             "link_source": "install",
             "label": "Install from shopify store",
+            "link": "",
+            "open_in_new_tab": false,
             "style_class": "button",
+            "button_bg": "",
+            "button_text": "",
             "icon": "shopify",
             "full_width_mobile": false,
             "zp_space_before": 32
@@ -758,43 +1068,47 @@
         "l1": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-cta-tumbler.png",
+            "zp_default_image": "zp-cta-tumbler.png",
             "x": 0,
             "y": 0,
             "width": 100,
+            "aspect_ratio": 0,
             "rotation": 0,
             "z_index": 1,
             "border_width": 0,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 0,
             "shadow": "drop",
             "animation_delay": 0,
-            "aspect_ratio": 0,
-            "hide_mobile": false,
-            "zp_default_image": "zp-cta-tumbler.png"
+            "hide_mobile": false
           }
         },
         "l2": {
           "type": "layer",
           "settings": {
-            "image": "shopify://shop_images/zp-cta-tumbler-decal.png",
+            "zp_default_image": "zp-cta-tumbler-decal.png",
             "x": 14,
             "y": 26,
             "width": 68,
+            "aspect_ratio": 0,
             "rotation": 0,
             "z_index": 2,
             "border_width": 0,
-            "border_color": "#FFFFFF",
+            "border_color": "#ffffff",
             "radius": 0,
             "shadow": "none",
             "animation_delay": 200,
-            "aspect_ratio": 0,
-            "hide_mobile": false,
-            "zp_default_image": "zp-cta-tumbler-decal.png"
+            "hide_mobile": false
           }
         }
       },
-      "block_order": ["heading", "text", "button", "l1", "l2"],
+      "block_order": [
+        "heading",
+        "text",
+        "button",
+        "l1",
+        "l2"
+      ],
       "settings": {
         "media_position": "right",
         "content_width": 46,
@@ -808,31 +1122,57 @@
         "text_alignment_mobile": "center",
         "mobile_order": "content-first",
         "media_type": "image",
+        "zp_default_image": "zp-cta-collage.webp",
+        "zp_default_image_mobile": "",
         "media_max_width": 100,
         "media_alignment": "center",
+        "media_bleed": true,
         "layers_height": 164,
         "layers_reference_width": 300,
         "layer_animation": "float-in",
         "layer_animation_duration": 900,
         "color_scheme": "scheme-4",
         "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
         "container": "boxed",
         "container_radius": 30,
         "container_padding": 96,
         "container_padding_mobile": 30,
+        "container_padding_top_mobile": 36,
+        "container_padding_bottom_mobile": 11,
+        "zp_padding_block": 125,
         "show_decorations": true,
         "decoration_layout": "cta",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
         "padding_top": 80,
         "padding_bottom": 90,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 48,
-        "zp_default_image": "zp-cta-collage.webp",
-        "media_bleed": true,
-        "zp_padding_block": 125,
-        "container_padding_top_mobile": 36,
-        "container_padding_bottom_mobile": 11
+        "hide_mobile": false,
+        "hide_desktop": false
       }
     }
   },
-  "order": ["hero", "product_types", "demo_heading", "product_demo", "styles", "testimonials", "steps", "cta"]
+  "order": [
+    "hero",
+    "product_types",
+    "demo_heading",
+    "product_demo",
+    "styles",
+    "testimonials",
+    "steps",
+    "cta"
+  ]
 }
