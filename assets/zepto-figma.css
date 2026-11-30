@@ -712,3 +712,46 @@ body {
 }
 
 .zp-promo .zp-promo__heading { letter-spacing: 0; }
+
+/* Product media border: Horizon rounds slide width up to whole pixels, which pushed the
+   right edge of the border outside the clipped gallery. Keep slides at the exact width. */
+media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container {
+  --slide-width: 100%;
+}
+
+/* Quantity selector: keep the buttons inside the rounded border */
+.quantity-selector.quantity-selector {
+  overflow: hidden;
+  padding-inline: 0;
+}
+
+.quantity-selector.quantity-selector :is(.quantity-minus, .quantity-plus).button {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  background-color: transparent;
+}
+
+.quantity-selector.quantity-selector input {
+  flex: 0 0 auto;
+}
+
+/* Compact dropdown: hover intent + smooth close so quickly moving across the menu
+   does not flash a dropdown for a few milliseconds */
+@media screen and (min-width: 750px) {
+  .header-menu--zp-dropdown .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu {
+    opacity: 0;
+    transition: opacity 0.15s var(--animation-easing, ease), visibility 0s linear 0.15s;
+  }
+
+  .header-menu--zp-dropdown .menu-list__list-item:has([aria-expanded='true']) > .menu-list__submenu,
+  .header-menu--zp-dropdown .menu-list__list-item > .menu-list__submenu:hover {
+    opacity: 1;
+    transition: opacity 0.15s var(--animation-easing, ease) 0.12s, visibility 0s linear 0.12s;
+  }
+
+  .header-menu--zp-dropdown .menu-list__submenu-inner {
+    opacity: 1;
+    transition: none;
+  }
+}
