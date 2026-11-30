@@ -1019,7 +1019,7 @@
           "settings": {
             "link_source": "install",
             "label": "Install from shopify store",
-            "link": "",
+            "link": "https://apps.shopify.com/product-personalizer",
             "open_in_new_tab": false,
             "style_class": "button",
             "button_bg": "",
