@@ -224,7 +224,7 @@
         "type_jewelry": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "jewelry",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
@@ -235,7 +235,7 @@
         "type_ornaments": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "t-ornaments",
             "zp_custom_text": false,
             "zp_default_image": "zp-type-ornaments.jpg",
             "title": "Ornaments",
