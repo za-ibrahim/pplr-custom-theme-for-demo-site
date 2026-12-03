@@ -190,8 +190,8 @@
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
     "blocks": {
-      "5130444560245160269": {
-        "type": "shopify://apps/ipplr-v3/blocks/product_personalizer_main/019fac96-258f-7c99-81f5-6a0b1fdc4904",
+      "1692329972272007824": {
+        "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_main/7411210d-7b32-4c09-9455-e129e3be4729",
         "disabled": false,
         "settings": {}
       }
