@@ -872,3 +872,37 @@ a.zp-dropdown__heading:hover {
     row-gap: 32px;
   }
 }
+
+/* Search popup list: keep each thumbnail inside its own square and never show the
+   hover (secondary) image, which is absolutely positioned and covered the whole list */
+.zp-search--list .predictive-search-results__card--product .resource-card__media {
+  position: relative;
+  flex: none;
+  height: var(--zp-search-thumb);
+}
+
+.zp-search--list .predictive-search-results__card--product .resource-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zp-search--list .predictive-search-results__card--product .resource-card__image--secondary {
+  display: none;
+}
+
+/* Recently viewed products that no longer exist render as empty rows: hide them */
+.predictive-search-results__card:has(.resource-card__link[href='']) {
+  display: none;
+}
+
+/* Search popup list: the hover image is hidden, so keep the main thumbnail visible on hover */
+.zp-search--list .predictive-search-results__card--product .resource-card {
+  --resource-card-primary-image-opacity: 1;
+}
+
+.zp-search--list .predictive-search-results__card--product .resource-card:is(:hover, :focus-within) {
+  --resource-card-primary-image-opacity: 1;
+}
