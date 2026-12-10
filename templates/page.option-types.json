@@ -1,0 +1,258 @@
+{
+  "sections": {
+    "option_types": {
+      "type": "zp-option-types",
+      "blocks": {
+        "ot_01": {
+          "type": "option",
+          "settings": {
+            "title": "Single line text",
+            "category": "input",
+            "zp_default_image": "zp-ot-01-single-line-text.webp"
+          }
+        },
+        "ot_02": {
+          "type": "option",
+          "settings": {
+            "title": "Multi-line text",
+            "category": "input",
+            "zp_default_image": "zp-ot-02-multi-line-text.webp"
+          }
+        },
+        "ot_03": {
+          "type": "option",
+          "settings": {
+            "title": "Number",
+            "category": "input",
+            "zp_default_image": "zp-ot-03-number.webp"
+          }
+        },
+        "ot_04": {
+          "type": "option",
+          "settings": {
+            "title": "Monogram",
+            "category": "input",
+            "zp_default_image": "zp-ot-04-monogram.webp"
+          }
+        },
+        "ot_05": {
+          "type": "option",
+          "settings": {
+            "title": "Image upload",
+            "category": "input",
+            "zp_default_image": "zp-ot-05-image-upload.webp"
+          }
+        },
+        "ot_06": {
+          "type": "option",
+          "settings": {
+            "title": "File upload",
+            "category": "input",
+            "zp_default_image": "zp-ot-06-file-upload.webp"
+          }
+        },
+        "ot_07": {
+          "type": "option",
+          "settings": {
+            "title": "Date",
+            "category": "input",
+            "zp_default_image": "zp-ot-07-date.webp"
+          }
+        },
+        "ot_08": {
+          "type": "option",
+          "settings": {
+            "title": "Color picker",
+            "category": "input",
+            "zp_default_image": "zp-ot-08-color-picker.webp"
+          }
+        },
+        "ot_09": {
+          "type": "option",
+          "settings": {
+            "title": "Switch",
+            "category": "choices",
+            "zp_default_image": "zp-ot-09-swtich.webp"
+          }
+        },
+        "ot_10": {
+          "type": "option",
+          "settings": {
+            "title": "Dimension",
+            "category": "input",
+            "zp_default_image": "zp-ot-10-dimension.webp"
+          }
+        },
+        "ot_11": {
+          "type": "option",
+          "settings": {
+            "title": "Map",
+            "category": "input",
+            "zp_default_image": "zp-ot-11-map.webp"
+          }
+        },
+        "ot_12": {
+          "type": "option",
+          "settings": {
+            "title": "Image choice",
+            "category": "choices",
+            "zp_default_image": "zp-ot-12-image-choice.webp"
+          }
+        },
+        "ot_13": {
+          "type": "option",
+          "settings": {
+            "title": "Font picker",
+            "category": "choices",
+            "zp_default_image": "zp-ot-13-font-picker.webp"
+          }
+        },
+        "ot_14": {
+          "type": "option",
+          "settings": {
+            "title": "Image choice",
+            "category": "choices",
+            "zp_default_image": "zp-ot-14-image-choice.webp"
+          }
+        },
+        "ot_15": {
+          "type": "option",
+          "settings": {
+            "title": "Color choice",
+            "category": "choices",
+            "zp_default_image": "zp-ot-15-color-choice.webp"
+          }
+        },
+        "ot_16": {
+          "type": "option",
+          "settings": {
+            "title": "Button",
+            "category": "choices",
+            "zp_default_image": "zp-ot-16-button.webp"
+          }
+        },
+        "ot_17": {
+          "type": "option",
+          "settings": {
+            "title": "Dropdown",
+            "category": "choices",
+            "zp_default_image": "zp-ot-17-dropdown.webp"
+          }
+        },
+        "ot_18": {
+          "type": "option",
+          "settings": {
+            "title": "Radio",
+            "category": "choices",
+            "zp_default_image": "zp-ot-18-radio.webp"
+          }
+        },
+        "ot_19": {
+          "type": "option",
+          "settings": {
+            "title": "Checkbox",
+            "category": "choices",
+            "zp_default_image": "zp-ot-19-checkbox.webp"
+          }
+        },
+        "ot_20": {
+          "type": "option",
+          "settings": {
+            "title": "Text placeholder",
+            "category": "static",
+            "zp_default_image": "zp-ot-20-text-placeholder.webp"
+          }
+        },
+        "ot_21": {
+          "type": "option",
+          "settings": {
+            "title": "Paragraph",
+            "category": "static",
+            "zp_default_image": "zp-ot-21-paragraph.webp"
+          }
+        },
+        "ot_22": {
+          "type": "option",
+          "settings": {
+            "title": "Image placeholder",
+            "category": "static",
+            "zp_default_image": "zp-ot-22-image-placeholder.webp"
+          }
+        },
+        "ot_23": {
+          "type": "option",
+          "settings": {
+            "title": "Popup modal",
+            "category": "static",
+            "zp_default_image": "zp-ot-23-popup-modal.webp"
+          }
+        },
+        "ot_24": {
+          "type": "option",
+          "settings": {
+            "title": "Spacer",
+            "category": "static",
+            "zp_default_image": "zp-ot-24-spacer.webp"
+          }
+        },
+        "ot_25": {
+          "type": "option",
+          "settings": {
+            "title": "Divider",
+            "category": "static",
+            "zp_default_image": "zp-ot-25-divider.webp"
+          }
+        },
+        "ot_26": {
+          "type": "option",
+          "settings": {
+            "title": "Group",
+            "category": "layout",
+            "zp_default_image": "zp-ot-26-group.webp"
+          }
+        },
+        "ot_27": {
+          "type": "option",
+          "settings": {
+            "title": "Stepper",
+            "category": "layout",
+            "zp_default_image": "zp-ot-27-stepper.webp"
+          }
+        }
+      },
+      "block_order": [
+        "ot_01",
+        "ot_02",
+        "ot_03",
+        "ot_04",
+        "ot_05",
+        "ot_06",
+        "ot_07",
+        "ot_08",
+        "ot_09",
+        "ot_10",
+        "ot_11",
+        "ot_12",
+        "ot_13",
+        "ot_14",
+        "ot_15",
+        "ot_16",
+        "ot_17",
+        "ot_18",
+        "ot_19",
+        "ot_20",
+        "ot_21",
+        "ot_22",
+        "ot_23",
+        "ot_24",
+        "ot_25",
+        "ot_26",
+        "ot_27"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "option_types"
+  ]
+}
