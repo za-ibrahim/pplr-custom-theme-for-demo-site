@@ -15,6 +15,9 @@
     --zp-rel-bg: {{ s.background }};
     --zp-rel-heading: {{ s.heading_color }};
     --zp-rel-accent: {{ s.accent }};
+    {%- if s.heading_highlight != blank %}
+    --zp-rel-em: {{ s.heading_highlight }};
+    {%- endif %}
     --zp-rel-card: {{ s.card_background }};
     --zp-rel-border: {{ s.card_border }};
     --zp-rel-media: {{ s.media_background }};
@@ -249,7 +252,7 @@
       "id": "heading",
       "label": "Heading",
       "default": "You may also <em>like</em>",
-      "info": "Italic text uses the accent color."
+      "info": "Italic text uses the heading highlight color."
     },
     {
       "type": "text",
@@ -428,8 +431,14 @@
     {
       "type": "color",
       "id": "accent",
-      "label": "Accent",
+      "label": "Accent (eyebrow, badge)",
       "default": "#67269D"
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight",
+      "label": "Heading highlight (italic words)",
+      "info": "Leave blank to use the theme's highlight color."
     },
     {
       "type": "color",
