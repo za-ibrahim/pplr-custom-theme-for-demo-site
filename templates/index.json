@@ -637,133 +637,183 @@
         "padding-block-end": 60
       }
     },
-    "styles": {
-      "type": "zp-card-carousel",
+    "features": {
+      "type": "zp-feature-grid",
       "blocks": {
-        "style_text-and-engraving-effect": {
-          "type": "card",
+        "feat_01": {
+          "type": "feature",
           "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-text-and-engraving-effect.jpg",
-            "title": "Text and engraving effect",
-            "link": ""
+            "title": "Text engraving effect",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-01-text-engraving.webp"
           }
         },
-        "style_monogram-text": {
-          "type": "card",
+        "feat_02": {
+          "type": "feature",
           "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-monogram-text.jpg",
-            "title": "Monogram text",
-            "link": ""
-          }
-        },
-        "style_text-embossing-effect": {
-          "type": "card",
-          "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-text-embossing-effect.jpg",
             "title": "Text embossing effect",
-            "link": ""
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-02-text-embossing.webp"
           }
         },
-        "style_single-multiple-image-upload": {
-          "type": "card",
+        "feat_03": {
+          "type": "feature",
           "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-single-multiple-image-upload.jpg",
-            "title": "Single & multiple image upload",
-            "link": ""
+            "title": "On page personalizer",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-03-on-page-personalizer.webp"
           }
         },
-        "style_font-color-picker": {
-          "type": "card",
+        "feat_04": {
+          "type": "feature",
           "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-font-color-picker.jpg",
-            "title": "Font & color picker",
-            "link": ""
+            "title": "Popup modal",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-04-popup-modal.webp"
           }
         },
-        "style_image-color-choice": {
-          "type": "card",
+        "feat_05": {
+          "type": "feature",
           "settings": {
-            "collection": "",
-            "zp_default_image": "zp-style-image-color-choice.jpg",
-            "title": "Image & color choice",
-            "link": ""
+            "title": "Dynamic pricing",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-05-dynamic-pricing.webp"
+          }
+        },
+        "feat_06": {
+          "type": "feature",
+          "settings": {
+            "title": "Multiple view product",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-06-multiple-view.webp"
+          }
+        },
+        "feat_07": {
+          "type": "feature",
+          "settings": {
+            "title": "Conditional logic",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-07-conditional-logic.webp"
+          }
+        },
+        "feat_08": {
+          "type": "feature",
+          "settings": {
+            "title": "Monogram text",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-08-monogram-text.webp"
+          }
+        },
+        "feat_09": {
+          "type": "feature",
+          "settings": {
+            "title": "Multiple file upload",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-09-multiple-file-upload.webp"
+          }
+        },
+        "feat_10": {
+          "type": "feature",
+          "settings": {
+            "title": "Change in live canvas",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-10-live-canvas.webp"
+          }
+        },
+        "feat_11": {
+          "type": "feature",
+          "settings": {
+            "title": "Multi-language support",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-11-multi-language.webp"
+          }
+        },
+        "feat_12": {
+          "type": "feature",
+          "settings": {
+            "title": "AI background removal",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-12-ai-background-removal.webp"
+          }
+        },
+        "feat_13": {
+          "type": "feature",
+          "settings": {
+            "title": "Product add on",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-13-product-add-on.webp"
+          }
+        },
+        "feat_14": {
+          "type": "feature",
+          "settings": {
+            "title": "Step by step",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-14-step-by-step.webp"
+          }
+        },
+        "feat_15": {
+          "type": "feature",
+          "settings": {
+            "title": "Multiple quantity",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-15-multiple-quantity.webp"
+          }
+        },
+        "feat_16": {
+          "type": "feature",
+          "settings": {
+            "title": "Option types",
+            "link": "/pages/contact?view=option-types",
+            "button_label": "",
+            "zp_default_image": "zp-feat-16-option-types.webp"
+          }
+        },
+        "feat_17": {
+          "type": "feature",
+          "settings": {
+            "title": "Dynamic calculation",
+            "link": "",
+            "button_label": "",
+            "zp_default_image": "zp-feat-17-dynamic-calculation.webp"
           }
         }
       },
       "block_order": [
-        "style_text-and-engraving-effect",
-        "style_monogram-text",
-        "style_text-embossing-effect",
-        "style_single-multiple-image-upload",
-        "style_font-color-picker",
-        "style_image-color-choice"
+        "feat_01",
+        "feat_02",
+        "feat_03",
+        "feat_04",
+        "feat_05",
+        "feat_06",
+        "feat_07",
+        "feat_08",
+        "feat_09",
+        "feat_10",
+        "feat_11",
+        "feat_12",
+        "feat_13",
+        "feat_14",
+        "feat_15",
+        "feat_16",
+        "feat_17"
       ],
-      "settings": {
-        "heading": "<h2>Browse by personalization style</h2>",
-        "heading_size": "h2",
-        "heading_alignment": "start",
-        "heading_alignment_mobile": "start",
-        "heading_gap": 48,
-        "heading_gap_mobile": 32,
-        "button_link_source": "custom",
-        "button_label": "See more personalization",
-        "button_link": "/collections",
-        "button_open_in_new_tab": false,
-        "button_style_class": "button",
-        "button_icon": "arrow",
-        "button_full_width_mobile": false,
-        "per_view": 4.2,
-        "per_view_tablet": 2.4,
-        "per_view_mobile": 1.4,
-        "mobile_rows": "2",
-        "gap": 24,
-        "gap_mobile": 25,
-        "show_arrows": false,
-        "autoplay": false,
-        "autoplay_speed": 4,
-        "image_ratio": "1",
-        "image_radius": 12,
-        "title_size": 20,
-        "title_size_mobile": 18,
-        "card_text_gap": 12,
-        "color_scheme": "scheme-3",
-        "background_style": "scheme",
-        "background_color": "",
-        "background_overlay": 0,
-        "heading_color": "",
-        "text_color": "",
-        "container": "boxed",
-        "container_radius": 30,
-        "container_padding": 50,
-        "container_padding_top": 69,
-        "container_padding_bottom": 82,
-        "container_padding_mobile": 16,
-        "container_padding_top_mobile": 34,
-        "container_padding_bottom_mobile": 34,
-        "show_decorations": false,
-        "decoration_layout": "hero",
-        "deco_show_glows": true,
-        "deco_glow_1": "",
-        "deco_glow_2": "",
-        "deco_glow_3": "",
-        "deco_show_dots": true,
-        "deco_dots_color": "",
-        "deco_show_gear": true,
-        "deco_gear_color": "",
-        "deco_image_fit": "cover",
-        "deco_image_opacity": 100,
-        "padding_top": 84,
-        "padding_bottom": 60,
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 0,
-        "hide_mobile": false,
-        "hide_desktop": false
-      }
+      "settings": {}
     },
     "testimonials": {
       "type": "zp-testimonials",
@@ -1135,7 +1185,7 @@
     "product_types",
     "demo_heading",
     "product_demo",
-    "styles",
+    "features",
     "testimonials",
     "steps",
     "cta"
