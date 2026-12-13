@@ -113,7 +113,7 @@
           endif
           assign card_link = block.settings.link | default: c.url
           assign card_image = block.settings.image
-          if card_image == blank and c != blank
+          if card_image == blank and c != blank and block.settings.zp_collection_image
             assign card_image = c.featured_image
           endif
           assign card_fallback = block.settings.zp_default_image | strip
@@ -763,8 +763,14 @@
       "label": "Custom image fit",
       "default": "cover",
       "options": [
-        { "value": "cover", "label": "Fill" },
-        { "value": "contain", "label": "Fit" }
+        {
+          "value": "cover",
+          "label": "Fill"
+        },
+        {
+          "value": "contain",
+          "label": "Fit"
+        }
       ],
       "visible_if": "{{ section.settings.show_decorations and section.settings.deco_image != blank }}"
     },
@@ -840,10 +846,18 @@
           "visible_if": "{{ block.settings.collection != blank }}"
         },
         {
+          "type": "checkbox",
+          "id": "zp_collection_image",
+          "label": "Use collection image",
+          "default": true,
+          "info": "Off: keeps the default image file (or the image above) instead of the collection's image.",
+          "visible_if": "{{ block.settings.collection != blank }}"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "Image",
-          "info": "Overrides the collection image."
+          "info": "Overrides the collection image and the default image file."
         },
         {
           "type": "text",
@@ -864,7 +878,8 @@
         {
           "type": "url",
           "id": "link",
-          "label": "Link"
+          "label": "Link",
+          "info": "Leave blank to link to the selected collection."
         }
       ]
     }
@@ -888,7 +903,12 @@
           "type": "collection"
         }
       },
-      "block_order": ["c1", "c2", "c3", "c4"]
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
     }
   ]
 }
