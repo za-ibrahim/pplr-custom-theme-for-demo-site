@@ -58,6 +58,10 @@
         {{ 'actions.clear' | t }}
       </span>
     </a>
+    <button type="submit" class="zp-search-submit">
+      <span class="zp-search-submit__label">{{ 'content.search' | t }}</span>
+      {%- render 'zp-icon', icon: 'arrow' -%}
+    </button>
   </search-page-input-component>
 
   {% if search.results.size == 0 and search.terms != blank %}
