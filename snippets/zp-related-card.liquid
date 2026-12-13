@@ -1,0 +1,51 @@
+{%- doc -%}
+  Product card for the "You may also like" section.
+
+  @param {product} card_product - Product to show
+  @param {number} index - Position, used for the reveal delay
+  @param {object} s - Section settings
+{%- enddoc -%}
+{%- liquid
+  assign p = card_product
+  assign zp_on_sale = false
+  if p.compare_at_price > p.price
+    assign zp_on_sale = true
+  endif
+  assign zp_second = p.media[1]
+-%}
+<li class="zp-rel__item" data-product-id="{{ p.id }}" style="--zp-i: {{ index }};">
+  <a class="zp-rel__card" href="{{ p.url }}">
+    <div class="zp-rel__media{% if zp_second != blank and s.hover_image %} zp-rel__media--swap{% endif %}">
+      {%- if p.featured_media != blank -%}
+        {{ p.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 40vw, 75vw', widths: '300, 400, 600, 800', alt: p.featured_media.alt | default: p.title, class: 'zp-rel__img' }}
+        {%- if zp_second != blank and s.hover_image -%}
+          {{ zp_second | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 40vw, 75vw', widths: '300, 400, 600, 800', alt: '', class: 'zp-rel__img zp-rel__img--alt' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'zp-rel__img zp-placeholder' }}
+      {%- endif -%}
+      {%- if s.show_badge and s.badge_text != blank -%}
+        <span class="zp-rel__badge">{%- render 'zp-icon', icon: 'sparkle' -%}{{ s.badge_text }}</span>
+      {%- endif -%}
+      {%- if zp_on_sale and s.show_sale -%}
+        <span class="zp-rel__sale">{{ s.sale_text }}</span>
+      {%- endif -%}
+    </div>
+    <div class="zp-rel__info">
+      {%- if s.show_vendor -%}<p class="zp-rel__vendor">{{ p.vendor }}</p>{%- endif -%}
+      <h3 class="zp-rel__title">{{ p.title }}</h3>
+      <div class="zp-rel__foot">
+        {%- if s.show_price -%}
+          <p class="zp-rel__price">
+            {%- if p.price_varies -%}<span class="zp-rel__from">{{ s.from_text }}</span> {% endif -%}
+            <span class="zp-rel__now">{{ p.price | money }}</span>
+            {%- if zp_on_sale -%} <s class="zp-rel__was">{{ p.compare_at_price | money }}</s>{%- endif -%}
+          </p>
+        {%- endif -%}
+        {%- if s.button_label != blank -%}
+          <span class="zp-rel__cta">{{ s.button_label }}{%- render 'zp-icon', icon: 'arrow' -%}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </a>
+</li>

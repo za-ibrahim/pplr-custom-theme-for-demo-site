@@ -906,3 +906,27 @@ a.zp-dropdown__heading:hover {
 .zp-search--list .predictive-search-results__card--product .resource-card:is(:hover, :focus-within) {
   --resource-card-primary-image-opacity: 1;
 }
+
+/* testimonials: rating summary responsive */
+.zp-rating-summary {
+  min-width: 0;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.zp-rating-summary__text {
+  flex-wrap: wrap;
+}
+
+@media screen and (min-width: 750px) {
+  .zp-testi-head--side .zp-rating-summary {
+    flex-shrink: 0;
+    align-self: flex-end;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .zp-testi-head--side .zp-rating-summary {
+    min-width: 355px;
+  }
+}

@@ -1,0 +1,522 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_coll = s.collection
+  if zp_coll == blank and product != blank
+    assign zp_coll = product.collections.first
+  endif
+  if zp_coll == blank
+    assign zp_coll = collections.all
+  endif
+  assign zp_view_all = s.view_all_link | default: zp_coll.url
+  assign zp_pid = product.id
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-rel-bg: {{ s.background }};
+    --zp-rel-heading: {{ s.heading_color }};
+    --zp-rel-accent: {{ s.accent }};
+    --zp-rel-card: {{ s.card_background }};
+    --zp-rel-border: {{ s.card_border }};
+    --zp-rel-media: {{ s.media_background }};
+    --zp-rel-text: {{ s.text_color }};
+    --zp-rel-muted: {{ s.muted_color }};
+    --zp-rel-hi: {{ s.highlight }};
+    --zp-rel-h: {{ s.heading_size }}px;
+    --zp-rel-h-m: {{ s.heading_size_mobile }}px;
+    --zp-rel-cols: {{ s.columns }};
+    --zp-rel-gap: {{ s.gap }}px;
+    --zp-rel-fit: {{ s.image_fit }};
+    --zp-rel-max: {{ s.max_width | default: 1698 }}px;
+    --zp-rel-pt: {{ s.padding_top }}px;
+    --zp-rel-pb: {{ s.padding_bottom }}px;
+    --zp-rel-pt-m: {{ s.padding_top_mobile }}px;
+    --zp-rel-pb-m: {{ s.padding_bottom_mobile }}px;
+  }
+{% endstyle %}
+<zp-related
+  class="zp-rel"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ zp_pid }}&limit={{ s.limit | plus: 1 }}&intent={{ s.intent }}"
+  data-product-id="{{ zp_pid }}"
+  data-limit="{{ s.limit }}"
+  {% if s.source == 'auto' and zp_pid != blank and recommendations.performed? == false %}data-fetch{% endif %}
+>
+  <div class="zp-rel__inner">
+    <div class="zp-rel__head">
+      <div class="zp-rel__titles">
+        {%- if s.eyebrow != blank -%}
+          <p class="zp-rel__eyebrow"><span class="zp-rel__stitch" aria-hidden="true"></span>{{ s.eyebrow }}</p>
+        {%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="zp-rel__heading">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      <div class="zp-rel__controls">
+        {%- if s.view_all_label != blank and zp_view_all != blank -%}
+          <a class="zp-rel__all" href="{{ zp_view_all }}">{{ s.view_all_label }}</a>
+        {%- endif -%}
+        {%- if s.show_arrows -%}
+          <button type="button" class="zp-arrow zp-rel__prev" data-zp-rel-prev aria-label="{{ 'accessibility.previous' | t | default: 'Previous' }}" disabled>{%- render 'zp-icon', icon: 'arrow' -%}</button>
+          <button type="button" class="zp-arrow zp-rel__next" data-zp-rel-next aria-label="{{ 'accessibility.next' | t | default: 'Next' }}">{%- render 'zp-icon', icon: 'arrow' -%}</button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <ul class="zp-rel__track list-unstyled" role="list" data-zp-rel-track>
+      {%- liquid
+        assign zp_n = 0
+        if recommendations.performed? and recommendations.products_count > 0
+          for p in recommendations.products
+            if zp_n >= s.limit
+              break
+            endif
+            render 'zp-related-card', card_product: p, index: zp_n, s: s
+            assign zp_n = zp_n | plus: 1
+          endfor
+        elsif recommendations.performed? == false
+          for p in zp_coll.products limit: 24
+            if p.id == zp_pid
+              continue
+            endif
+            if zp_n >= s.limit
+              break
+            endif
+            render 'zp-related-card', card_product: p, index: zp_n, s: s
+            assign zp_n = zp_n | plus: 1
+          endfor
+          if zp_n == 0 and request.design_mode
+            for i in (1..4)
+              echo '<li class="zp-rel__item" style="--zp-i: ' | append: i | append: ';"><div class="zp-rel__card"><div class="zp-rel__media">'
+              echo 'product-apparel-1' | placeholder_svg_tag: 'zp-rel__img zp-placeholder'
+              echo '</div><div class="zp-rel__info"><h3 class="zp-rel__title">Product title</h3></div></div></li>'
+            endfor
+          endif
+        endif
+      -%}
+    </ul>
+
+    {%- if s.show_progress -%}
+      <div class="zp-rel__progress" aria-hidden="true"><span data-zp-rel-bar></span></div>
+    {%- endif -%}
+  </div>
+</zp-related>
+
+<script>
+  if (!customElements.get('zp-related')) {
+    customElements.define('zp-related', class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-zp-rel-track]');
+        this.prev = this.querySelector('[data-zp-rel-prev]');
+        this.next = this.querySelector('[data-zp-rel-next]');
+        this.bar = this.querySelector('[data-zp-rel-bar]');
+        this.prev?.addEventListener('click', () => this.go(-1));
+        this.next?.addEventListener('click', () => this.go(1));
+        this.track.addEventListener('scroll', () => this.update(), { passive: true });
+        window.addEventListener('resize', () => this.update(), { passive: true });
+        this.reveal();
+        this.update();
+        if (this.hasAttribute('data-fetch')) this.load();
+      }
+      async load() {
+        try {
+          const res = await fetch(this.dataset.url);
+          if (!res.ok) return;
+          const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+          const items = [...doc.querySelectorAll('[data-zp-rel-track] > .zp-rel__item')]
+            .filter((li) => li.dataset.productId !== this.dataset.productId)
+            .slice(0, Number(this.dataset.limit) || 8);
+          if (!items.length) return;
+          this.track.replaceChildren(...items.map((li) => document.adoptNode(li)));
+          this.track.scrollLeft = 0;
+          this.reveal();
+          this.update();
+        } catch (e) {}
+      }
+      step() {
+        const item = this.track.querySelector('.zp-rel__item');
+        if (!item) return this.track.clientWidth;
+        const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
+        return item.getBoundingClientRect().width + gap;
+      }
+      go(dir) {
+        const per = Math.max(1, Math.floor((this.track.clientWidth + 1) / this.step()));
+        this.track.scrollBy({ left: dir * per * this.step(), behavior: 'smooth' });
+      }
+      update() {
+        const t = this.track;
+        const max = t.scrollWidth - t.clientWidth;
+        const rtl = getComputedStyle(t).direction === 'rtl';
+        const pos = Math.abs(t.scrollLeft);
+        if (this.prev) this.prev.disabled = pos <= 2;
+        if (this.next) this.next.disabled = pos >= max - 2;
+        this.classList.toggle('zp-rel--static', max <= 2);
+        if (this.bar) {
+          const w = t.scrollWidth ? t.clientWidth / t.scrollWidth : 1;
+          this.bar.style.width = (w * 100).toFixed(2) + '%';
+          this.bar.style.transform = 'translateX(' + (max > 0 ? (pos / max) * ((1 - w) / w) * 100 * (rtl ? -1 : 1) : 0).toFixed(2) + '%)';
+        }
+      }
+      reveal() {
+        const items = this.querySelectorAll('.zp-rel__item:not(.is-in)');
+        if (!('IntersectionObserver' in window)) return items.forEach((i) => i.classList.add('is-in'));
+        this.io?.disconnect();
+        this.io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); this.io.unobserve(en.target); }
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        items.forEach((i) => this.io.observe(i));
+      }
+      disconnectedCallback() { this.io?.disconnect(); }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "You may also like",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Products to show",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Shopify recommendations"
+        },
+        {
+          "value": "collection",
+          "label": "From a collection"
+        }
+      ],
+      "info": "Recommendations use Shopify's related products. When Shopify has none yet, the collection below is used."
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Recommendation type",
+      "default": "related",
+      "options": [
+        {
+          "value": "related",
+          "label": "Related"
+        },
+        {
+          "value": "complementary",
+          "label": "Complementary"
+        }
+      ],
+      "visible_if": "{{ section.settings.source == 'auto' }}",
+      "info": "Complementary products are set in the Search & Discovery app."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave blank to use the product's first collection."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Pairs with your creation"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also <em>like</em>",
+      "info": "Italic text uses the accent color."
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link",
+      "info": "Leave blank to link to the collection."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Cards visible (desktop)",
+      "default": "4",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress",
+      "label": "Show scroll progress",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "default": 1698
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill"
+        },
+        {
+          "value": "contain",
+          "label": "Fit"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Personalizable"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale",
+      "label": "Show sale tag",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sale_text",
+      "label": "Sale tag text",
+      "default": "Sale"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "from_text",
+      "label": "Price prefix for variants",
+      "default": "From"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Personalize"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F7FAEB"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#67269D"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card border",
+      "default": "#E3E3E3"
+    },
+    {
+      "type": "color",
+      "id": "media_background",
+      "label": "Image background",
+      "default": "#F2F5E6"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Card text",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#6B6B6B"
+    },
+    {
+      "type": "color",
+      "id": "highlight",
+      "label": "Highlight (button hover, progress)",
+      "default": "#90A733"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 56,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "You may also like",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

@@ -71,14 +71,24 @@
           if settings.zp_bundled_images == false
             assign fb = blank
           endif
+          assign c = b.collection
+          assign zp_title = b.title
+          if c != blank and b.zp_custom_text == false
+            assign zp_title = c.title
+          endif
+          assign zp_link = b.link | default: c.url
+          assign zp_img = b.image
+          if zp_img == blank and c != blank and b.zp_collection_image
+            assign zp_img = c.featured_image
+          endif
         -%}
         <li class="zp-ot__card" data-zp-ot-cat="{{ b.category }}" {{ block.shopify_attributes }}>
-          {%- if b.link != blank -%}<a class="zp-ot__link" href="{{ b.link }}" aria-label="{{ b.title | escape }}"></a>{%- endif -%}
+          {%- if zp_link != blank -%}<a class="zp-ot__link" href="{{ zp_link }}" aria-label="{{ zp_title | escape }}"></a>{%- endif -%}
           <div class="zp-ot__media">
-            {%- render 'zp-image', image: b.image, fallback: fb, width: 728, sizes: '(min-width: 990px) 364px, 100vw', widths: '364, 546, 728', alt: b.title, placeholder: 'product-apparel-1' -%}
+            {%- render 'zp-image', image: zp_img, fallback: fb, width: 728, sizes: '(min-width: 990px) 364px, 100vw', widths: '364, 546, 728', alt: zp_title, placeholder: 'product-apparel-1' -%}
           </div>
           <div class="zp-ot__info">
-            <p class="zp-ot__name">{{ b.title }}</p>
+            <p class="zp-ot__name">{{ zp_title }}</p>
             <span class="zp-arrow" aria-hidden="true">{%- render 'zp-icon', icon: 'arrow' -%}</span>
           </div>
         </li>
@@ -384,6 +394,28 @@
       "name": "Option type",
       "settings": [
         {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Uses the collection's image, title and link."
+        },
+        {
+          "type": "checkbox",
+          "id": "zp_custom_text",
+          "label": "Use custom title",
+          "default": false,
+          "info": "Off: the title comes from the selected collection. On: the title field below is used.",
+          "visible_if": "{{ block.settings.collection != blank }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "zp_collection_image",
+          "label": "Use collection image",
+          "default": true,
+          "info": "Off: keeps the default image file (or the image above) instead of the collection's image.",
+          "visible_if": "{{ block.settings.collection != blank }}"
+        },
+        {
           "type": "text",
           "id": "title",
           "label": "Title",
@@ -416,7 +448,8 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Image",
+          "info": "Overrides the collection image and the default image file."
         },
         {
           "type": "text",
@@ -427,7 +460,8 @@
         {
           "type": "url",
           "id": "link",
-          "label": "Link"
+          "label": "Link",
+          "info": "Leave blank to link to the selected collection."
         }
       ]
     }
