@@ -1240,10 +1240,7 @@ media-gallery .product-media-container {
   display: block;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--zp-rel-accent) 7%, transparent), transparent 70%),
-    radial-gradient(50% 70% at 0% 100%, color-mix(in srgb, var(--zp-rel-hi) 12%, transparent), transparent 70%),
-    var(--zp-rel-bg);
+  background: var(--zp-rel-bg);
   padding-block: var(--zp-rel-pt) var(--zp-rel-pb);
   padding-inline: var(--page-margin, 16px);
 }
@@ -1397,8 +1394,8 @@ zp-related:not(:defined) .zp-rel__item {
 
 .zp-rel__media {
   position: relative;
-  aspect-ratio: 1;
-  border-radius: 14px;
+  aspect-ratio: var(--zp-rel-ratio, 1);
+  border-radius: var(--zp-rel-img-radius, 14px);
   overflow: hidden;
   background: var(--zp-rel-media);
 }
@@ -1846,5 +1843,129 @@ zp-related:not(:defined) .zp-rel__item {
   .zp-rel__img,
   .zp-rel__cta .zp-icon {
     transition: none;
+  }
+}
+
+/* You may also like: optional glow + minimal (image and title) cards */
+.zp-rel--glow {
+  background:
+    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--zp-rel-accent) 7%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, color-mix(in srgb, var(--zp-rel-hi) 12%, transparent), transparent 70%),
+    var(--zp-rel-bg);
+}
+
+.zp-rel__head:not(:has(.zp-rel__eyebrow)) {
+  align-items: center;
+}
+
+.zp-rel__controls {
+  --zp-arrow-size: 36px;
+  --zp-arrow-bg: transparent;
+}
+
+.zp-rel--minimal .zp-rel__card,
+.zp-rel--minimal .zp-rel__card:hover,
+.zp-rel--minimal .zp-rel__card:focus-visible {
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.zp-rel--minimal .zp-rel__media {
+  border-radius: var(--zp-rel-img-radius, 12px);
+}
+
+.zp-rel--minimal .zp-rel__info {
+  gap: 4px;
+  padding-inline: 0;
+}
+
+.zp-rel--minimal .zp-rel__title {
+  min-height: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.zp-rel--minimal .zp-rel__card:focus-visible .zp-rel__media {
+  outline: 2px solid var(--zp-rel-heading);
+  outline-offset: 3px;
+}
+
+.zp-rel--minimal .zp-rel__track {
+  padding-block-end: 8px;
+}
+
+@media screen and (max-width: 1399px) {
+  .zp-rel--minimal .zp-rel__track {
+    grid-auto-columns: calc((100% - (min(var(--zp-rel-cols), 5) - 1) * var(--zp-rel-gap)) / min(var(--zp-rel-cols), 5));
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .zp-rel--minimal .zp-rel__track {
+    grid-auto-columns: calc((100% - 3 * var(--zp-rel-gap)) / 4);
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .zp-rel--minimal .zp-rel__track {
+    grid-auto-columns: calc((100% - 2 * var(--zp-rel-gap)) / 3.2);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .zp-rel--minimal .zp-rel__track {
+    grid-auto-columns: calc((100% - var(--zp-rel-gap)) / 2.2);
+  }
+
+  .zp-rel--minimal .zp-rel__title {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .zp-rel--minimal .zp-rel__track {
+    grid-auto-columns: calc((100% - var(--zp-rel-gap)) / 1.6);
+  }
+}
+
+/* You may also like: arrows on every screen size, aligned with the heading */
+.zp-rel__titles {
+  flex: 1 1 auto;
+}
+
+@media screen and (max-width: 749px) {
+  .zp-rel__head {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .zp-rel__head:has(.zp-rel__eyebrow) {
+    align-items: flex-end;
+  }
+
+  .zp-rel__controls {
+    gap: 8px;
+    --zp-arrow-size: 34px;
+  }
+
+  .zp-rel .zp-rel__prev,
+  .zp-rel .zp-rel__next {
+    display: inline-flex;
+  }
+
+  .zp-rel--static .zp-rel__prev,
+  .zp-rel--static .zp-rel__next {
+    display: none;
+  }
+
+  .zp-rel__all {
+    margin-inline-end: 4px;
   }
 }

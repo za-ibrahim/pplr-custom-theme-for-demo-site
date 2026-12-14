@@ -791,8 +791,14 @@
       "label": "Custom image fit",
       "default": "cover",
       "options": [
-        { "value": "cover", "label": "Fill" },
-        { "value": "contain", "label": "Fit" }
+        {
+          "value": "cover",
+          "label": "Fill"
+        },
+        {
+          "value": "contain",
+          "label": "Fit"
+        }
       ],
       "visible_if": "{{ section.settings.show_decorations and section.settings.deco_image != blank }}"
     },
@@ -966,10 +972,22 @@
           "label": "Size on mobile",
           "default": "",
           "options": [
-            { "value": "", "label": "Same as desktop" },
-            { "value": "h1", "label": "Heading 1" },
-            { "value": "h2", "label": "Heading 2" },
-            { "value": "h3", "label": "Heading 3" }
+            {
+              "value": "",
+              "label": "Same as desktop"
+            },
+            {
+              "value": "h1",
+              "label": "Heading 1"
+            },
+            {
+              "value": "h2",
+              "label": "Heading 2"
+            },
+            {
+              "value": "h3",
+              "label": "Heading 3"
+            }
           ]
         },
         {
@@ -1332,7 +1350,12 @@
           "type": "button"
         }
       },
-      "block_order": ["badge", "heading", "text", "button"]
+      "block_order": [
+        "badge",
+        "heading",
+        "text",
+        "button"
+      ]
     },
     {
       "name": "Call to action: split banner",
@@ -1366,7 +1389,138 @@
           }
         }
       },
-      "block_order": ["heading", "text", "button"]
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ]
+    },
+    {
+      "name": "Try it on your own store",
+      "category": "Zepto demo",
+      "settings": {
+        "media_position": "right",
+        "content_width": 46,
+        "content_max_width": 720,
+        "content_gap": 20,
+        "gap": 40,
+        "gap_mobile": 34,
+        "vertical_alignment": "center",
+        "min_height": 200,
+        "text_alignment": "start",
+        "text_alignment_mobile": "center",
+        "mobile_order": "content-first",
+        "media_type": "image",
+        "zp_default_image": "zp-cta-collage.webp",
+        "media_max_width": 100,
+        "media_alignment": "center",
+        "media_bleed": true,
+        "layers_height": 164,
+        "layers_reference_width": 300,
+        "layer_animation": "float-in",
+        "layer_animation_duration": 900,
+        "color_scheme": "scheme-4",
+        "background_style": "scheme",
+        "background_overlay": 0,
+        "container": "boxed",
+        "container_radius": 30,
+        "container_padding": 96,
+        "container_padding_mobile": 30,
+        "container_padding_top_mobile": 36,
+        "container_padding_bottom_mobile": 11,
+        "zp_padding_block": 125,
+        "show_decorations": true,
+        "decoration_layout": "cta",
+        "deco_show_glows": true,
+        "deco_show_dots": true,
+        "deco_show_gear": true,
+        "deco_image": "shopify://shop_images/fram_1.png",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
+        "padding_top": 80,
+        "padding_bottom": 90,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 48,
+        "hide_mobile": false,
+        "hide_desktop": false
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Try it on your own store</h2>",
+            "size": "h2",
+            "size_mobile": "h1",
+            "max_width": 590,
+            "zp_space_before": 0
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Set up your first personalized product today. Free for 14 days, cancel anytime from Shopify.</p>",
+            "font_size": 0,
+            "max_width": 590,
+            "zp_space_before": 16
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "link_source": "install",
+            "label": "Install from shopify store",
+            "link": "https://apps.shopify.com/product-personalizer",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "icon": "shopify",
+            "full_width_mobile": false,
+            "zp_space_before": 32
+          }
+        },
+        "l1": {
+          "type": "layer",
+          "settings": {
+            "zp_default_image": "zp-cta-tumbler.png",
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "aspect_ratio": 0,
+            "rotation": 0,
+            "z_index": 1,
+            "border_width": 0,
+            "border_color": "#ffffff",
+            "radius": 0,
+            "shadow": "drop",
+            "animation_delay": 0,
+            "hide_mobile": false
+          }
+        },
+        "l2": {
+          "type": "layer",
+          "settings": {
+            "zp_default_image": "zp-cta-tumbler-decal.png",
+            "x": 14,
+            "y": 26,
+            "width": 68,
+            "aspect_ratio": 0,
+            "rotation": 0,
+            "z_index": 2,
+            "border_width": 0,
+            "border_color": "#ffffff",
+            "radius": 0,
+            "shadow": "none",
+            "animation_delay": 200,
+            "hide_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button",
+        "l1",
+        "l2"
+      ]
     }
   ]
 }

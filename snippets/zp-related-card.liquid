@@ -34,6 +34,7 @@
     <div class="zp-rel__info">
       {%- if s.show_vendor -%}<p class="zp-rel__vendor">{{ p.vendor }}</p>{%- endif -%}
       <h3 class="zp-rel__title">{{ p.title }}</h3>
+      {%- if s.show_price or s.button_label != blank -%}
       <div class="zp-rel__foot">
         {%- if s.show_price -%}
           <p class="zp-rel__price">
@@ -46,6 +47,7 @@
           <span class="zp-rel__cta">{{ s.button_label }}{%- render 'zp-icon', icon: 'arrow' -%}</span>
         {%- endif -%}
       </div>
+      {%- endif -%}
     </div>
   </a>
 </li>

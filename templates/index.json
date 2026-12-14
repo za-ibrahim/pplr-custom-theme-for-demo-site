@@ -1135,7 +1135,7 @@
         "text_alignment": "start",
         "text_alignment_mobile": "center",
         "mobile_order": "content-first",
-        "media_type": "none",
+        "media_type": "image",
         "zp_default_image": "zp-cta-collage.webp",
         "zp_default_image_mobile": "",
         "media_max_width": 100,
