@@ -12,9 +12,12 @@
 -%}
 {% style %}
   #shopify-section-{{ section.id }} {
-    --zp-rel-bg: {{ s.background }};
+    --zp-rel-bg: {{ s.background | default: 'transparent' }};
     --zp-rel-heading: {{ s.heading_color }};
     --zp-rel-accent: {{ s.accent }};
+    {%- if s.heading_highlight != blank %}
+    --zp-rel-em: {{ s.heading_highlight }};
+    {%- endif %}
     --zp-rel-card: {{ s.card_background }};
     --zp-rel-border: {{ s.card_border }};
     --zp-rel-media: {{ s.media_background }};
@@ -26,6 +29,8 @@
     --zp-rel-cols: {{ s.columns }};
     --zp-rel-gap: {{ s.gap }}px;
     --zp-rel-fit: {{ s.image_fit }};
+    --zp-rel-ratio: {{ s.image_ratio | default: 1 }};
+    --zp-rel-img-radius: {{ s.image_radius }}px;
     --zp-rel-max: {{ s.max_width | default: 1698 }}px;
     --zp-rel-pt: {{ s.padding_top }}px;
     --zp-rel-pb: {{ s.padding_bottom }}px;
@@ -34,7 +39,7 @@
   }
 {% endstyle %}
 <zp-related
-  class="zp-rel"
+  class="zp-rel zp-rel--{{ s.card_style | default: 'minimal' }}{% if s.show_glow and s.background != blank %} zp-rel--glow{% endif %}"
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ zp_pid }}&limit={{ s.limit | plus: 1 }}&intent={{ s.intent }}"
   data-product-id="{{ zp_pid }}"
   data-limit="{{ s.limit }}"
@@ -119,11 +124,21 @@
           const res = await fetch(this.dataset.url);
           if (!res.ok) return;
           const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-          const items = [...doc.querySelectorAll('[data-zp-rel-track] > .zp-rel__item')]
-            .filter((li) => li.dataset.productId !== this.dataset.productId)
-            .slice(0, Number(this.dataset.limit) || 8);
-          if (!items.length) return;
-          this.track.replaceChildren(...items.map((li) => document.adoptNode(li)));
+          const limit = Number(this.dataset.limit) || 8;
+          const seen = new Set([this.dataset.productId]);
+          const pick = (li) => {
+            const id = li.dataset.productId;
+            if (!id || seen.has(id)) return false;
+            seen.add(id);
+            return true;
+          };
+          const recs = [...doc.querySelectorAll('[data-zp-rel-track] > .zp-rel__item')].filter(pick);
+          if (!recs.length) return;
+          /* top up with the collection products already on the page when Shopify returns only a few */
+          const extra = [...this.track.querySelectorAll(':scope > .zp-rel__item')].filter(pick);
+          const items = [...recs.map((li) => document.adoptNode(li)), ...extra].slice(0, limit);
+          items.forEach((li, i) => li.style.setProperty('--zp-i', i));
+          this.track.replaceChildren(...items);
           this.track.scrollLeft = 0;
           this.reveal();
           this.update();
@@ -241,21 +256,19 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Pairs with your creation"
+      "label": "Eyebrow"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "You may also <em>like</em>",
-      "info": "Italic text uses the accent color."
+      "default": "Explore more personalization",
+      "info": "Italic text uses the heading highlight color."
     },
     {
       "type": "text",
       "id": "view_all_label",
-      "label": "View all label",
-      "default": "View all"
+      "label": "View all label"
     },
     {
       "type": "url",
@@ -270,7 +283,7 @@
       "min": 24,
       "max": 72,
       "step": 1,
-      "default": 52,
+      "default": 40,
       "unit": "px"
     },
     {
@@ -280,7 +293,7 @@
       "min": 20,
       "max": 48,
       "step": 1,
-      "default": 28,
+      "default": 26,
       "unit": "px"
     },
     {
@@ -291,7 +304,7 @@
       "type": "select",
       "id": "columns",
       "label": "Cards visible (desktop)",
-      "default": "4",
+      "default": "5",
       "options": [
         {
           "value": "3",
@@ -304,6 +317,10 @@
         {
           "value": "5",
           "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
         }
       ]
     },
@@ -314,7 +331,7 @@
       "min": 8,
       "max": 48,
       "step": 2,
-      "default": 32,
+      "default": 24,
       "unit": "px"
     },
     {
@@ -327,7 +344,7 @@
       "type": "checkbox",
       "id": "show_progress",
       "label": "Show scroll progress",
-      "default": true
+      "default": false
     },
     {
       "type": "number",
@@ -338,6 +355,22 @@
     {
       "type": "header",
       "content": "Cards"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "default": "minimal",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "Image and title"
+        },
+        {
+          "value": "card",
+          "label": "Boxed card"
+        }
+      ]
     },
     {
       "type": "select",
@@ -356,6 +389,36 @@
       ]
     },
     {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1.333",
+          "label": "Landscape"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
       "type": "checkbox",
       "id": "hover_image",
       "label": "Show second image on hover",
@@ -365,7 +428,7 @@
       "type": "checkbox",
       "id": "show_badge",
       "label": "Show badge",
-      "default": true
+      "default": false
     },
     {
       "type": "text",
@@ -377,7 +440,7 @@
       "type": "checkbox",
       "id": "show_sale",
       "label": "Show sale tag",
-      "default": true
+      "default": false
     },
     {
       "type": "text",
@@ -395,7 +458,7 @@
       "type": "checkbox",
       "id": "show_price",
       "label": "Show price",
-      "default": true
+      "default": false
     },
     {
       "type": "text",
@@ -406,8 +469,7 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
-      "default": "Personalize"
+      "label": "Button label"
     },
     {
       "type": "header",
@@ -417,7 +479,14 @@
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#F7FAEB"
+      "info": "Leave blank for no background."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_glow",
+      "label": "Show soft color glow",
+      "default": false,
+      "visible_if": "{{ section.settings.background != blank }}"
     },
     {
       "type": "color",
@@ -428,8 +497,14 @@
     {
       "type": "color",
       "id": "accent",
-      "label": "Accent",
+      "label": "Accent (eyebrow, badge)",
       "default": "#67269D"
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight",
+      "label": "Heading highlight (italic words)",
+      "info": "Leave blank to use the theme's highlight color."
     },
     {
       "type": "color",
@@ -478,7 +553,7 @@
       "min": 0,
       "max": 200,
       "step": 2,
-      "default": 96,
+      "default": 64,
       "unit": "px"
     },
     {
@@ -488,7 +563,7 @@
       "min": 0,
       "max": 200,
       "step": 2,
-      "default": 96,
+      "default": 64,
       "unit": "px"
     },
     {
@@ -498,7 +573,7 @@
       "min": 0,
       "max": 120,
       "step": 2,
-      "default": 56,
+      "default": 40,
       "unit": "px"
     },
     {
@@ -508,7 +583,7 @@
       "min": 0,
       "max": 120,
       "step": 2,
-      "default": 56,
+      "default": 40,
       "unit": "px"
     }
   ],

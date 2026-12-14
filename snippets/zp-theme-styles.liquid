@@ -20,6 +20,21 @@
   {{ footer_font_bold | font_face: font_display: 'swap' }}
   {{ footer_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
 
+  {%- comment -%}
+    Figma uses Medium (500) for body text (menu, testimonials, pills) and Regular/Medium Inter (accent)
+    for ratings and small labels. Horizon only loads the selected weight + bold, so add the missing faces.
+  {%- endcomment -%}
+  {%- liquid
+    assign zp_body_500 = settings.type_body_font | font_modify: 'weight', '500'
+    assign zp_sub_500 = settings.type_subheading_font | font_modify: 'weight', '500'
+    assign zp_accent_400 = settings.type_accent_font | font_modify: 'weight', '400'
+    assign zp_accent_500 = settings.type_accent_font | font_modify: 'weight', '500'
+  -%}
+  {%- if zp_body_500 -%}{{ zp_body_500 | font_face: font_display: 'swap' }}{%- endif %}
+  {%- if zp_sub_500 and settings.type_subheading_font.family != settings.type_body_font.family -%}{{ zp_sub_500 | font_face: font_display: 'swap' }}{%- endif %}
+  {%- if zp_accent_400 -%}{{ zp_accent_400 | font_face: font_display: 'swap' }}{%- endif %}
+  {%- if zp_accent_500 -%}{{ zp_accent_500 | font_face: font_display: 'swap' }}{%- endif %}
+
   :root {
     /* Headings */
     --color-heading: {{ settings.page_heading_color }};

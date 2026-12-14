@@ -262,45 +262,13 @@
                 }
               },
               "block_order": []
-            },
-            "promo_card": {
-              "type": "zp-promo-card",
-              "settings": {
-                "heading": "Build this product in your store",
-                "text": "<p>Every option on this page is set up in Zepto Product Personalizer. No code needed.</p>",
-                "link_source": "install",
-                "label": "Install app",
-                "link": "",
-                "open_in_new_tab": false,
-                "style_class": "button",
-                "button_bg": "#90a733",
-                "button_text": "#ffffff",
-                "icon": "shopify",
-                "color_scheme": "scheme-6",
-                "background_style": "scheme",
-                "layout": "row",
-                "max_width": 100,
-                "radius": 16,
-                "padding_block": 27,
-                "padding_inline": 16,
-                "gap": 16,
-                "heading_size": 20,
-                "text_size": 14,
-                "zp_space_above": 28,
-                "zp_text_gap": 10,
-                "zp_text_max_width": 307,
-                "zp_button_padding_block": 11,
-                "zp_button_padding_inline": 15
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "promo_card"
+            "buy_buttons_eYQEYi"
           ]
         }
       },
@@ -321,6 +289,143 @@
         "padding-block-end": 80
       }
     },
+    "try_store": {
+      "type": "zp-split-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Try it on your own store</h2>",
+            "size": "h2",
+            "size_mobile": "h1",
+            "max_width": 590,
+            "zp_space_before": 0
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Set up your first personalized product today. Free for 14 days, cancel anytime from Shopify.</p>",
+            "font_size": 0,
+            "max_width": 590,
+            "zp_space_before": 16
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "link_source": "install",
+            "label": "Install from shopify store",
+            "link": "https://apps.shopify.com/product-personalizer",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "button_bg": "",
+            "button_text": "",
+            "icon": "shopify",
+            "full_width_mobile": false,
+            "zp_space_before": 32
+          }
+        },
+        "l1": {
+          "type": "layer",
+          "settings": {
+            "zp_default_image": "zp-cta-tumbler.png",
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "aspect_ratio": 0,
+            "rotation": 0,
+            "z_index": 1,
+            "border_width": 0,
+            "border_color": "#ffffff",
+            "radius": 0,
+            "shadow": "drop",
+            "animation_delay": 0,
+            "hide_mobile": false
+          }
+        },
+        "l2": {
+          "type": "layer",
+          "settings": {
+            "zp_default_image": "zp-cta-tumbler-decal.png",
+            "x": 14,
+            "y": 26,
+            "width": 68,
+            "aspect_ratio": 0,
+            "rotation": 0,
+            "z_index": 2,
+            "border_width": 0,
+            "border_color": "#ffffff",
+            "radius": 0,
+            "shadow": "none",
+            "animation_delay": 200,
+            "hide_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button",
+        "l1",
+        "l2"
+      ],
+      "settings": {
+        "media_position": "right",
+        "content_width": 46,
+        "content_max_width": 720,
+        "content_gap": 20,
+        "gap": 40,
+        "gap_mobile": 34,
+        "vertical_alignment": "center",
+        "min_height": 200,
+        "text_alignment": "start",
+        "text_alignment_mobile": "center",
+        "mobile_order": "content-first",
+        "media_type": "image",
+        "zp_default_image": "zp-cta-collage.webp",
+        "zp_default_image_mobile": "",
+        "media_max_width": 100,
+        "media_alignment": "center",
+        "media_bleed": true,
+        "layers_height": 164,
+        "layers_reference_width": 300,
+        "layer_animation": "float-in",
+        "layer_animation_duration": 900,
+        "color_scheme": "scheme-4",
+        "background_style": "scheme",
+        "background_color": "",
+        "background_overlay": 0,
+        "heading_color": "",
+        "text_color": "",
+        "container": "boxed",
+        "container_radius": 30,
+        "container_padding": 96,
+        "container_padding_mobile": 30,
+        "container_padding_top_mobile": 36,
+        "container_padding_bottom_mobile": 11,
+        "zp_padding_block": 125,
+        "show_decorations": true,
+        "decoration_layout": "cta",
+        "deco_show_glows": true,
+        "deco_glow_1": "",
+        "deco_glow_2": "",
+        "deco_glow_3": "",
+        "deco_show_dots": true,
+        "deco_dots_color": "",
+        "deco_show_gear": true,
+        "deco_gear_color": "",
+        "deco_image": "shopify://shop_images/fram_1.png",
+        "deco_image_fit": "cover",
+        "deco_image_opacity": 100,
+        "padding_top": 80,
+        "padding_bottom": 90,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 48,
+        "hide_mobile": false,
+        "hide_desktop": false
+      }
+    },
     "related": {
       "type": "zp-related-products",
       "settings": {}
@@ -328,6 +433,7 @@
   },
   "order": [
     "main",
-    "related"
+    "related",
+    "try_store"
   ]
 }

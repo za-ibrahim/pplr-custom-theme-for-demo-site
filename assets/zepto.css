@@ -528,8 +528,11 @@ header-component:has(.header-menu--zp-dropdown) .header__underlay-open {
 
 @media screen and (min-width: 750px) {
   .search-modal .search-modal__content {
-    --modal-width: min(var(--zp-search-width), calc(100vw - 32px));
-    --modal-top-margin: var(--zp-search-top);
+    --modal-width: min(var(--zp-search-width), calc(100vw - 48px));
+    /* never push the modal off short screens (landscape phones, small laptops) */
+    --modal-top-margin: clamp(16px, min(var(--zp-search-top), 20dvh), 100dvh);
+    /* results fill the rest of the screen below the top offset and the search field */
+    --modal-max-height: min(65dvh, calc(100dvh - var(--modal-top-margin) - 112px));
   }
 }
 
@@ -613,8 +616,11 @@ header-component:has(.header-menu--zp-dropdown) .header__underlay-open {
 }
 
 /* ------------------------------------------------------------------ Search modal: width + list results */
-.search-modal .search-modal__content {
-  max-width: var(--modal-width);
+/* The custom width only applies from tablet up; phones keep Horizon's full-screen dialog */
+@media screen and (min-width: 750px) {
+  .search-modal .search-modal__content {
+    max-width: var(--modal-width);
+  }
 }
 
 .zp-search--list .predictive-search-results__wrapper-products {
