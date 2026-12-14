@@ -944,7 +944,7 @@ media-gallery .product-media-container {
   font-family: var(--font-heading--family);
   font-weight: 700;
   font-size: max(var(--zp-ot-heading-size-m), calc(var(--zp-ot-heading-size) * 100cqw / 1920));
-  line-height: 1;
+  line-height: normal;
   letter-spacing: 0;
   color: var(--zp-ot-heading);
 }
@@ -1178,12 +1178,13 @@ media-gallery .product-media-container {
   padding: 7px 11px;
   border: 1px solid var(--zp-fg-btn-border);
   border-radius: 158px;
-  font-family: var(--font-body--family);
+  font-family: var(--font-accent--family);
   font-weight: 500;
   font-size: 16px;
   line-height: 24px;
   color: var(--zp-fg-btn-text);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  letter-spacing: 0;
 }
 
 .zp-fg__button .zp-icon {
@@ -1231,7 +1232,7 @@ media-gallery .product-media-container {
   }
 
   .zp-fg__title {
-    font-size: min(var(--zp-fg-title-size), 20px);
+    font-size: min(var(--zp-fg-title-size), 18px);
   }
 }
 

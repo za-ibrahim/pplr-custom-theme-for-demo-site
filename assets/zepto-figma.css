@@ -643,6 +643,18 @@ body {
     font-size: 24px;
   }
 
+  /* Figma mobile: demo price 18px (Inter SemiBold) */
+  .product-information .product-details:has(.text-block > h3) product-price,
+  .product-information .product-details:has(.text-block > h3) product-price * {
+    font-size: 18px;
+  }
+
+  /* Figma mobile: rating summary 18px */
+  .zp-rating-summary__text,
+  .zp-rating-summary__text strong {
+    font-size: 18px;
+  }
+
   .product-details {
     --height-buy-buttons: 50px;
   }
@@ -1183,5 +1195,17 @@ a.zp-dropdown__heading:hover {
 @media screen and (max-width: 359px) {
   .search-modal .search-input {
     font-size: 16px;
+  }
+}
+
+/* ==== Figma type audit ==== */
+.zp-announcement__cta {
+  line-height: normal;
+}
+
+/* Figma mobile: page titles (collection / collections list h1 using the H2 style) are 32px */
+@media screen and (max-width: 749px) {
+  main .text-block.h2 > h1 {
+    font-size: 32px;
   }
 }
