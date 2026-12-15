@@ -226,6 +226,7 @@
           "settings": {
             "collection": "jewelry",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
             "subtitle": "Initials, charms, engraving",
@@ -237,6 +238,7 @@
           "settings": {
             "collection": "t-ornaments",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-ornaments.jpg",
             "title": "Ornaments",
             "subtitle": "Couples, dates, holiday names",
@@ -248,6 +250,7 @@
           "settings": {
             "collection": "t-pillow-blanket",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
             "subtitle": "Family names, birth flowers",
@@ -259,6 +262,7 @@
           "settings": {
             "collection": "t-wall-art-frames",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
             "subtitle": "Photo prints, posters, canvas",
@@ -270,6 +274,7 @@
           "settings": {
             "collection": "t-phone",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-phone.jpg",
             "title": "Phone",
             "subtitle": "Initials, colors, photos",
@@ -281,6 +286,7 @@
           "settings": {
             "collection": "t-leather-bags",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
             "subtitle": "Monograms, embossing",
@@ -292,6 +298,7 @@
           "settings": {
             "collection": "t-mug-drinkware",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
             "subtitle": "Mugs, tumblers, bottles",
@@ -303,6 +310,7 @@
           "settings": {
             "collection": "t-apparel",
             "zp_custom_text": false,
+            "zp_collection_image": true,
             "zp_default_image": "zp-type-apparel.jpg",
             "title": "Apparel",
             "subtitle": "Names, photos, team numbers",
@@ -549,6 +557,12 @@
               },
               "blocks": {}
             },
+            "zepto_product_personalizer_product_personalizer_page_awHTWp": {
+              "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_page/7411210d-7b32-4c09-9455-e129e3be4729",
+              "settings": {
+                "product": "{{closest.product}}"
+              }
+            },
             "buy_buttons": {
               "type": "buy-buttons",
               "settings": {
@@ -616,6 +630,7 @@
           "block_order": [
             "title",
             "price",
+            "zepto_product_personalizer_product_personalizer_page_awHTWp",
             "buy_buttons"
           ]
         }
@@ -643,154 +658,205 @@
         "feat_01": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Text engraving effect",
+            "zp_default_image": "zp-feat-01-text-engraving.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-01-text-engraving.webp"
+            "button_label": ""
           }
         },
         "feat_02": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Text embossing effect",
+            "zp_default_image": "zp-feat-02-text-embossing.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-02-text-embossing.webp"
+            "button_label": ""
           }
         },
         "feat_03": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "On page personalizer",
+            "zp_default_image": "zp-feat-03-on-page-personalizer.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-03-on-page-personalizer.webp"
+            "button_label": ""
           }
         },
         "feat_04": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Popup modal",
+            "zp_default_image": "zp-feat-04-popup-modal.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-04-popup-modal.webp"
+            "button_label": ""
           }
         },
         "feat_05": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Dynamic pricing",
+            "zp_default_image": "zp-feat-05-dynamic-pricing.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-05-dynamic-pricing.webp"
+            "button_label": ""
           }
         },
         "feat_06": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Multiple view product",
+            "zp_default_image": "zp-feat-06-multiple-view.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-06-multiple-view.webp"
+            "button_label": ""
           }
         },
         "feat_07": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Conditional logic",
+            "zp_default_image": "zp-feat-07-conditional-logic.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-07-conditional-logic.webp"
+            "button_label": ""
           }
         },
         "feat_08": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Monogram text",
+            "zp_default_image": "zp-feat-08-monogram-text.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-08-monogram-text.webp"
+            "button_label": ""
           }
         },
         "feat_09": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Multiple file upload",
+            "zp_default_image": "zp-feat-09-multiple-file-upload.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-09-multiple-file-upload.webp"
+            "button_label": ""
           }
         },
         "feat_10": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Change in live canvas",
+            "zp_default_image": "zp-feat-10-live-canvas.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-10-live-canvas.webp"
+            "button_label": ""
           }
         },
         "feat_11": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Multi-language support",
+            "zp_default_image": "zp-feat-11-multi-language.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-11-multi-language.webp"
+            "button_label": ""
           }
         },
         "feat_12": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "AI background removal",
+            "zp_default_image": "zp-feat-12-ai-background-removal.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-12-ai-background-removal.webp"
+            "button_label": ""
           }
         },
         "feat_13": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Product add on",
+            "zp_default_image": "zp-feat-13-product-add-on.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-13-product-add-on.webp"
+            "button_label": ""
           }
         },
         "feat_14": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Step by step",
+            "zp_default_image": "zp-feat-14-step-by-step.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-14-step-by-step.webp"
+            "button_label": ""
           }
         },
         "feat_15": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Multiple quantity",
+            "zp_default_image": "zp-feat-15-multiple-quantity.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-15-multiple-quantity.webp"
+            "button_label": ""
           }
         },
         "feat_16": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Option types",
+            "zp_default_image": "zp-feat-16-option-types.webp",
             "link": "/pages/contact?view=option-types",
-            "button_label": "",
-            "zp_default_image": "zp-feat-16-option-types.webp"
+            "button_label": ""
           }
         },
         "feat_17": {
           "type": "feature",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Dynamic calculation",
+            "zp_default_image": "zp-feat-17-dynamic-calculation.webp",
             "link": "",
-            "button_label": "",
-            "zp_default_image": "zp-feat-17-dynamic-calculation.webp"
+            "button_label": ""
           }
         }
       },
@@ -813,7 +879,38 @@
         "feat_16",
         "feat_17"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Personalization for every product type",
+        "heading_color": "#172a2e",
+        "heading_size": 52,
+        "heading_size_mobile": 28,
+        "heading_alignment": "center",
+        "heading_gap": 48,
+        "heading_gap_mobile": 28,
+        "max_width": 1698,
+        "columns": 4,
+        "columns_mobile": "1",
+        "gap": 32,
+        "row_gap": 40,
+        "gap_mobile": 20,
+        "card_background": "#ffffff",
+        "card_border": "#e3e3e3",
+        "card_radius": 20,
+        "media_height": 294,
+        "title_size": 22,
+        "title_color": "#172a2e",
+        "button_label": "View",
+        "button_arrow": true,
+        "button_text": "#282828",
+        "button_border": "#adadad",
+        "button_hover_bg": "#90a733",
+        "button_hover_text": "#ffffff",
+        "background": "#f7faeb",
+        "padding_top": 90,
+        "padding_bottom": 90,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56
+      }
     },
     "testimonials": {
       "type": "zp-testimonials",
@@ -1168,7 +1265,6 @@
         "deco_dots_color": "",
         "deco_show_gear": true,
         "deco_gear_color": "",
-        "deco_image": "shopify://shop_images/fram_1.png",
         "deco_image_fit": "cover",
         "deco_image_opacity": 100,
         "padding_top": 80,
