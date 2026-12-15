@@ -329,6 +329,54 @@
             "subtitle": "",
             "link": ""
           }
+        },
+        "collection_tc877C": {
+          "type": "collection",
+          "settings": {
+            "collection": "stationery-books",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
+        },
+        "collection_JjaYgm": {
+          "type": "collection",
+          "settings": {
+            "collection": "acrylic-plaques",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
+        },
+        "collection_6WHKyj": {
+          "type": "collection",
+          "settings": {
+            "collection": "accessories-tech",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
+        },
+        "collection_k7GNTw": {
+          "type": "collection",
+          "settings": {
+            "collection": "pet-gifts",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -340,7 +388,11 @@
         "type_leather-bags",
         "type_mug-drinkware",
         "type_apparel",
-        "collection_eUFbiJ"
+        "collection_eUFbiJ",
+        "collection_tc877C",
+        "collection_JjaYgm",
+        "collection_6WHKyj",
+        "collection_k7GNTw"
       ],
       "settings": {
         "heading": "<h2>Popular product types</h2>",
