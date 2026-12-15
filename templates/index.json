@@ -317,6 +317,18 @@
             "subtitle": "Names, photos, team numbers",
             "link": ""
           }
+        },
+        "collection_eUFbiJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-living",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -327,7 +339,8 @@
         "type_phone",
         "type_leather-bags",
         "type_mug-drinkware",
-        "type_apparel"
+        "type_apparel",
+        "collection_eUFbiJ"
       ],
       "settings": {
         "heading": "<h2>Popular product types</h2>",
