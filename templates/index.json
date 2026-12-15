@@ -235,6 +235,7 @@
         },
         "type_ornaments": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "t-ornaments",
             "zp_custom_text": false,
