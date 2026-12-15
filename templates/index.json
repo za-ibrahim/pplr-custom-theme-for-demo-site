@@ -225,7 +225,7 @@
           "type": "collection",
           "settings": {
             "collection": "jewelry",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
@@ -249,9 +249,9 @@
         "type_pillow-blanket": {
           "type": "collection",
           "settings": {
-            "collection": "t-pillow-blanket",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "blankets-pillows",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-pillow-blanket.jpg",
             "title": "Pillow & Blanket",
             "subtitle": "Family names, birth flowers",
@@ -261,9 +261,9 @@
         "type_wall-art-frames": {
           "type": "collection",
           "settings": {
-            "collection": "t-wall-art-frames",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "canvas-frames",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-wall-art-frames.jpg",
             "title": "Wall art & frames",
             "subtitle": "Photo prints, posters, canvas",
@@ -273,9 +273,9 @@
         "type_phone": {
           "type": "collection",
           "settings": {
-            "collection": "t-phone",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "phone-cases",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-phone.jpg",
             "title": "Phone",
             "subtitle": "Initials, colors, photos",
@@ -285,9 +285,9 @@
         "type_leather-bags": {
           "type": "collection",
           "settings": {
-            "collection": "t-leather-bags",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "personalized-bags",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-leather-bags.jpg",
             "title": "Leather & Bags",
             "subtitle": "Monograms, embossing",
@@ -297,9 +297,9 @@
         "type_mug-drinkware": {
           "type": "collection",
           "settings": {
-            "collection": "t-mug-drinkware",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "mugs-drinkware",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-mug-drinkware.jpg",
             "title": "Mug & Drinkware",
             "subtitle": "Mugs, tumblers, bottles",
@@ -309,9 +309,9 @@
         "type_apparel": {
           "type": "collection",
           "settings": {
-            "collection": "t-apparel",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
+            "collection": "apparel",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
             "zp_default_image": "zp-type-apparel.jpg",
             "title": "Apparel",
             "subtitle": "Names, photos, team numbers",
