@@ -1,0 +1,164 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "zp-page-intro",
+      "settings": {
+        "heading": "Who We Are",
+        "text": "<p>Zepto Product Personalizer is a Shopify app that helps merchants sell custom products with ease. Customers can add text, images, colors, and uploads to any product and see the result live before they buy.</p><p>We’re built by Zepto Apps, a Shopify app and eCommerce company that has served merchants since 2016. Our expert team builds tools that are powerful enough for complex products, yet simple enough for anyone to use, no coding required.</p>",
+        "padding_bottom": 158
+      }
+    },
+    "story": {
+      "type": "zp-media-text",
+      "settings": {
+        "heading": "Personalization Made Easy Since 2016",
+        "text": "<p>Zepto Apps is a software company based in Bangladesh that specializes in providing solutions for Shopify Apps, Custom E-commerce, and Web application Development. Over the last 7 years, we have successfully served 68k customers with our premium products and services. Our SaaS application, Zepto Product Personalizer, is empowering 16,000 E-commerce businesses across 142 countries.</p>",
+        "zp_default_image": "zp-about-collage.webp",
+        "media_position": "right",
+        "mobile_order": "content-first",
+        "media_ratio": "1.287",
+        "media_radius": 20,
+        "media_shadow": false,
+        "text_width": 530,
+        "media_width": 592
+      }
+    },
+    "team": {
+      "type": "zp-media-text",
+      "settings": {
+        "heading": "The Team Behind Zepto Product Personalizer",
+        "text": "<p>Behind every feature is a team committed to solving real challenges for Shopify merchants. Our developers, engineers, and support specialists work together to make product personalization simpler, more flexible, and easier to manage.</p><p>We believe the best products grow from listening to the people who use them. That's why we value merchant feedback, continuously improve our tools, and provide hands-on support when challenges arise.</p><p>From building practical features to helping merchants configure their stores, we're dedicated to making customization work better for every business.</p>",
+        "zp_default_image": "zp-about-team.webp",
+        "media_position": "left",
+        "mobile_order": "content-first",
+        "media_ratio": "1.414",
+        "media_radius": 16,
+        "media_shadow": true,
+        "text_width": 592,
+        "media_width": 594,
+        "padding_top": 20,
+        "padding_bottom": 132
+      }
+    },
+    "badge": {
+      "type": "zp-badge-text",
+      "settings": {}
+    },
+    "specialties": {
+      "type": "zp-feature-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Real-Time Live Preview",
+            "text": "<p>Customers see every change instantly, so they buy with confidence and return less.</p>",
+            "icon_file": "zp-ic-eye.svg"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Unlimited Custom Options",
+            "text": "<p>Text, monograms, fonts, image and color swatches, file uploads, dates, checkboxes, and more, on any product or variant.</p>",
+            "icon_file": "zp-ic-infinite.svg"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Conditional Logic",
+            "text": "<p>Show the right options at the right time based on earlier choices, keeping complex products simple</p>",
+            "icon_file": "zp-ic-hierarchy.svg"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "title": "Dynamic Pricing",
+            "text": "<p>Charge automatically for add-ons, upgrades, and premium options to grow your average order value.</p>",
+            "icon_file": "zp-ic-dollar.svg"
+          }
+        },
+        "tile_5": {
+          "type": "tile",
+          "settings": {
+            "title": "Seamless Integrations",
+            "text": "<p>Works with your existing theme, popular page builders like PageFly, GemPages, and EComposer, and print-on-demand apps like Printful, Gelato, and ShineOn</p>",
+            "icon_file": "zp-ic-data.svg"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5"
+      ],
+      "settings": {
+        "link": "/pages/contact?view=option-types"
+      }
+    },
+    "trust": {
+      "type": "zp-trust-strip",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Proven at scale",
+            "text": "<p>Over 2.7 million personalized products published and $3.5B+ in revenue generated by stores using our app.</p>",
+            "icon_file": "zp-ic-chart.svg"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Rated by merchants",
+            "text": "<p>A 4.9★ rating from 1,300+ reviews on the Shopify App Store</p>",
+            "icon_file": "zp-ic-star.svg"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Recognized by Shopify",
+            "text": "<p>Awarded the Built for Shopify badge, Shopify’s mark for apps that meet its highest standards for performance and quality.</p>",
+            "icon_file": "zp-ic-medal.svg"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Support that shows up",
+            "text": "<p>Our team offers 24/7 human live chat and will step in to help configure your store when you need it.</p>",
+            "icon_file": "zp-ic-chat-dots.svg"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "story",
+    "team",
+    "badge",
+    "specialties",
+    "trust"
+  ]
+}

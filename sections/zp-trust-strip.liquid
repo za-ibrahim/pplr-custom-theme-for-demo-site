@@ -1,0 +1,219 @@
+{%- assign s = section.settings -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-ts-max: {{ s.max_width | default: 1700 }}px;
+    --zp-ts-strip-max: {{ s.strip_width | default: 1320 }}px;
+    --zp-ts-bg: {{ s.background }};
+    --zp-ts-radius: {{ s.radius }}px;
+    --zp-ts-border: {{ s.border_color }};
+    --zp-ts-icon-bg: {{ s.icon_background }};
+    --zp-ts-heading: {{ s.heading_color }};
+    --zp-ts-title: {{ s.title_color }};
+    --zp-ts-text: {{ s.text_color }};
+    --zp-ts-h: {{ s.heading_size }}px;
+    --zp-ts-h-m: {{ s.heading_size_mobile }}px;
+    --zp-ts-cols: {{ section.blocks.size | at_least: 1 }};
+    --zp-ts-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-ts-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-ts-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-ts-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-ts">
+  <div class="zp-ts__box">
+    {%- if s.heading != blank -%}<h2 class="zp-ts__heading">{{ s.heading }}</h2>{%- endif -%}
+    <ul class="zp-ts__strip list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign zp_ic = b.icon_file | strip
+        -%}
+        <li class="zp-ts__item" {{ block.shopify_attributes }}>
+          <span class="zp-ts__icon">
+            {%- if b.icon != blank -%}
+              {{ b.icon | image_url: width: 96 | image_tag: width: 32, height: 32, alt: '' }}
+            {%- elsif zp_ic != blank -%}
+              <img src="{{ zp_ic | asset_url }}" width="32" height="32" alt="" loading="lazy">
+            {%- endif -%}
+          </span>
+          {%- if b.title != blank -%}<h3 class="zp-ts__title">{{ b.title }}</h3>{%- endif -%}
+          {%- if b.text != blank -%}<div class="zp-ts__text">{{ b.text }}</div>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why 110K+ Merchants Trust Us"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Box max width (px)",
+      "default": 1700
+    },
+    {
+      "type": "number",
+      "id": "strip_width",
+      "label": "Strip max width (px)",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Box corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Box background",
+      "default": "#F7FAEB"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Strip border",
+      "default": "#AFC54A"
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Icon background",
+      "default": "#899D2E"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#454444"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 137
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_file",
+          "label": "Default icon file",
+          "info": "Bundled theme file, e.g. zp-ic-star.svg"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Trust strip",
+      "category": "Zepto demo",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,133 @@
+{%- liquid
+  assign s = section.settings
+  assign zp_ic = s.icon_file | strip
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-bt-max: {{ s.max_width | default: 763 }}px;
+    --zp-bt-badge-bg: {{ s.badge_background }};
+    --zp-bt-badge-text: {{ s.badge_text_color }};
+    --zp-bt-text: {{ s.text_color }};
+    --zp-bt-gap: {{ s.gap }}px;
+    --zp-bt-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-bt-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-bt-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-bt-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-bt">
+  <div class="zp-bt__inner">
+    {%- if s.badge_label != blank -%}
+      <span class="zp-bt__badge">
+        {%- if s.icon != blank -%}
+          {{ s.icon | image_url: width: 80 | image_tag: width: 20, height: 20, alt: '' }}
+        {%- elsif zp_ic != blank -%}
+          <img src="{{ zp_ic | asset_url }}" width="20" height="20" alt="" loading="lazy">
+        {%- endif -%}
+        {{ s.badge_label }}
+      </span>
+    {%- endif -%}
+    {%- if s.text != blank -%}<div class="zp-bt__text">{{ s.text }}</div>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Badge with text",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge label",
+      "default": "Built for Shopify"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Badge icon"
+    },
+    {
+      "type": "text",
+      "id": "icon_file",
+      "label": "Default icon file",
+      "default": "zp-ic-shopify-badge.svg"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our app carry the Built for Shopify badge, awarded by Shopify to apps that meet the highest standards for quality, performance, and merchant experience.</p>"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Text max width (px)",
+      "default": 763
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Space between badge and text",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Badge background",
+      "default": "#D1E9FF"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text",
+      "default": "#303030"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#3C3C3C"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 113
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Badge with text",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

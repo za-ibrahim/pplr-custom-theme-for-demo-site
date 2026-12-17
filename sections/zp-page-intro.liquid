@@ -1,0 +1,149 @@
+{%- assign s = section.settings -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-pi-max: {{ s.max_width | default: 884 }}px;
+    --zp-pi-h: {{ s.heading_size }}px;
+    --zp-pi-h-m: {{ s.heading_size_mobile }}px;
+    --zp-pi-heading: {{ s.heading_color }};
+    --zp-pi-text: {{ s.text_color }};
+    --zp-pi-bg: {{ s.background | default: 'transparent' }};
+    --zp-pi-gap: {{ s.gap }}px;
+    --zp-pi-align: {{ s.alignment }};
+    --zp-pi-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-pi-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-pi-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-pi-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-pi zp-pi--{{ s.alignment }}">
+  <div class="zp-pi__inner">
+    {%- if s.heading != blank -%}<h1 class="zp-pi__heading">{{ s.heading }}</h1>{%- endif -%}
+    {%- if s.text != blank -%}<div class="zp-pi__text">{{ s.text }}</div>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page intro",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who We Are"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Zepto Product Personalizer is a Shopify app that helps merchants sell custom products with ease. Customers can add text, images, colors, and uploads to any product and see the result live before they buy.</p><p>We\u2019re built by Zepto Apps, a Shopify app and eCommerce company that has served merchants since 2016. Our expert team builds tools that are powerful enough for complex products, yet simple enough for anyone to use, no coding required.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "default": 884
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 24,
+      "max": 96,
+      "step": 1,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Space between heading and text",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#575757"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "info": "Leave blank for none."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 60
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 134
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page intro",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

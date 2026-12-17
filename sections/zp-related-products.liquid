@@ -58,8 +58,8 @@
           <a class="zp-rel__all" href="{{ zp_view_all }}">{{ s.view_all_label }}</a>
         {%- endif -%}
         {%- if s.show_arrows -%}
-          <button type="button" class="zp-arrow zp-rel__prev" data-zp-rel-prev aria-label="{{ 'accessibility.previous' | t | default: 'Previous' }}" disabled>{%- render 'zp-icon', icon: 'arrow' -%}</button>
-          <button type="button" class="zp-arrow zp-rel__next" data-zp-rel-next aria-label="{{ 'accessibility.next' | t | default: 'Next' }}">{%- render 'zp-icon', icon: 'arrow' -%}</button>
+          <button type="button" class="zp-arrow zp-rel__prev" data-zp-rel-prev aria-label="{{ 'content.pagination.previous' | t }}" disabled>{%- render 'zp-icon', icon: 'arrow' -%}</button>
+          <button type="button" class="zp-arrow zp-rel__next" data-zp-rel-next aria-label="{{ 'content.pagination.next' | t }}">{%- render 'zp-icon', icon: 'arrow' -%}</button>
         {%- endif -%}
       </div>
     </div>

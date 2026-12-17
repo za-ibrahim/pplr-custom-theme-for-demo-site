@@ -1,0 +1,438 @@
+{%- assign s = section.settings -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-ct-max: {{ s.max_width | default: 1332 }}px;
+    --zp-ct-side: {{ s.side_width }}px;
+    --zp-ct-hero-bg: {{ s.hero_background }};
+    --zp-ct-hero-h: {{ s.hero_height | default: 285 }}px;
+    --zp-ct-overlap: {{ s.overlap | default: 98 }}px;
+    --zp-ct-h: {{ s.heading_size }}px;
+    --zp-ct-h-m: {{ s.heading_size_mobile }}px;
+    --zp-ct-heading: {{ s.heading_color }};
+    --zp-ct-accent: {{ s.accent }};
+    --zp-ct-accent-bg: {{ s.accent_background }};
+    --zp-ct-btn: {{ s.button_background }};
+    --zp-ct-btn-text: {{ s.button_text }};
+    --zp-ct-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-ct-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-ct-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-ct-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-ct">
+  <div class="zp-ct__hero">
+    <div class="zp-ct__hero-inner">
+      {%- assign zp_crumb = s.breadcrumb | default: page.title -%}
+      {%- if zp_crumb != blank -%}<p class="zp-ct__crumb">{{ zp_crumb }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1 class="zp-ct__heading">{{ s.heading }}</h1>{%- endif -%}
+    </div>
+  </div>
+
+  <div class="zp-ct__main">
+    <div class="zp-ct__card">
+      {%- form 'contact', id: 'ZpContactForm', class: 'zp-ct__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="zp-ct__notice zp-ct__notice--ok" role="status">{{ s.success_message }}</p>
+        {%- elsif form.errors -%}
+          <div class="zp-ct__notice zp-ct__notice--error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="zp-ct__row">
+          <div class="zp-ct__field">
+            <label for="ZpContact-name">{{ s.name_label }}</label>
+            <input id="ZpContact-name" type="text" name="contact[name]" placeholder="{{ s.name_placeholder | escape }}" autocomplete="name" value="{{ form.name }}" required>
+          </div>
+          <div class="zp-ct__field">
+            <label for="ZpContact-email">{{ s.email_label }}</label>
+            <input id="ZpContact-email" type="email" name="contact[email]" placeholder="{{ s.email_placeholder | escape }}" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email }}" required>
+          </div>
+        </div>
+        {%- if s.show_store_fields -%}
+          <div class="zp-ct__row">
+            <div class="zp-ct__field">
+              <label for="ZpContact-store">{{ s.store_label }}</label>
+              <input id="ZpContact-store" type="text" name="contact[{{ s.store_label | escape }}]" placeholder="{{ s.store_placeholder | escape }}">
+            </div>
+            <div class="zp-ct__field">
+              <label for="ZpContact-url">{{ s.url_label }}</label>
+              <input id="ZpContact-url" type="text" name="contact[{{ s.url_label | escape }}]" placeholder="{{ s.url_placeholder | escape }}" inputmode="url" autocapitalize="off" spellcheck="false">
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- assign zp_topics = section.blocks | where: 'type', 'topic' -%}
+        {%- if zp_topics.size > 0 -%}
+          <fieldset class="zp-ct__topics">
+            {%- if s.topics_label != blank -%}<legend class="zp-ct__topics-label">{{ s.topics_label }}</legend>{%- endif -%}
+            <div class="zp-ct__topic-grid">
+              {%- for block in zp_topics -%}
+                {%- assign zp_ic = block.settings.icon_file | strip -%}
+                <label class="zp-ct__topic" {{ block.shopify_attributes }}>
+                  <input type="radio" name="contact[{{ s.topics_label | default: 'Topic' | escape }}]" value="{{ block.settings.title | escape }}" class="visually-hidden">
+                  <span class="zp-ct__topic-icon">
+                    {%- if block.settings.icon != blank -%}
+                      {{ block.settings.icon | image_url: width: 60 | image_tag: width: 20, height: 20, alt: '' }}
+                    {%- elsif zp_ic != blank -%}
+                      <img src="{{ zp_ic | asset_url }}" width="20" height="20" alt="" loading="lazy">
+                    {%- endif -%}
+                  </span>
+                  <span class="zp-ct__topic-title">{{ block.settings.title }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="zp-ct__field">
+          <label for="ZpContact-body">{{ s.message_label }}</label>
+          <textarea id="ZpContact-body" name="contact[body]" rows="8" placeholder="{{ s.message_placeholder | escape }}" required>{{ form.body }}</textarea>
+        </div>
+        <div class="zp-ct__actions">
+          <button type="submit" class="zp-ct__submit">{{ s.button_label }}{%- render 'zp-icon', icon: 'arrow' -%}</button>
+        </div>
+      {%- endform -%}
+    </div>
+
+    <div class="zp-ct__side">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'info' -%}
+          {%- liquid
+            assign b = block.settings
+            assign zp_ic = b.icon_file | strip
+          -%}
+          <div class="zp-ct__info" style="--zp-ct-info-bg: {{ b.background }}; --zp-ct-info-border: {{ b.border }};" {{ block.shopify_attributes }}>
+            <span class="zp-ct__info-icon">
+              {%- if b.icon != blank -%}
+                {{ b.icon | image_url: width: 72 | image_tag: width: 24, height: 24, alt: '' }}
+              {%- elsif zp_ic != blank -%}
+                <img src="{{ zp_ic | asset_url }}" width="24" height="24" alt="" loading="lazy">
+              {%- endif -%}
+            </span>
+            {%- if b.title != blank -%}
+              <h2 class="zp-ct__info-title">
+                {%- if b.link != blank -%}<a href="{{ b.link }}">{{ b.title }}</a>{%- else -%}{{ b.title }}{%- endif -%}
+              </h2>
+            {%- endif -%}
+            {%- if b.text != blank -%}<div class="zp-ct__info-text">{{ b.text }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb",
+      "label": "Small label above heading",
+      "info": "Leave blank to use the page title."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How can we help ?"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 24,
+      "max": 80,
+      "step": 1,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "number",
+      "id": "hero_height",
+      "label": "Hero height (px)",
+      "default": 285
+    },
+    {
+      "type": "number",
+      "id": "overlap",
+      "label": "Form overlaps hero by (px)",
+      "default": 98
+    },
+    {
+      "type": "color",
+      "id": "hero_background",
+      "label": "Hero background",
+      "default": "#F3EEF9"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "Full name"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "Jone Doe"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "jone@gmail.com"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_fields",
+      "label": "Show store fields",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "store_label",
+      "label": "Store name label",
+      "default": "Store name (optional)"
+    },
+    {
+      "type": "text",
+      "id": "store_placeholder",
+      "label": "Store name placeholder",
+      "default": "My store"
+    },
+    {
+      "type": "text",
+      "id": "url_label",
+      "label": "Store URL label",
+      "default": "Store URL (optional)"
+    },
+    {
+      "type": "text",
+      "id": "url_placeholder",
+      "label": "Store URL placeholder",
+      "default": "mystore.myshopify.com"
+    },
+    {
+      "type": "text",
+      "id": "topics_label",
+      "label": "Topics label",
+      "default": "What is it about?"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label",
+      "default": "Add description"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for reaching out! We\u2019ll get back to you shortly."
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Selected topic border",
+      "default": "#67269D"
+    },
+    {
+      "type": "color",
+      "id": "accent_background",
+      "label": "Selected topic background",
+      "default": "#EADCF5"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#67269D"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "default": 1332
+    },
+    {
+      "type": "range",
+      "id": "side_width",
+      "label": "Side column width",
+      "min": 260,
+      "max": 460,
+      "step": 2,
+      "default": 388,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 129
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Topic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Topic"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_file",
+          "label": "Default icon file",
+          "info": "Bundled theme file, e.g. zp-ic-setup.svg"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "Info card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Email us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Info text</p>"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Title link"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_file",
+          "label": "Default icon file",
+          "info": "Bundled theme file, e.g. zp-ic-email.svg"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#F3F8DC"
+        },
+        {
+          "type": "color",
+          "id": "border",
+          "label": "Border",
+          "default": "#C8E359"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact page",
+      "category": "Zepto demo",
+      "blocks": [
+        {
+          "type": "topic"
+        },
+        {
+          "type": "topic"
+        },
+        {
+          "type": "info"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,243 @@
+{%- liquid
+  assign s = section.settings
+  assign fb = s.zp_default_image | strip
+  if settings.zp_bundled_images == false
+    assign fb = blank
+  endif
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-mt-max: {{ s.max_width | default: 1332 }}px;
+    --zp-mt-text-w: {{ s.text_width | default: 530 }}px;
+    --zp-mt-media-w: {{ s.media_width | default: 592 }}px;
+    --zp-mt-media-ratio: {{ s.media_ratio }};
+    --zp-mt-radius: {{ s.media_radius }}px;
+    --zp-mt-h: {{ s.heading_size }}px;
+    --zp-mt-h-m: {{ s.heading_size_mobile }}px;
+    --zp-mt-heading: {{ s.heading_color }};
+    --zp-mt-text: {{ s.text_color }};
+    --zp-mt-gap: {{ s.content_gap }}px;
+    --zp-mt-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-mt-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-mt-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-mt-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-mt zp-mt--media-{{ s.media_position }} zp-mt--mobile-{{ s.mobile_order }}{% if s.media_shadow %} zp-mt--shadow{% endif %}">
+  <div class="zp-mt__inner">
+    <div class="zp-mt__content">
+      {%- if s.heading != blank -%}<h2 class="zp-mt__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="zp-mt__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <div class="zp-mt__media">
+      {%- render 'zp-image', image: s.image, fallback: fb, width: 1400, sizes: '(min-width: 990px) 600px, 100vw', widths: '400, 600, 900, 1200, 1400', alt: s.image.alt, placeholder: 'image' -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Personalization Made Easy Since 2016"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Zepto Apps is a software company based in Bangladesh that specializes in providing solutions for Shopify Apps, Custom E-commerce, and Web application Development.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "zp_default_image",
+      "label": "Default image file",
+      "info": "Bundled theme file shown when no image is selected."
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Image position",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_order",
+      "label": "Mobile order",
+      "default": "media-first",
+      "options": [
+        {
+          "value": "media-first",
+          "label": "Image first"
+        },
+        {
+          "value": "content-first",
+          "label": "Text first"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Image ratio",
+      "default": "1.287",
+      "options": [
+        {
+          "value": "1.287",
+          "label": "592 \u00d7 460 (Figma)"
+        },
+        {
+          "value": "1.414",
+          "label": "594 \u00d7 420"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "1.5",
+          "label": "3:2"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "media_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "media_shadow",
+      "label": "Image shadow",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "default": 1332
+    },
+    {
+      "type": "number",
+      "id": "text_width",
+      "label": "Text column width (px)",
+      "default": 530
+    },
+    {
+      "type": "number",
+      "id": "media_width",
+      "label": "Image column width (px)",
+      "default": 592
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 42,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Space between heading and text",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#575757"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 130
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text",
+      "category": "Zepto demo"
+    }
+  ]
+}
+{% endschema %}

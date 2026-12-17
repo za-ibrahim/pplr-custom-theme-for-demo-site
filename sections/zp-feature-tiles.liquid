@@ -1,0 +1,244 @@
+{%- assign s = section.settings -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --zp-ft-max: {{ s.max_width | default: 1320 }}px;
+    --zp-ft-cols: {{ s.columns }};
+    --zp-ft-gap: {{ s.gap }}px;
+    --zp-ft-intro-bg: {{ s.intro_background }};
+    --zp-ft-card-bg: {{ s.card_background }};
+    --zp-ft-border: {{ s.card_border }};
+    --zp-ft-icon-bg: {{ s.icon_background }};
+    --zp-ft-heading: {{ s.heading_color }};
+    --zp-ft-text: {{ s.text_color }};
+    --zp-ft-h: {{ s.heading_size }}px;
+    --zp-ft-h-m: {{ s.heading_size_mobile }}px;
+    --zp-ft-pt: {{ s.padding_top | default: 0 }}px;
+    --zp-ft-pb: {{ s.padding_bottom | default: 0 }}px;
+    --zp-ft-pt-m: {{ s.padding_top_mobile | default: 0 }}px;
+    --zp-ft-pb-m: {{ s.padding_bottom_mobile | default: 0 }}px;
+  }
+{% endstyle %}
+<div class="zp-ft">
+  <ul class="zp-ft__grid list-unstyled" role="list">
+    {%- if s.heading != blank or s.link_label != blank -%}
+      <li class="zp-ft__intro">
+        {%- if s.heading != blank -%}<h2 class="zp-ft__heading">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.link_label != blank -%}
+          <a class="zp-ft__link" href="{{ s.link | default: '#' }}">{{ s.link_label }}{%- render 'zp-icon', icon: 'arrow' -%}</a>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign zp_ic = b.icon_file | strip
+      -%}
+      <li class="zp-ft__card" {{ block.shopify_attributes }}>
+        <span class="zp-ft__icon">
+          {%- if b.icon != blank -%}
+            {{ b.icon | image_url: width: 96 | image_tag: width: 32, height: 32, alt: '' }}
+          {%- elsif zp_ic != blank -%}
+            <img src="{{ zp_ic | asset_url }}" width="32" height="32" alt="" loading="lazy">
+          {%- endif -%}
+        </span>
+        <div class="zp-ft__body">
+          {%- if b.title != blank -%}<h3 class="zp-ft__title">{{ b.title }}</h3>{%- endif -%}
+          {%- if b.text != blank -%}<div class="zp-ft__text">{{ b.text }}</div>{%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Feature tiles",
+  "tag": "section",
+  "class": "zp-shopify-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Intro heading",
+      "default": "Our Specialties"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Intro link label",
+      "default": "View All Features"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Intro link"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "default": 1320
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "default": "3",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Intro heading size (desktop)",
+      "min": 20,
+      "max": 72,
+      "step": 1,
+      "default": 42,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Intro heading size (mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "intro_background",
+      "label": "Intro tile background",
+      "default": "#F8F8F8"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card border",
+      "default": "#E0E0E0"
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Icon background",
+      "default": "#EDEDED"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#172A2E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#575757"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top padding, desktop (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom padding, desktop (px)",
+      "default": 107
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top padding, mobile (px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding, mobile (px)",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Describe the feature.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_file",
+          "label": "Default icon file",
+          "info": "Bundled theme file, e.g. zp-ic-eye.svg"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature tiles",
+      "category": "Zepto demo",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
