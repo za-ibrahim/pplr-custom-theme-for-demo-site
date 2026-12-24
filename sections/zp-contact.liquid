@@ -43,7 +43,10 @@
           </div>
           <div class="zp-ct__field">
             <label for="ZpContact-email">{{ s.email_label }}</label>
-            <input id="ZpContact-email" type="email" name="contact[email]" placeholder="{{ s.email_placeholder | escape }}" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email }}" required>
+            <input id="ZpContact-email" type="email" name="contact[email]" placeholder="{{ s.email_placeholder | escape }}" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email }}" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="{{ s.email_error | escape }}"{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="ZpContact-email-error"{% endif %}>
+            {%- if form.errors contains 'email' -%}
+              <p class="zp-ct__field-error" id="ZpContact-email-error">{{ s.email_error }}</p>
+            {%- endif -%}
           </div>
         </div>
         {%- if s.show_store_fields -%}
@@ -87,9 +90,25 @@
           <textarea id="ZpContact-body" name="contact[body]" rows="8" placeholder="{{ s.message_placeholder | escape }}" required>{{ form.body }}</textarea>
         </div>
         <div class="zp-ct__actions">
-          <button type="submit" class="zp-ct__submit">{{ s.button_label }}{%- render 'zp-icon', icon: 'arrow' -%}</button>
+          <button type="submit" class="zp-ct__submit" data-zp-ct-submit>
+            <span class="zp-ct__submit-label" data-label-idle="{{ s.button_label | escape }}" data-label-busy="{{ s.sending_label | escape }}" data-label-done="{{ s.sent_label | escape }}">{{ s.button_label }}</span>
+            <span class="zp-ct__submit-icon" aria-hidden="true">
+              <span class="zp-ct__submit-arrow">{%- render 'zp-icon', icon: 'arrow' -%}</span>
+              <span class="zp-ct__spinner"></span>
+              <svg class="zp-ct__tick" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
         </div>
       {%- endform -%}
+      <div class="zp-ct__done" data-zp-ct-done hidden tabindex="-1" role="status" aria-live="polite">
+        <div class="zp-ct__done-badge" aria-hidden="true">
+          <span class="zp-ct__done-ring"></span>
+          <svg viewBox="0 0 52 52" fill="none"><circle class="zp-ct__done-circle" cx="26" cy="26" r="24" stroke="currentColor" stroke-width="2.5"/><path class="zp-ct__done-check" d="M15 27l7.5 7.5L37.5 19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 class="zp-ct__done-title">{{ s.success_title }}</h2>
+        <p class="zp-ct__done-text">{{ s.success_message }}</p>
+        <button type="button" class="zp-ct__done-again" data-zp-ct-again>{{ s.again_label }}</button>
+      </div>
     </div>
 
     <div class="zp-ct__side">
@@ -119,6 +138,169 @@
     </div>
   </div>
 </div>
+
+
+<script>
+  (() => {
+    const email = document.getElementById('ZpContact-email');
+    if (!email || email.dataset.zpValid) return;
+    email.dataset.zpValid = '1';
+    const msg = email.title;
+    const check = () => {
+      email.setCustomValidity('');
+      if (email.value && !email.checkValidity()) email.setCustomValidity(msg);
+    };
+    email.addEventListener('input', check);
+    email.addEventListener('invalid', check);
+  })();
+</script>
+
+{%- assign zp_crisp_id = s.crisp_website_id | strip -%}
+<script>
+  (() => {
+    const form = document.getElementById('ZpContactForm');
+    if (!form || form.dataset.zpCt) return;
+    form.dataset.zpCt = '1';
+    const card = form.closest('.zp-ct__card');
+    const done = card.querySelector('[data-zp-ct-done]');
+    const btn = form.querySelector('[data-zp-ct-submit]');
+    const label = btn.querySelector('.zp-ct__submit-label');
+    const crispId = {{ zp_crisp_id | json }};
+    const hideChat = {{ s.crisp_hide_chatbox | json }};
+    const segment = {{ s.crisp_segment | default: 'contact-form' | json }};
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+    /* ---- Crisp loader */
+    if (crispId) {
+      window.$crisp = window.$crisp || [];
+      if (!window.CRISP_WEBSITE_ID) {
+        window.CRISP_WEBSITE_ID = crispId;
+        const sc = document.createElement('script');
+        sc.src = 'https://client.crisp.chat/l.js';
+        sc.async = true;
+        document.head.appendChild(sc);
+      }
+      if (hideChat) {
+        $crisp.push(['do', 'chat:hide']);
+        $crisp.push(['on', 'session:loaded', () => $crisp.push(['do', 'chat:hide'])]);
+      }
+    }
+    const crispReady = (ms) => new Promise((resolve) => {
+      const start = Date.now();
+      (function tick() {
+        if (window.$crisp && typeof window.$crisp.get === 'function') return resolve(true);
+        if (Date.now() - start > ms) return resolve(false);
+        setTimeout(tick, 150);
+      })();
+    });
+
+    const setState = (state) => {
+      card.dataset.state = state;
+      btn.disabled = state === 'busy' || state === 'done';
+      label.textContent = label.dataset['label' + state.charAt(0).toUpperCase() + state.slice(1)] || label.dataset.labelIdle;
+    };
+    const showError = (html) => {
+      let box = form.querySelector('[data-zp-ct-error]');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'zp-ct__notice zp-ct__notice--error';
+        box.setAttribute('role', 'alert');
+        box.dataset.zpCtError = '';
+        form.prepend(box);
+      }
+      box.innerHTML = html;
+      setState('idle');
+      btn.classList.remove('is-shake');
+      void btn.offsetWidth;
+      btn.classList.add('is-shake');
+      box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const val = (sel) => (form.querySelector(sel)?.value || '').trim();
+
+    const sendCrisp = async () => {
+      if (!crispId || !(await crispReady(15000))) return false;
+      const name = val('#ZpContact-name'), email = val('#ZpContact-email');
+      const store = val('#ZpContact-store'), url = val('#ZpContact-url');
+      const topic = form.querySelector('.zp-ct__topic input:checked')?.value || '';
+      const body = val('#ZpContact-body');
+      if (email) $crisp.push(['set', 'user:email', [email]]);
+      if (name) $crisp.push(['set', 'user:nickname', [name]]);
+      const data = [['source', 'Contact form'], ['page', location.href]];
+      if (store) data.push(['store_name', store]);
+      if (url) data.push(['store_url', url]);
+      if (topic) data.push(['topic', topic]);
+      $crisp.push(['set', 'session:data', [data]]);
+      if (segment) $crisp.push(['set', 'session:segments', [[segment, topic].filter(Boolean)]]);
+      const lines = [];
+      if (topic) lines.push('Topic: ' + topic);
+      if (store) lines.push('Store: ' + store);
+      if (url) lines.push('Store URL: ' + url);
+      if (lines.length) lines.push('');
+      lines.push(body);
+      const sent = new Promise((resolve) => {
+        const t = setTimeout(() => resolve(true), 6000);
+        $crisp.push(['on', 'message:sent', () => { clearTimeout(t); $crisp.push(['off', 'message:sent']); resolve(true); }]);
+      });
+      $crisp.push(['do', 'message:send', ['text', lines.join('\n')]]);
+      return sent;
+    };
+
+    const sendShopify = async () => {
+      const res = await fetch(form.action.split('#')[0], { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
+      if (/\/challenge/.test(res.url)) return 'challenge';
+      if (/contact_posted=true/.test(res.url)) return true;
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const err = doc.querySelector('#ZpContactForm .zp-ct__notice--error');
+      if (err) return { error: err.innerHTML };
+      return doc.querySelector('#ZpContactForm') ? true : 'challenge';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      if (form.dataset.zpNative) return;
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.querySelector('[data-zp-ct-error]')?.remove();
+      setState('busy');
+      const started = Date.now();
+      let ok = false;
+      try {
+        ok = await sendCrisp();
+        if (!ok) {
+          const r = await sendShopify();
+          if (r === 'challenge') { form.dataset.zpNative = '1'; setState('idle'); form.submit(); return; }
+          if (r && r.error) return showError(r.error);
+          ok = !!r;
+        }
+      } catch (e) {
+        return showError({{ 'Something went wrong. Please try again, or email us directly.' | json }});
+      }
+      if (!ok) return showError({{ 'Something went wrong. Please try again, or email us directly.' | json }});
+      await wait(Math.max(0, 700 - (Date.now() - started)));
+      setState('done');
+      await wait(650);
+      card.style.minHeight = card.offsetHeight + 'px';
+      card.dataset.state = 'leaving';
+      await wait(380);
+      form.hidden = true;
+      done.hidden = false;
+      card.dataset.state = 'sent';
+      card.style.minHeight = '';
+      done.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    card.querySelector('[data-zp-ct-again]')?.addEventListener('click', () => {
+      form.reset();
+      done.hidden = true;
+      form.hidden = false;
+      setState('idle');
+      card.dataset.state = 'again';
+      form.querySelector('input:not([type=hidden])')?.focus();
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -215,6 +397,12 @@
       "default": "jone@gmail.com"
     },
     {
+      "type": "text",
+      "id": "email_error",
+      "label": "Email error message",
+      "default": "Please enter a valid email address, like name@example.com."
+    },
+    {
       "type": "checkbox",
       "id": "show_store_fields",
       "label": "Show store fields",
@@ -269,9 +457,56 @@
     },
     {
       "type": "text",
+      "id": "sending_label",
+      "label": "Button label while sending",
+      "default": "Sending\u2026"
+    },
+    {
+      "type": "text",
+      "id": "sent_label",
+      "label": "Button label when sent",
+      "default": "Sent"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success heading",
+      "default": "Message sent!"
+    },
+    {
+      "type": "text",
+      "id": "again_label",
+      "label": "Send another button",
+      "default": "Send another message"
+    },
+    {
+      "type": "text",
       "id": "success_message",
       "label": "Success message",
       "default": "Thanks for reaching out! We\u2019ll get back to you shortly."
+    },
+    {
+      "type": "header",
+      "content": "Crisp"
+    },
+    {
+      "type": "text",
+      "id": "crisp_website_id",
+      "label": "Crisp Website ID",
+      "info": "Crisp \u2192 Settings \u2192 Workspace settings \u2192 Setup & integrations \u2192 Website ID. When set, messages go to your Crisp inbox. If Crisp can\u2019t load, the message is sent to the store email instead."
+    },
+    {
+      "type": "checkbox",
+      "id": "crisp_hide_chatbox",
+      "label": "Hide the Crisp chat bubble on this page",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "crisp_segment",
+      "label": "Crisp segment",
+      "default": "contact-form",
+      "info": "Tag added to each conversation, plus the chosen topic."
     },
     {
       "type": "color",

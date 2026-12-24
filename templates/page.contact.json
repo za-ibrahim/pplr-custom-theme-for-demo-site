@@ -72,10 +72,11 @@
           "type": "info",
           "settings": {
             "title": "Email us",
-            "text": "<p>Rather use your own inbox? Send the details to <strong>[support email]</strong> and we’ll take it from there.</p>",
+            "text": "<p>Rather use your own inbox? Send the details to <a href=\"mailto:support@productpersonalizer.com\" title=\"mailto:support@productpersonalizer.com\"><strong>support@productpersonalizer.com</strong></a> and we’ll take it from there.</p>",
             "icon_file": "zp-ic-email.svg",
             "background": "#F3F8DC",
-            "border": "#C8E359"
+            "border": "#C8E359",
+            "link": "mailto:support@productpersonalizer.com"
           }
         },
         "info_2": {
@@ -121,4 +122,3 @@
     "contact"
   ]
 }
-
