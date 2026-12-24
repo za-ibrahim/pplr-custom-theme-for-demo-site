@@ -71,7 +71,7 @@
     "zp_lh_paragraph": 150,
     "zp_ls_body": 0.5,
     "page_background_color": "#FFFFFF",
-    "page_width": "normal",
+    "page_width": "narrow",
     "page_width_custom": 1400,
     "page_gutter_desktop": 110,
     "page_gutter_mobile": 16,
