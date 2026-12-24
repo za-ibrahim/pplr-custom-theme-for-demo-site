@@ -271,9 +271,12 @@
       return doc.querySelector('#ZpContactForm') ? true : 'challenge';
     };
 
-    form.addEventListener('submit', async (event) => {
-      if (form.dataset.zpNative) return;
+    /* Listen on window in the capture phase so we run before Shopify's storefront
+       hCaptcha script, which otherwise re-submits the form natively and reloads the page. */
+    window.addEventListener('submit', async (event) => {
+      if (event.target !== form || form.dataset.zpNative) return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       if (!form.reportValidity()) return;
       form.querySelector('[data-zp-ct-error]')?.remove();
       setState('busy');
@@ -283,7 +286,7 @@
         ok = await sendCrisp();
         if (!ok) {
           const r = await sendShopify();
-          if (r === 'challenge') { form.dataset.zpNative = '1'; setState('idle'); form.submit(); return; }
+          if (r === 'challenge') { form.dataset.zpNative = '1'; setState('idle'); form.requestSubmit ? form.requestSubmit() : form.submit(); return; }
           if (r && r.error) return showError(r.error);
           ok = !!r;
         }
@@ -303,7 +306,7 @@
       card.style.minHeight = '';
       done.focus({ preventScroll: true });
       card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-    });
+    }, true);
 
     card.querySelector('[data-zp-ct-again]')?.addEventListener('click', () => {
       form.reset();
