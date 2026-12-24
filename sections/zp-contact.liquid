@@ -91,7 +91,7 @@
         </div>
         <div class="zp-ct__actions">
           <button type="submit" class="zp-ct__submit" data-zp-ct-submit>
-            <span class="zp-ct__submit-label" data-label-idle="{{ s.button_label | escape }}" data-label-busy="{{ s.sending_label | escape }}" data-label-done="{{ s.sent_label | escape }}">{{ s.button_label }}</span>
+            <span class="zp-ct__submit-label" data-label-idle="{{ s.button_label | escape }}" data-label-busy="{{ s.sending_label | escape }}" data-label-done="{{ 'Sent' }}">{{ s.button_label }}</span>
             <span class="zp-ct__submit-icon" aria-hidden="true">
               <span class="zp-ct__submit-arrow">{%- render 'zp-icon', icon: 'arrow' -%}</span>
               <span class="zp-ct__spinner"></span>
@@ -168,6 +168,7 @@
     const crispId = {{ zp_crisp_id | json }};
     const hideChat = {{ s.crisp_hide_chatbox | json }};
     const segment = {{ s.crisp_segment | default: 'contact-form' | json }};
+    const newPerMessage = {{ s.crisp_new_conversation | json }};
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
 
@@ -181,11 +182,23 @@
         sc.async = true;
         document.head.appendChild(sc);
       }
-      if (hideChat) {
-        $crisp.push(['do', 'chat:hide']);
-        $crisp.push(['on', 'session:loaded', () => $crisp.push(['do', 'chat:hide'])]);
-      }
+      if (hideChat) $crisp.push(['do', 'chat:hide']);
+      /* Crisp keeps one handler per event, so this one handles hiding and new-session waits */
+      $crisp.push(['on', 'session:loaded', () => {
+        if (hideChat) $crisp.push(['do', 'chat:hide']);
+        const done = window.__zpCrispSessionWait;
+        window.__zpCrispSessionWait = null;
+        if (done) done();
+      }]);
     }
+    const newConversation = () => new Promise((resolve) => {
+      let ongoing = false;
+      try { ongoing = window.$crisp.is('session:ongoing'); } catch (e) {}
+      if (!newPerMessage || !ongoing) return resolve();
+      const t = setTimeout(() => { window.__zpCrispSessionWait = null; resolve(); }, 8000);
+      window.__zpCrispSessionWait = () => { clearTimeout(t); setTimeout(resolve, 300); };
+      $crisp.push(['do', 'session:reset']);
+    });
     const crispReady = (ms) => new Promise((resolve) => {
       const start = Date.now();
       (function tick() {
@@ -220,6 +233,7 @@
 
     const sendCrisp = async () => {
       if (!crispId || !(await crispReady(15000))) return false;
+      await newConversation();
       const name = val('#ZpContact-name'), email = val('#ZpContact-email');
       const store = val('#ZpContact-store'), url = val('#ZpContact-url');
       const topic = form.querySelector('.zp-ct__topic input:checked')?.value || '';
@@ -463,12 +477,6 @@
     },
     {
       "type": "text",
-      "id": "sent_label",
-      "label": "Button label when sent",
-      "default": "Sent"
-    },
-    {
-      "type": "text",
       "id": "success_title",
       "label": "Success heading",
       "default": "Message sent!"
@@ -500,6 +508,13 @@
       "id": "crisp_hide_chatbox",
       "label": "Hide the Crisp chat bubble on this page",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "crisp_new_conversation",
+      "label": "Start a new Crisp conversation for each message",
+      "default": true,
+      "info": "Off: messages from the same visitor are added to their existing chat."
     },
     {
       "type": "text",
