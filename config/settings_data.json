@@ -194,6 +194,11 @@
         "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_main/7411210d-7b32-4c09-9455-e129e3be4729",
         "disabled": false,
         "settings": {}
+      },
+      "8090892761750527321": {
+        "type": "shopify://apps/boostlycart-upsell/blocks/app-block/d72f5b90-c1d9-421f-abbc-c6f16a34e758",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
