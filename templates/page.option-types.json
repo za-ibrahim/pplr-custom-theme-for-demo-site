@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "option_types": {
@@ -6,217 +15,325 @@
         "ot_01": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Single line text",
             "category": "input",
-            "zp_default_image": "zp-ot-01-single-line-text.webp"
+            "zp_default_image": "zp-ot-01-single-line-text.webp",
+            "link": ""
           }
         },
         "ot_02": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Multi-line text",
             "category": "input",
-            "zp_default_image": "zp-ot-02-multi-line-text.webp"
+            "zp_default_image": "zp-ot-02-multi-line-text.webp",
+            "link": ""
           }
         },
         "ot_03": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Number",
             "category": "input",
-            "zp_default_image": "zp-ot-03-number.webp"
+            "zp_default_image": "zp-ot-03-number.webp",
+            "link": ""
           }
         },
         "ot_04": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Monogram",
             "category": "input",
-            "zp_default_image": "zp-ot-04-monogram.webp"
+            "zp_default_image": "zp-ot-04-monogram.webp",
+            "link": ""
           }
         },
         "ot_05": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Image upload",
             "category": "input",
-            "zp_default_image": "zp-ot-05-image-upload.webp"
+            "zp_default_image": "zp-ot-05-image-upload.webp",
+            "link": ""
           }
         },
         "ot_06": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "File upload",
             "category": "input",
-            "zp_default_image": "zp-ot-06-file-upload.webp"
+            "zp_default_image": "zp-ot-06-file-upload.webp",
+            "link": ""
           }
         },
         "ot_07": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Date",
             "category": "input",
-            "zp_default_image": "zp-ot-07-date.webp"
+            "zp_default_image": "zp-ot-07-date.webp",
+            "link": ""
           }
         },
         "ot_08": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Color picker",
             "category": "input",
-            "zp_default_image": "zp-ot-08-color-picker.webp"
+            "zp_default_image": "zp-ot-08-color-picker.webp",
+            "link": ""
           }
         },
         "ot_09": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Switch",
             "category": "choices",
-            "zp_default_image": "zp-ot-09-swtich.webp"
+            "zp_default_image": "zp-ot-09-swtich.webp",
+            "link": ""
           }
         },
         "ot_10": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Dimension",
             "category": "input",
-            "zp_default_image": "zp-ot-10-dimension.webp"
+            "zp_default_image": "zp-ot-10-dimension.webp",
+            "link": ""
           }
         },
         "ot_11": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Map",
             "category": "input",
-            "zp_default_image": "zp-ot-11-map.webp"
+            "zp_default_image": "zp-ot-11-map.webp",
+            "link": ""
           }
         },
         "ot_12": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Image choice",
             "category": "choices",
-            "zp_default_image": "zp-ot-12-image-choice.webp"
+            "zp_default_image": "zp-ot-12-image-choice.webp",
+            "link": ""
           }
         },
         "ot_13": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Font picker",
             "category": "choices",
-            "zp_default_image": "zp-ot-13-font-picker.webp"
+            "zp_default_image": "zp-ot-13-font-picker.webp",
+            "link": ""
           }
         },
         "ot_14": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Image choice",
             "category": "choices",
-            "zp_default_image": "zp-ot-14-image-choice.webp"
+            "zp_default_image": "zp-ot-14-image-choice.webp",
+            "link": ""
           }
         },
         "ot_15": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Color choice",
             "category": "choices",
-            "zp_default_image": "zp-ot-15-color-choice.webp"
+            "zp_default_image": "zp-ot-15-color-choice.webp",
+            "link": ""
           }
         },
         "ot_16": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Button",
             "category": "choices",
-            "zp_default_image": "zp-ot-16-button.webp"
+            "zp_default_image": "zp-ot-16-button.webp",
+            "link": ""
           }
         },
         "ot_17": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Dropdown",
             "category": "choices",
-            "zp_default_image": "zp-ot-17-dropdown.webp"
+            "zp_default_image": "zp-ot-17-dropdown.webp",
+            "link": ""
           }
         },
         "ot_18": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Radio",
             "category": "choices",
-            "zp_default_image": "zp-ot-18-radio.webp"
+            "zp_default_image": "zp-ot-18-radio.webp",
+            "link": ""
           }
         },
         "ot_19": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Checkbox",
             "category": "choices",
-            "zp_default_image": "zp-ot-19-checkbox.webp"
+            "zp_default_image": "zp-ot-19-checkbox.webp",
+            "link": ""
           }
         },
         "ot_20": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Text placeholder",
             "category": "static",
-            "zp_default_image": "zp-ot-20-text-placeholder.webp"
+            "zp_default_image": "zp-ot-20-text-placeholder.webp",
+            "link": ""
           }
         },
         "ot_21": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Paragraph",
             "category": "static",
-            "zp_default_image": "zp-ot-21-paragraph.webp"
+            "zp_default_image": "zp-ot-21-paragraph.webp",
+            "link": ""
           }
         },
         "ot_22": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Image placeholder",
             "category": "static",
-            "zp_default_image": "zp-ot-22-image-placeholder.webp"
+            "zp_default_image": "zp-ot-22-image-placeholder.webp",
+            "link": ""
           }
         },
         "ot_23": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Popup modal",
             "category": "static",
-            "zp_default_image": "zp-ot-23-popup-modal.webp"
+            "zp_default_image": "zp-ot-23-popup-modal.webp",
+            "link": ""
           }
         },
         "ot_24": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Spacer",
             "category": "static",
-            "zp_default_image": "zp-ot-24-spacer.webp"
+            "zp_default_image": "zp-ot-24-spacer.webp",
+            "link": ""
           }
         },
         "ot_25": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Divider",
             "category": "static",
-            "zp_default_image": "zp-ot-25-divider.webp"
+            "zp_default_image": "zp-ot-25-divider.webp",
+            "link": ""
           }
         },
         "ot_26": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Group",
             "category": "layout",
-            "zp_default_image": "zp-ot-26-group.webp"
+            "zp_default_image": "zp-ot-26-group.webp",
+            "link": ""
           }
         },
         "ot_27": {
           "type": "option",
           "settings": {
+            "collection": "",
+            "zp_custom_text": false,
+            "zp_collection_image": true,
             "title": "Stepper",
             "category": "layout",
-            "zp_default_image": "zp-ot-27-stepper.webp"
+            "zp_default_image": "zp-ot-27-stepper.webp",
+            "link": ""
           }
         }
       },
@@ -249,7 +366,38 @@
         "ot_26",
         "ot_27"
       ],
-      "settings": {}
+      "settings": {
+        "number": "30",
+        "heading": "Option Types",
+        "number_color": "#67269d",
+        "heading_color": "#172a2e",
+        "heading_size": 88,
+        "heading_size_mobile": 28,
+        "zp_default_hero": "zp-ot-hero.webp",
+        "hero_width": 1920,
+        "title_x": 48.7,
+        "title_y": 34.2,
+        "show_filters": true,
+        "all_label": "All types",
+        "label_input": "Input",
+        "label_choices": "Choices",
+        "label_static": "Static",
+        "label_layout": "Layout",
+        "max_width": 1552,
+        "columns": 4,
+        "columns_mobile": "1",
+        "gap": 32,
+        "card_radius": 20,
+        "card_border": "#e3e3e3",
+        "card_background": "#ffffff",
+        "title_size": 22,
+        "title_color": "#172a2e",
+        "arrow_border": "#dce7ea",
+        "padding_top": 0,
+        "filters_space": -54,
+        "grid_space": 32,
+        "padding_bottom": 118
+      }
     }
   },
   "order": [
