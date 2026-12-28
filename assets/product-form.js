@@ -11,6 +11,9 @@ const ERROR_MESSAGE_DISPLAY_DURATION = 10000;
 // Button re-enable delay after error - prevents rapid repeat attempts
 const ERROR_BUTTON_REENABLE_DELAY = 1000;
 
+// Time a product personalizer needs to redraw its live preview on the new variant's image
+const PERSONALIZER_REDRAW_DELAY = 600;
+
 // Success message display duration for screen readers
 const SUCCESS_MESSAGE_DISPLAY_DURATION = 5000;
 
@@ -193,6 +196,8 @@ if (!customElements.get('add-to-cart-component')) {
  * @property {string | null} intendedVariantId - The selected option's data-variant-id, when present.
  * @property {Promise<unknown> | null} pendingVariantChange - The server-side section fetch for the clicked selection.
  * @property {string | null} variantResolutionUrl - A section-rendering URL that resolves the clicked selection.
+ * @property {FormData | null} formData - The form as it was when Add was clicked, when it has details a plain
+ *   variant and quantity cannot carry (personalisation, a selling plan).
  *
  * @typedef {object} QuantityConstraints
  * @property {string} min
@@ -229,6 +234,12 @@ class ProductFormComponent extends Component {
    */
   #pendingVariantChange = null;
 
+  /**
+   * The button pressed while a variant change was in flight, pressed again once the variant is known.
+   * @type {HTMLElement | null}
+   */
+  #heldButton = null;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -238,6 +249,9 @@ class ProductFormComponent extends Component {
 
     // Listen for cart updates to sync data-cart-quantity
     document.addEventListener(StandardEvents.cartLinesUpdate, this.#onCartUpdate, { signal });
+
+    // On window, so it runs before any app that handles the click itself
+    window.addEventListener('click', this.#holdClickDuringVariantChange, { capture: true, signal });
   }
 
   disconnectedCallback() {
@@ -320,6 +334,90 @@ class ProductFormComponent extends Component {
       });
   };
 
+  /**
+   * Holds a click on Add to cart or Buy now while a variant change is still loading.
+   *
+   * Until the change has loaded, the form still has the previous variant. A personalizer app reads
+   * the form on click, so it would add the customer's design with the wrong variant. Forms without
+   * personalisation keep using the add-to-cart queue below.
+   * @param {MouseEvent} event
+   */
+  #holdClickDuringVariantChange = (event) => {
+    if (!this.#variantChangeInProgress || !(event.target instanceof Element) || !this.contains(event.target)) return;
+
+    const addButton = event.target.closest('add-to-cart-component button');
+    const isBuyNow = this.refs.acceleratedCheckoutButtonContainer?.contains(event.target);
+    if (!isBuyNow && !(addButton && this.#hasPersonalisationFields())) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const pressed = isBuyNow ? event.composedPath()[0] : addButton;
+    if (!(pressed instanceof HTMLElement)) return;
+
+    this.#heldButton = pressed;
+    pressed.setAttribute('aria-busy', 'true');
+  };
+
+  /**
+   * Presses the held button again after the variant change has been applied to the form.
+   * @param {boolean} variantApplied - Whether the form has the newly selected variant.
+   */
+  async #releaseHeldClick(variantApplied) {
+    const heldButton = this.#heldButton;
+    if (!heldButton) return;
+
+    const generation = this.#variantChangeGeneration;
+
+    if (!variantApplied) {
+      // The section request failed. Ask for the variant again rather than add the previous one.
+      const picker = this.#getVariantPicker();
+      const selectedOption = picker?.selectedOption;
+      const url = picker && selectedOption ? picker.buildRequestUrl(selectedOption) : null;
+      const resolved = await this.#resolveVariantFromUrl(url).catch(() => null);
+      if (generation !== this.#variantChangeGeneration) return;
+      if (resolved?.variantId && resolved.available !== false) {
+        this.refs.variantId.value = resolved.variantId;
+        variantApplied = true;
+      }
+    } else if (this.#hasPersonalisationFields()) {
+      await new Promise((resolve) => setTimeout(resolve, PERSONALIZER_REDRAW_DELAY));
+      // Another variant was picked in the meantime: its own change releases the click
+      if (generation !== this.#variantChangeGeneration) return;
+    }
+
+    this.#heldButton = null;
+    heldButton.removeAttribute('aria-busy');
+    if (!variantApplied || !this.isConnected) return;
+
+    const button = heldButton.isConnected ? heldButton : this.refs.addToCartButtonContainer?.refs.addToCartButton;
+    button?.click();
+  }
+
+  /**
+   * Whether the form has line item property fields, such as those a personalizer app adds.
+   * @returns {boolean}
+   */
+  #hasPersonalisationFields() {
+    return Boolean(this.querySelector('form')?.querySelector('[name^="properties["]'));
+  }
+
+  /**
+   * The form's data when it holds more than a variant and a quantity.
+   * @returns {FormData | null}
+   */
+  #getDetailedFormData() {
+    const form = this.querySelector('form');
+    if (!form) return null;
+
+    const formData = new FormData(form);
+    const hasDetails = Array.from(formData).some(
+      ([name, value]) =>
+        (name.startsWith('properties[') || name === 'selling_plan') && (value instanceof File ? value.size > 0 : value)
+    );
+    return hasDetails ? formData : null;
+  }
+
   /** @param {Event} event */
   handleSubmit(event) {
     event.preventDefault();
@@ -349,6 +447,7 @@ class ProductFormComponent extends Component {
       intendedVariantId: selectedOption?.dataset.variantId ?? null,
       pendingVariantChange: this.#pendingVariantChange,
       variantResolutionUrl: picker && selectedOption ? picker.buildRequestUrl(selectedOption) : null,
+      formData: this.#getDetailedFormData(),
     };
   }
 
@@ -356,8 +455,10 @@ class ProductFormComponent extends Component {
    * @param {string} [overrideVariantId]
    * @param {number} [overrideQuantity]
    * @param {Event} [event]
+   * @param {FormData | null} [overrideFormData] - The form as it was when a queued Add was clicked.
+   * @returns {Promise<void> | undefined} Settles when the add request is done.
    */
-  #processAddToCart(overrideVariantId, overrideQuantity, event) {
+  #processAddToCart(overrideVariantId, overrideQuantity, event, overrideFormData) {
     const { addToCartTextError } = this.refs;
 
     if (this.#timeout) clearTimeout(this.#timeout);
@@ -417,7 +518,7 @@ class ProductFormComponent extends Component {
       }
     }
 
-    const formData = new FormData(form);
+    const formData = overrideFormData ?? new FormData(form);
 
     if (overrideVariantId) {
       formData.set('id', overrideVariantId);
@@ -454,7 +555,7 @@ class ProductFormComponent extends Component {
 
     const fetchCfg = fetchConfig('javascript', { body: formData });
 
-    fetch(Theme.routes.cart_add_url, {
+    return fetch(Theme.routes.cart_add_url, {
       ...fetchCfg,
       headers: {
         ...fetchCfg.headers,
@@ -780,6 +881,7 @@ class ProductFormComponent extends Component {
     // while a newer variant selection is still pending.
     const generation = ++this.#variantChangeGeneration;
     this.#variantChangeInProgress = true;
+    let variantApplied = false;
     // Hold the in-flight section-fetch promise so the queue drain can await it before reading the
     // resolved variant id.
     this.#pendingVariantChange = event.promise;
@@ -799,6 +901,7 @@ class ProductFormComponent extends Component {
 
       const { variantId } = this.refs;
       variantId.value = resource?.id ?? '';
+      variantApplied = Boolean(resource?.id) && resource.available !== false;
 
       const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } =
         this.refs;
@@ -930,6 +1033,7 @@ class ProductFormComponent extends Component {
 
         // Drain any queued add-to-cart requests that accumulated during the variant change
         await this.#drainAddToCartQueue();
+        await this.#releaseHeldClick(variantApplied);
       }
     }
   };
@@ -952,7 +1056,12 @@ class ProductFormComponent extends Component {
     const resolvedItems = [];
     for (const item of queuedItems) {
       const resolvedItem = await this.#resolveQueuedAddToCartItem(item);
-      if (resolvedItem) {
+      if (!resolvedItem) continue;
+
+      if (item.formData) {
+        // Sent on its own, as a full form: the batch request only has room for a variant and a quantity
+        await this.#processAddToCart(resolvedItem.variantId, resolvedItem.quantity, undefined, item.formData);
+      } else {
         resolvedItems.push(resolvedItem);
       }
     }

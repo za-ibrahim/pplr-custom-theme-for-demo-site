@@ -1,0 +1,30 @@
+{%- doc -%}
+  Zepto: Crisp chat bubble on every page. Rendered in the head by layout/theme.liquid.
+  Controlled by Theme settings > Live chat (Crisp).
+
+  The script starts after the page has loaded, so the chat does not slow the page down.
+  window.CRISP_WEBSITE_ID is set right away: sections/zp-contact.liquid sends the contact form through
+  the same chat, and loads Crisp itself only when this snippet has not.
+
+  @example
+  {% render 'zp-crisp' %}
+{%- enddoc -%}
+
+{%- assign crisp_id = settings.crisp_website_id | strip -%}
+{%- if settings.crisp_show_bubble and crisp_id != blank -%}
+  <script>
+    (() => {
+      window.$crisp = window.$crisp || [];
+      if (window.CRISP_WEBSITE_ID) return;
+      window.CRISP_WEBSITE_ID = {{ crisp_id | json }};
+      const load = () => {
+        const script = document.createElement('script');
+        script.src = 'https://client.crisp.chat/l.js';
+        script.async = true;
+        document.head.appendChild(script);
+      };
+      if (document.readyState === 'complete') load();
+      else window.addEventListener('load', load, { once: true });
+    })();
+  </script>
+{%- endif -%}

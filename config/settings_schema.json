@@ -2229,6 +2229,25 @@
     ]
   },
   {
+    "name": "Live chat (Crisp)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "crisp_show_bubble",
+        "label": "Show chat bubble on all pages",
+        "info": "When off, the bubble is hidden everywhere. The contact form can still send its messages to Crisp.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "crisp_website_id",
+        "label": "Crisp website ID",
+        "info": "In Crisp: Settings > Website settings > Setup instructions.",
+        "default": "4b926d79-283b-4b27-af54-5060576309f1"
+      }
+    ]
+  },
+  {
     "name": "Demo store links",
     "settings": [
       {

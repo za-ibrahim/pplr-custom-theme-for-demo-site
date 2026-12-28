@@ -130,7 +130,7 @@
   endcapture
   assign actions = actions | append: header_cta
 
-  if zp_accounts
+  if zp_accounts or section.settings.search_row == 'bottom'
     assign search_class = 'search-action--hidden-on-drawer'
   endif
 
@@ -165,8 +165,10 @@
   # Skip drawer search under specific conditions:
   # Always render if search_row is bottom
   # Don't render when shop.customer_accounts_enabled is false and search_position is left and search_style is not none
+  # Zepto: without the account icon the main search button already sits in the right place on phones,
+  # for both search positions, so a second one would be stacked on top of it
   assign skip_drawer_search = false
-  if zp_accounts == false and section.settings.search_position == 'left' and search_style != 'none'
+  if zp_accounts == false and search_style != 'none'
     assign skip_drawer_search = true
   endif
 
@@ -384,6 +386,9 @@
   {% if has_second_row == false %}
     data-header-rows="single"
   {% endif %}
+  {% if section.settings.zp_touch_menu %}
+    data-zp-touch-menu
+  {% endif %}
   style="
     --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
@@ -418,7 +423,9 @@
       if (!headerComponent) return;
 
       const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
-      headerComponent.dataset.menuStyle = isTouchDevice ? 'drawer' : 'menu';
+      const touchMenu =
+        headerComponent.hasAttribute('data-zp-touch-menu') && window.matchMedia('(min-width: 750px)').matches;
+      headerComponent.dataset.menuStyle = isTouchDevice && !touchMenu ? 'drawer' : 'menu';
     })();
   </script>
   <div class="header__underlay header__underlay-closed"></div>
@@ -1385,6 +1392,13 @@
       "id": "zp_hide_account",
       "label": "Hide account icon",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "zp_touch_menu",
+      "label": "Show the full menu on tablets",
+      "info": "Touch screens from 750px wide show the same menu as desktop. Turn off to use the menu icon on every touch screen. Phones always use the menu icon.",
+      "default": true
     },
     {
       "type": "header",

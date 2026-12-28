@@ -94,6 +94,10 @@
             when 'wide'
               # Wide: max 150rem (2400px)
               assign sizes = '(min-width: 2400px) 2400px, 100vw'
+            when 'custom'
+              # Zepto: custom page width
+              assign custom_width = settings.page_width_large | default: settings.page_width_custom | default: 1100
+              assign sizes = '(min-width: ' | append: custom_width | append: 'px) ' | append: custom_width | append: 'px, 100vw'
             else
               # Fallback to full width
               assign sizes = '100vw'

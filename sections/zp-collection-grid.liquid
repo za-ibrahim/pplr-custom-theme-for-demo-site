@@ -102,6 +102,9 @@
         --zp-arrow-icon-hover: {{ s.arrow_hover_icon_color }};
       "
     >
+      {%- capture zp_sizes -%}
+        {%- render 'zp-grid-sizes', columns: s.columns, columns_tablet: s.columns_tablet, columns_mobile: s.columns_mobile, gap: s.column_gap, gap_mobile: s.column_gap_mobile -%}
+      {%- endcapture -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign c = block.settings.collection
@@ -124,7 +127,7 @@
         <div class="zp-type-card" {{ block.shopify_attributes }}>
           {%- if card_link != blank -%}<a class="zp-type-card__link" href="{{ card_link }}" aria-label="{{ card_title | escape }}"></a>{%- endif -%}
           <div class="zp-type-card__media">
-            {%- render 'zp-image', image: card_image, fallback: card_fallback, width: 900, sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: card_title, placeholder: 'collection-1' -%}
+            {%- render 'zp-image', image: card_image, fallback: card_fallback, width: 900, sizes: zp_sizes, widths: '260, 360, 450, 600, 750, 900', alt: card_title, placeholder: 'collection-1' -%}
           </div>
           <div class="zp-type-card__info">
             <div class="zp-type-card__text">

@@ -42,6 +42,20 @@
       render 'util-autofill-img-size-attr', card_size: card_size, card_gap: section.settings.columns_gap_horizontal, mobile_size: mobile_image_size
     endcapture
     assign image_sizes = sizes_attribute | strip
+
+    # Zepto: grids with an exact column count (2 on tablets, up to 3 from 990px, all of them from 1200px)
+    if section.settings.zp_columns_desktop != blank and section.settings.layout_type == 'grid'
+      assign zp_cols_mid = section.settings.zp_columns_desktop | at_most: 3
+      assign zp_cols_tablet = section.settings.zp_columns_desktop | at_most: 2
+      assign zp_cols_mobile = 2
+      if section.settings.mobile_product_card_size == 'large'
+        assign zp_cols_mobile = 1
+      endif
+      capture image_sizes
+        render 'zp-grid-sizes', columns: section.settings.zp_columns_desktop, columns_mid: zp_cols_mid, columns_tablet: zp_cols_tablet, columns_mobile: zp_cols_mobile, gap: section.settings.columns_gap_horizontal, gap_mobile: 20, max_width: section.settings.zp_max_width
+      endcapture
+      assign image_sizes = image_sizes | strip
+    endif
   elsif section.settings.columns and section.settings.layout_type != 'editorial'
     assign viewport_width = 100.0 | divided_by: section.settings.columns
     assign sizes_attribute = '(min-width: 750px) [viewport_width]vw, 100vw' | replace: '[viewport_width]', viewport_width

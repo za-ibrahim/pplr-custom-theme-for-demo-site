@@ -20,6 +20,7 @@
     --zp-fg-border: {{ s.card_border }};
     --zp-fg-radius: {{ s.card_radius }}px;
     --zp-fg-media-h: {{ s.media_height }}px;
+    --zp-fg-media-ratio: 401 / {{ s.media_height }};
     --zp-fg-title-size: {{ s.title_size }}px;
     --zp-fg-title: {{ s.title_color }};
     --zp-fg-btn-text: {{ s.button_text }};
@@ -32,12 +33,16 @@
     --zp-fg-pad-bottom-m: {{ s.padding_bottom_mobile }}px;
   }
 {% endstyle %}
-<div class="zp-fg">
+<div class="zp-fg{% if s.columns_mobile == '2' %} zp-fg--m2{% endif %}">
   <div class="zp-fg__inner">
     {%- if s.heading != blank -%}
       <h2 class="zp-fg__heading">{{ s.heading }}</h2>
     {%- endif -%}
     <ul class="zp-fg__grid list-unstyled" role="list">
+      {%- capture zp_sizes -%}
+        {%- assign zp_cols_mid = s.columns | times: 1 | at_most: 3 -%}
+        {%- render 'zp-grid-sizes', columns: s.columns, columns_mid: zp_cols_mid, columns_mobile: s.columns_mobile, gap: s.gap, gap_mobile: s.gap_mobile, max_width: s.max_width -%}
+      {%- endcapture -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
@@ -52,6 +57,10 @@
             assign zp_title = c.title
           endif
           assign zp_link = b.link | default: c.url
+          # a card with no real link is not clickable and shows no button
+          if zp_link == '#'
+            assign zp_link = blank
+          endif
           assign zp_img = b.image
           if zp_img == blank and c != blank and b.zp_collection_image
             assign zp_img = c.featured_image
@@ -60,11 +69,11 @@
         <li class="zp-fg__card" {{ block.shopify_attributes }}>
           {%- if zp_link != blank -%}<a class="zp-fg__link" href="{{ zp_link }}" aria-label="{{ zp_title | escape }}"></a>{%- endif -%}
           <div class="zp-fg__media">
-            {%- render 'zp-image', image: zp_img, fallback: fb, width: 802, sizes: '(min-width: 990px) 401px, 100vw', widths: '401, 602, 802', alt: zp_title, placeholder: 'product-apparel-1' -%}
+            {%- render 'zp-image', image: zp_img, fallback: fb, width: 802, sizes: zp_sizes, widths: '200, 300, 401, 602, 802', alt: zp_title, placeholder: 'product-apparel-1' -%}
           </div>
           <div class="zp-fg__info">
             <p class="zp-fg__title">{{ zp_title }}</p>
-            {%- if zp_label != blank -%}
+            {%- if zp_label != blank and zp_link != blank -%}
               <span class="zp-fg__button" aria-hidden="true">
                 {{- zp_label -}}
                 {%- if s.button_arrow -%}{%- render 'zp-icon', icon: 'arrow' -%}{%- endif -%}

@@ -368,7 +368,7 @@
             "link": "https://apps.shopify.com/product-personalizer",
             "open_in_new_tab": false,
             "style_class": "button",
-            "button_bg": "",
+            "button_bg": "#21252a",
             "button_text": "",
             "icon": "shopify",
             "full_width_mobile": false,

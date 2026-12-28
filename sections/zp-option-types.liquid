@@ -30,7 +30,7 @@
     --zp-ot-pad-bottom: {{ s.padding_bottom }}px;
   }
 {% endstyle %}
-<div class="zp-ot" data-zp-ot>
+<div class="zp-ot{% if s.columns_mobile == '2' %} zp-ot--m2{% endif %}" data-zp-ot>
   <div class="zp-ot__hero">
     <div class="zp-ot__hero-art">
       {%- render 'zp-image', image: s.hero_image, fallback: zp_hero_fb, width: 3840, sizes: '100vw', widths: '960, 1440, 1920, 2880, 3840', alt: '', loading: 'eager' -%}
@@ -64,6 +64,10 @@
     {%- endif -%}
 
     <ul class="zp-ot__grid list-unstyled" role="list">
+      {%- capture zp_sizes -%}
+        {%- assign zp_cols_mid = s.columns | times: 1 | at_most: 3 -%}
+        {%- render 'zp-grid-sizes', columns: s.columns, columns_mid: zp_cols_mid, columns_mobile: s.columns_mobile, gap: s.gap, gap_mobile: 20, max_width: s.max_width -%}
+      {%- endcapture -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
@@ -85,7 +89,7 @@
         <li class="zp-ot__card" data-zp-ot-cat="{{ b.category }}" {{ block.shopify_attributes }}>
           {%- if zp_link != blank -%}<a class="zp-ot__link" href="{{ zp_link }}" aria-label="{{ zp_title | escape }}"></a>{%- endif -%}
           <div class="zp-ot__media">
-            {%- render 'zp-image', image: zp_img, fallback: fb, width: 728, sizes: '(min-width: 990px) 364px, 100vw', widths: '364, 546, 728', alt: zp_title, placeholder: 'product-apparel-1' -%}
+            {%- render 'zp-image', image: zp_img, fallback: fb, width: 728, sizes: zp_sizes, widths: '200, 300, 364, 546, 728', alt: zp_title, placeholder: 'product-apparel-1' -%}
           </div>
           <div class="zp-ot__info">
             <p class="zp-ot__name">{{ zp_title }}</p>

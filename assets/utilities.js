@@ -822,7 +822,11 @@ export function setHeaderMenuStyle() {
     window.requestAnimationFrame(() => {
       const overflowList = headerComponent?.querySelector('overflow-list');
       const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
-      headerComponent.dataset.menuStyle = isTouchDevice() || hasReachedMinimum ? 'drawer' : 'menu';
+      // Zepto: tablets can use the full menu too (header setting). Phones always use the drawer.
+      const touchMenu =
+        headerComponent.hasAttribute('data-zp-touch-menu') && window.matchMedia('(min-width: 750px)').matches;
+      const touchNeedsDrawer = isTouchDevice() && !touchMenu;
+      headerComponent.dataset.menuStyle = touchNeedsDrawer || hasReachedMinimum ? 'drawer' : 'menu';
     });
   }
 }

@@ -1,0 +1,90 @@
+{%- doc -%}
+  Zepto: the `sizes` attribute for images in an evenly divided card grid, so browsers download an image
+  that fits the card. Follows the theme's page width and gutter settings.
+
+  Output, from the widest screen down: fixed card width once the content stops growing, then a share of
+  the window, for the desktop, small desktop (990 to 1199px), tablet (750 to 989px) and phone columns.
+
+  @param {number} columns - Columns from 1200px
+  @param {number} [columns_mid] - Columns from 990 to 1199px, default `columns`
+  @param {number} [columns_tablet] - Columns from 750 to 989px, default 2
+  @param {number} [columns_mobile] - Columns below 750px, default 1
+  @param {number} [gap] - Gap between columns in px, from 750px
+  @param {number} [gap_mobile] - Gap between columns in px, below 750px
+  @param {number} [max_width] - The grid's own maximum width in px
+
+  @example
+  {% render 'zp-grid-sizes', columns: 4, columns_mid: 3, columns_mobile: 2, gap: 32, gap_mobile: 16 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign cols = columns | default: 4 | times: 1 | at_least: 1
+  assign cols_mid = columns_mid | default: cols | times: 1 | at_least: 1
+  assign cols_tablet = columns_tablet | default: 2 | times: 1 | at_least: 1
+  assign cols_mobile = columns_mobile | default: 1 | times: 1 | at_least: 1
+  assign gap = gap | default: 0 | times: 1
+  assign gap_mobile = gap_mobile | default: gap | times: 1
+
+  case settings.page_width
+    when 'narrow'
+      assign page = 1440
+    when 'normal'
+      assign page = 1920
+    when 'wide'
+      assign page = 2400
+    else
+      assign page = settings.page_width_custom | default: 1100
+  endcase
+  assign page_large = page
+  assign page_large_from = 1600
+  assign gutter = 40
+  assign gutter_large = 40
+  assign gutter_mobile = 16
+  if settings.page_width == 'custom'
+    assign page_large = settings.page_width_large | default: page
+    assign page_large_from = settings.page_width_large_from | default: 1600
+    assign gutter = settings.page_gutter_tablet | default: 50
+    assign gutter_large = settings.page_gutter_desktop | default: 100
+    assign gutter_mobile = settings.page_gutter_mobile | default: 16
+  endif
+
+  assign own_max = max_width | default: 9999 | times: 1
+  assign width = page | at_most: own_max
+  assign width_large = page_large | at_most: own_max
+
+  assign gaps = cols | minus: 1 | times: gap
+  assign gaps_mid = cols_mid | minus: 1 | times: gap
+  assign gaps_tablet = cols_tablet | minus: 1 | times: gap
+  assign gaps_mobile = cols_mobile | minus: 1 | times: gap_mobile
+
+  assign card_large = width_large | minus: gaps | divided_by: cols
+  assign card = width | minus: gaps | divided_by: cols
+
+  assign edges = gutter | times: 2
+  assign edges_large = gutter_large | times: 2
+  assign edges_mobile = gutter_mobile | times: 2
+
+  # Where the content reaches its full width
+  assign full_large_from = width_large | plus: edges_large | at_least: page_large_from
+  assign full_from = width | plus: edges | at_least: 1200
+
+  assign out = '(min-width: ' | append: full_large_from | append: 'px) ' | append: card_large | append: 'px'
+  if full_large_from > page_large_from
+    assign less = edges_large | plus: gaps
+    assign out = out | append: ', (min-width: ' | append: page_large_from | append: 'px) calc((100vw - ' | append: less | append: 'px) / ' | append: cols | append: ')'
+  endif
+  if full_from < page_large_from
+    assign out = out | append: ', (min-width: ' | append: full_from | append: 'px) ' | append: card | append: 'px'
+  endif
+  if full_from > 1200
+    assign less = edges | plus: gaps
+    assign out = out | append: ', (min-width: 1200px) calc((100vw - ' | append: less | append: 'px) / ' | append: cols | append: ')'
+  endif
+  assign less = edges | plus: gaps_mid
+  assign out = out | append: ', (min-width: 990px) calc((100vw - ' | append: less | append: 'px) / ' | append: cols_mid | append: ')'
+  assign less = edges | plus: gaps_tablet
+  assign out = out | append: ', (min-width: 750px) calc((100vw - ' | append: less | append: 'px) / ' | append: cols_tablet | append: ')'
+  assign less = edges_mobile | plus: gaps_mobile
+  assign out = out | append: ', calc((100vw - ' | append: less | append: 'px) / ' | append: cols_mobile | append: ')'
+  echo out
+-%}

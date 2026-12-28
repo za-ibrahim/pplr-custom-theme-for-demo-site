@@ -6,6 +6,13 @@ import { MegaMenuHoverEvent } from '@theme/events';
 const HOVER_COMMIT_DELAY_MS = 150;
 
 /**
+ * Whether an event comes from a finger rather than a mouse or pen.
+ * @param {Event} event
+ * @returns {boolean}
+ */
+const isTouchPointer = (event) => event instanceof PointerEvent && event.pointerType === 'touch';
+
+/**
  * A custom element that manages a header menu.
  *
  * @typedef {Object} State
@@ -50,6 +57,8 @@ class HeaderMenu extends Component {
     onDocumentLoaded(this.#preloadImages);
     window.addEventListener('resize', this.#resizeListener);
     this.addEventListener('keydown', this.#onKeydown);
+    this.addEventListener('click', this.#onTouchClick);
+    document.addEventListener('pointerdown', this.#onDocumentPointerDown);
     this.overflowMenu?.addEventListener('pointerleave', this.#overflowSubmenuListener);
     if (this.#state.activeItem) {
       this.#startPointerTracking(this.#state.activeItem, null);
@@ -61,6 +70,8 @@ class HeaderMenu extends Component {
     super.disconnectedCallback();
     window.removeEventListener('resize', this.#resizeListener);
     this.removeEventListener('keydown', this.#onKeydown);
+    this.removeEventListener('click', this.#onTouchClick);
+    document.removeEventListener('pointerdown', this.#onDocumentPointerDown);
     document.body.removeEventListener('pointermove', this.#onPointerMove);
     if (this.#state.activeItem) {
       this.#stopPointerTracking(this.#state.activeItem);
@@ -78,8 +89,47 @@ class HeaderMenu extends Component {
     setHeaderMenuStyle();
   }, 100);
 
-  #overflowSubmenuListener = () => {
+  /** @param {PointerEvent} event */
+  #overflowSubmenuListener = (event) => {
+    if (isTouchPointer(event)) return;
     this.#deactivate();
+  };
+
+  /** Pointer type of the latest press. Safari's click events do not carry it. */
+  #lastPointerType = '';
+
+  /**
+   * Remember how the menu is being used, and close an open submenu when a touch lands outside it.
+   * There is no pointerleave to rely on: a finger leaves the menu item at the end of every tap.
+   * @param {PointerEvent} event
+   */
+  #onDocumentPointerDown = (event) => {
+    this.#lastPointerType = event.pointerType;
+    if (!isTouchPointer(event) || !this.#state.activeItem) return;
+    if (event.target instanceof Node && this.contains(event.target)) return;
+
+    this.#deactivate(this.#state.activeItem, { force: true });
+  };
+
+  /**
+   * Touch: the first tap on a link that has a submenu opens the submenu, the second one follows the
+   * link (or closes the submenu again when the link goes nowhere).
+   * @param {MouseEvent} event
+   */
+  #onTouchClick = (event) => {
+    if (this.#lastPointerType !== 'touch' || event.defaultPrevented || !(event.target instanceof Element)) return;
+
+    const link = event.target.closest('a[ref="menuitem"]');
+    if (!(link instanceof HTMLElement) || !findSubmenu(link)) return;
+    if (link.closest('.menu-list__list-item')?.getAttribute('slot')) return;
+
+    if (this.#state.activeItem !== link) {
+      event.preventDefault();
+      this.activate(/** @type {any} */ (event));
+    } else if (link.getAttribute('href') === '#') {
+      event.preventDefault();
+      this.#deactivate(link, { force: true });
+    }
   };
 
   /**
@@ -101,8 +151,9 @@ class HeaderMenu extends Component {
    * @param {PointerEvent | MouseEvent} event
    */
   toggle = (event) => {
-    const button = event.target;
-    if (!(button instanceof HTMLElement)) return;
+    // The press can land on the label or icon inside the button
+    const button = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!button) return;
 
     const item = findMenuItem(button);
     if (!item) return;
@@ -294,6 +345,8 @@ class HeaderMenu extends Component {
    */
   activate = (event) => {
     if (!(event.target instanceof Element) || !this.headerComponent) return;
+    // A tap also fires pointerenter; taps are handled on click instead
+    if (event.type === 'pointerenter' && isTouchPointer(event)) return;
 
     const item = findMenuItem(event.target);
 
@@ -384,6 +437,7 @@ class HeaderMenu extends Component {
    */
   deactivate(event) {
     if (!(event.target instanceof Element)) return;
+    if (event.type === 'pointerleave' && isTouchPointer(event)) return;
 
     const menu = findSubmenu(this.#state.activeItem);
     // Keep the submenu open while focus moves between the link, its disclosure

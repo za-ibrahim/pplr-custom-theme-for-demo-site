@@ -28,8 +28,19 @@
           --product-grid-columns-desktop: repeat(auto-fill, minmax({{ product_card_size }}, 1fr));
         }
         {%- if section.settings.zp_columns_desktop != blank %}
+        {%- comment %} Tablets get 2 columns, small desktops up to 3, and 1200px and wider all of them {% endcomment %}
         .product-grid--{{ section.id }}:is(.product-grid--grid):not([product-grid-view='zoom-out']) {
-          --product-grid-columns-desktop: repeat({{ section.settings.zp_columns_desktop }}, minmax(0, 1fr));
+          --product-grid-columns-desktop: repeat({{ section.settings.zp_columns_desktop | at_most: 2 }}, minmax(0, 1fr));
+        }
+        @media screen and (min-width: 990px) {
+          .product-grid--{{ section.id }}:is(.product-grid--grid):not([product-grid-view='zoom-out']) {
+            --product-grid-columns-desktop: repeat({{ section.settings.zp_columns_desktop | at_most: 3 }}, minmax(0, 1fr));
+          }
+        }
+        @media screen and (min-width: 1200px) {
+          .product-grid--{{ section.id }}:is(.product-grid--grid):not([product-grid-view='zoom-out']) {
+            --product-grid-columns-desktop: repeat({{ section.settings.zp_columns_desktop }}, minmax(0, 1fr));
+          }
         }
         {%- endif %}
 

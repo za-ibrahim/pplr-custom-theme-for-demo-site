@@ -155,7 +155,14 @@
   })();
 </script>
 
-{%- assign zp_crisp_id = s.crisp_website_id | strip -%}
+{%- liquid
+  assign zp_crisp_id = s.crisp_website_id | default: settings.crisp_website_id | strip
+  # Theme settings > Live chat (Crisp) hides the bubble on every page; this section can also hide it on its own page
+  assign zp_crisp_hide = s.crisp_hide_chatbox
+  unless settings.crisp_show_bubble
+    assign zp_crisp_hide = true
+  endunless
+-%}
 <script>
   (() => {
     const form = document.getElementById('ZpContactForm');
@@ -166,7 +173,7 @@
     const btn = form.querySelector('[data-zp-ct-submit]');
     const label = btn.querySelector('.zp-ct__submit-label');
     const crispId = {{ zp_crisp_id | json }};
-    const hideChat = {{ s.crisp_hide_chatbox | json }};
+    const hideChat = {{ zp_crisp_hide | json }};
     const segment = {{ s.crisp_segment | default: 'contact-form' | json }};
     const newPerMessage = {{ s.crisp_new_conversation | json }};
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

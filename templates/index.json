@@ -800,7 +800,7 @@
             "zp_collection_image": true,
             "title": "Monogram text",
             "zp_default_image": "zp-feat-08-monogram-text.webp",
-            "link": "",
+            "link": "https://product-personalizer.myshopify.com/products/custom-pillow-with-monogram",
             "button_label": ""
           }
         },
@@ -836,7 +836,7 @@
             "zp_collection_image": true,
             "title": "Multi-language support",
             "zp_default_image": "zp-feat-11-multi-language.webp",
-            "link": "",
+            "link": "https://www.productpersonalizer.com/docs/translate-options-and-app-texts",
             "button_label": ""
           }
         },
@@ -896,7 +896,7 @@
             "zp_collection_image": true,
             "title": "Option types",
             "zp_default_image": "zp-feat-16-option-types.webp",
-            "link": "#",
+            "link": "https://www.productpersonalizer.com/docs/option-types-overview",
             "button_label": ""
           }
         },
@@ -942,7 +942,7 @@
         "heading_gap_mobile": 28,
         "max_width": 1698,
         "columns": 4,
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "gap": 32,
         "row_gap": 40,
         "gap_mobile": 20,

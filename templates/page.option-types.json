@@ -385,7 +385,7 @@
         "label_layout": "Layout",
         "max_width": 1552,
         "columns": 4,
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "gap": 32,
         "card_radius": 20,
         "card_border": "#e3e3e3",

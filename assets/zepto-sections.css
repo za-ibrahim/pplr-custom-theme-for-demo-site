@@ -188,6 +188,20 @@
   margin: 0;
 }
 
+/* hero heading follows the page width on desktop: at a fixed 70px it wrapped to one word a line
+   (6 lines) on a 1512px screen, where the text column is only about 420px wide */
+@media screen and (min-width: 990px) {
+  .zp-split__heading > h1 {
+    font-size: clamp(40px, 3.05vw, 70px);
+  }
+}
+
+@media screen and (min-width: 1800px) {
+  .zp-split__heading > h1 {
+    font-size: 70px;
+  }
+}
+
 .zp-split__text {
   font-size: var(--zp-text-size, inherit);
 }
@@ -1152,8 +1166,10 @@ media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container::a
   z-index: 2;
 }
 
+/* the picture keeps its shape (401 wide by the Media height setting) at every card width: a fixed
+   height cropped the sides of the picture whenever the card was narrower than 401px */
 .zp-fg__media {
-  height: var(--zp-fg-media-h);
+  aspect-ratio: var(--zp-fg-media-ratio, 401 / 294);
   overflow: hidden;
 }
 
@@ -1238,13 +1254,34 @@ media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container::a
     grid-template-columns: repeat(var(--zp-fg-cols-m), minmax(0, 1fr));
   }
 
-  .zp-fg__media {
-    height: auto;
-    aspect-ratio: 401 / 294;
-  }
-
   .zp-fg__title {
     font-size: min(var(--zp-fg-title-size), 18px);
+  }
+
+  /* two cards per row on phones: tighter card so the title and button fit */
+  .zp-fg--m2 .zp-fg__card {
+    gap: 12px;
+    padding-block-end: 14px;
+  }
+
+  .zp-fg--m2 .zp-fg__info {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+
+  .zp-fg--m2 .zp-fg__title {
+    font-size: min(var(--zp-fg-title-size), 16px);
+    letter-spacing: 0;
+  }
+
+  .zp-fg--m2 .zp-fg__button {
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+
+  .zp-fg--m2 .zp-fg__button .zp-icon {
+    width: 20px;
+    height: 20px;
   }
 }
 

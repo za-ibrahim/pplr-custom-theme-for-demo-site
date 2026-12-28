@@ -80,6 +80,11 @@
         assign breakpoint = '155rem'
         assign media_base_size_equal_columns = '75rem'
         assign media_base_size_unequal_columns = '125rem'
+      else
+        # Custom page width: replaced by the exact sizes at the end of this snippet
+        assign breakpoint = '125rem'
+        assign media_base_size_equal_columns = '60rem'
+        assign media_base_size_unequal_columns = '95rem'
     endcase
 
     # Select the appropriate base size
@@ -135,6 +140,55 @@
   else
     # Use default sizes
     assign sizes = default_sizes
+  endif
+
+  # Zepto: exact sizes for the custom page width and the section's own column widths. Below 990px the
+  # media sits above the details, so it is as wide as the page; on phones it runs edge to edge.
+  if settings.page_width == 'custom' and section.settings.content_width == 'content-center-aligned'
+    assign page = settings.page_width_custom | default: 1100
+    assign page_large = settings.page_width_large | default: page
+    assign large_from = settings.page_width_large_from | default: 1600
+    assign edges = settings.page_gutter_tablet | default: 50 | times: 2
+    assign edges_large = settings.page_gutter_desktop | default: 100 | times: 2
+    assign column_gap = section.settings.gap | default: 0
+    assign share = 66.67
+
+    if section.settings.zp_custom_layout
+      assign own_max = section.settings.zp_max_width | default: 9999
+      assign page = page | at_most: own_max
+      assign page_large = page_large | at_most: own_max
+      assign column_gap = section.settings.zp_column_gap | default: 0
+      assign share = section.settings.zp_media_width | default: 50
+    elsif section.settings.equal_columns
+      assign share = 50
+    endif
+
+    # A two column image grid halves the media column
+    assign parts = 1
+    assign image_gap = 0
+    if calculate_grid_column
+      assign parts = 2
+      assign image_gap = block_settings.image_gap | default: 0
+    endif
+
+    assign media = page | minus: column_gap | times: share | divided_by: 100.0 | minus: image_gap | divided_by: parts | ceil
+    assign media_large = page_large | minus: column_gap | times: share | divided_by: 100.0 | minus: image_gap | divided_by: parts | ceil
+    assign full_from = page | plus: edges | at_least: 990
+    assign full_large_from = page_large | plus: edges_large | at_least: large_from
+    assign factor = share | divided_by: 100.0 | divided_by: parts
+    assign less = edges | plus: column_gap
+    assign less_large = edges_large | plus: column_gap
+    assign less_tablet = edges | plus: image_gap
+
+    assign sizes = '(min-width: ' | append: full_large_from | append: 'px) ' | append: media_large | append: 'px'
+    if full_large_from > large_from
+      assign sizes = sizes | append: ', (min-width: ' | append: large_from | append: 'px) calc((100vw - ' | append: less_large | append: 'px) * ' | append: factor | append: ')'
+    endif
+    if full_from < large_from
+      assign sizes = sizes | append: ', (min-width: ' | append: full_from | append: 'px) ' | append: media | append: 'px'
+    endif
+    assign sizes = sizes | append: ', (min-width: 990px) calc((100vw - ' | append: less | append: 'px) * ' | append: factor | append: ')'
+    assign sizes = sizes | append: ', (min-width: 750px) calc((100vw - ' | append: less_tablet | append: 'px) / ' | append: parts | append: '), 100vw'
   endif
 
   # Echo the sizes attribute

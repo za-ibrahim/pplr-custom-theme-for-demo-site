@@ -41,6 +41,11 @@
     when 'wide'
       assign page_max_width = '150rem'
       assign breakpoint = '155rem'
+    else
+      # Zepto: custom page width. The 80px margins are subtracted again below
+      assign custom_width = settings.page_width_large | default: settings.page_width_custom | default: 1100
+      assign page_max_width = custom_width | plus: 80 | append: 'px'
+      assign breakpoint = custom_width | plus: 80 | append: 'px'
   endcase
 
   # Common values
