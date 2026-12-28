@@ -30,7 +30,7 @@
             "constrain_to_viewport": true,
             "media_fit": "cover",
             "media_radius": 0,
-            "zp_media_border": 1,
+            "zp_media_border": 0,
             "zp_media_border_color": "#e3e3e3",
             "extend_media": false,
             "zoom": true,
@@ -169,6 +169,7 @@
             "divider_VJhene": {
               "type": "_divider",
               "name": "t:names.divider",
+              "disabled": true,
               "settings": {
                 "thickness": 1,
                 "corner_radius": "square",
