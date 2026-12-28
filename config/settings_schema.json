@@ -1132,11 +1132,35 @@
       {
         "type": "range",
         "id": "page_width_custom",
-        "label": "Custom content width",
+        "label": "Content width (laptops and smaller)",
+        "info": "Maximum content width on laptop and desktop screens narrower than the large-screen breakpoint.",
         "min": 960,
         "max": 2000,
         "step": 20,
+        "default": 1100,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "range",
+        "id": "page_width_large",
+        "label": "Content width (large screens)",
+        "min": 960,
+        "max": 2400,
+        "step": 20,
         "default": 1500,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "range",
+        "id": "page_width_large_from",
+        "label": "Large screens start at",
+        "info": "Screens this wide or wider use the large-screen content width.",
+        "min": 1280,
+        "max": 2560,
+        "step": 20,
+        "default": 1600,
         "unit": "px",
         "visible_if": "{{ settings.page_width == 'custom' }}"
       },
@@ -2215,7 +2239,7 @@
         "type": "text",
         "id": "trial_label",
         "label": "Trial button label",
-        "default": "Start 14 day free trial"
+        "default": "Start free"
       },
       {
         "type": "url",

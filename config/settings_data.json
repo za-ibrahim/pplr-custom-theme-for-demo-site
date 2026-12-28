@@ -73,7 +73,7 @@
     "zp_ls_body": 0.5,
     "page_background_color": "#FFFFFF",
     "page_width": "custom",
-    "page_width_custom": 1500,
+    "page_width_custom": 1100,
     "page_gutter_desktop": 100,
     "page_gutter_mobile": 15,
     "section_spacing_desktop": 120,
@@ -141,7 +141,7 @@
     "decoration_blob_color_cta": "#3FC6CF",
     "decoration_blob_blur": 320,
     "decoration_blob_opacity": 100,
-    "trial_label": "Start 14 day free trial",
+    "trial_label": "Start free",
     "zp_bundled_logo": true,
     "zp_bundled_images": true,
     "cart_type": "drawer",
@@ -379,7 +379,9 @@
       "color1": "#575757",
       "color2": "#F7FAEB",
       "color3": "#E3E3E3"
-    }
+    },
+    "page_width_large": 1500,
+    "page_width_large_from": 1600
   },
   "presets": {
     "Default": {
@@ -643,7 +645,7 @@
           }
         }
       },
-      "page_width_custom": 1500,
+      "page_width_custom": 1100,
       "page_gutter_desktop": 100,
       "page_gutter_mobile": 15,
       "section_spacing_desktop": 120,
@@ -738,7 +740,9 @@
       "gradient_1": "linear-gradient(180deg, #280F47 0%, #5A2E78 100%)",
       "gradient_2": "linear-gradient(90deg, #2A1248 0%, #5F2A82 100%)",
       "gradient_3": "linear-gradient(135deg, #FBFFF0 0%, #FFFFFF 100%)",
-      "page_gutter_tablet": 50
+      "page_gutter_tablet": 50,
+      "page_width_large": 1500,
+      "page_width_large_from": 1600
     }
   }
 }
