@@ -280,13 +280,61 @@
         "gap": 48,
         "zp_custom_layout": true,
         "zp_max_width": 1383,
-        "zp_media_width": 57.6,
+        "zp_media_width": 50,
         "zp_column_gap": 80,
         "zp_details_padding": 0,
         "enable_sticky_add_to_cart": true,
         "background_color": "",
         "padding-block-start": 60,
         "padding-block-end": 80
+      }
+    },
+    "related": {
+      "type": "zp-related-products",
+      "settings": {
+        "source": "auto",
+        "intent": "related",
+        "collection": "",
+        "limit": 8,
+        "eyebrow": "",
+        "heading": "Explore more personalization",
+        "view_all_label": "",
+        "view_all_link": "",
+        "heading_size": 40,
+        "heading_size_mobile": 26,
+        "columns": "5",
+        "gap": 24,
+        "show_arrows": true,
+        "show_progress": false,
+        "max_width": 1698,
+        "card_style": "minimal",
+        "image_fit": "cover",
+        "image_ratio": "1",
+        "image_radius": 12,
+        "hover_image": true,
+        "show_badge": false,
+        "badge_text": "Personalizable",
+        "show_sale": false,
+        "sale_text": "Sale",
+        "show_vendor": false,
+        "show_price": false,
+        "from_text": "From",
+        "button_label": "",
+        "background": "",
+        "show_glow": false,
+        "heading_color": "#172a2e",
+        "accent": "#67269d",
+        "heading_highlight": "",
+        "card_background": "#ffffff",
+        "card_border": "#e3e3e3",
+        "media_background": "#f2f5e6",
+        "text_color": "#172a2e",
+        "muted_color": "#6b6b6b",
+        "highlight": "#90a733",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
       }
     },
     "try_store": {
@@ -415,7 +463,6 @@
         "deco_dots_color": "",
         "deco_show_gear": true,
         "deco_gear_color": "",
-        "deco_image": "shopify://shop_images/fram_1.png",
         "deco_image_fit": "cover",
         "deco_image_opacity": 100,
         "padding_top": 80,
@@ -425,10 +472,6 @@
         "hide_mobile": false,
         "hide_desktop": false
       }
-    },
-    "related": {
-      "type": "zp-related-products",
-      "settings": {}
     }
   },
   "order": [
