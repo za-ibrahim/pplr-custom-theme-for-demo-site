@@ -968,7 +968,7 @@ media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container::a
 .zp-ot__body {
   position: relative;
   z-index: 1;
-  width: min(100% - 2 * var(--page-margin, 16px), var(--zp-ot-max));
+  width: min(100% - 2 * var(--page-margin, 16px), var(--zp-ot-max), var(--page-content-width, 100%));
   margin-inline: auto;
 }
 
@@ -1110,7 +1110,7 @@ media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container::a
 }
 
 .zp-fg__inner {
-  max-width: var(--zp-fg-max);
+  max-width: min(var(--zp-fg-max), var(--page-content-width, 100%));
   margin-inline: auto;
 }
 
@@ -1259,7 +1259,7 @@ media-gallery:not([style*='--zp-media-border: 0px']) .product-media-container::a
 }
 
 .zp-rel__inner {
-  max-width: var(--zp-rel-max);
+  max-width: min(var(--zp-rel-max), var(--page-content-width, 100%));
   margin-inline: auto;
 }
 
@@ -2044,7 +2044,7 @@ zp-related:not(:defined) .zp-rel__item {
 
 /* --- image with text */
 .zp-mt__inner {
-  max-width: var(--zp-mt-max);
+  max-width: min(var(--zp-mt-max), var(--page-content-width, 100%));
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -2142,7 +2142,7 @@ zp-related:not(:defined) .zp-rel__item {
 
 /* --- feature tiles */
 .zp-ft__grid {
-  max-width: var(--zp-ft-max);
+  max-width: min(var(--zp-ft-max), var(--page-content-width, 100%));
   margin: 0 auto;
   padding: 0;
   display: grid;
@@ -2258,7 +2258,7 @@ zp-related:not(:defined) .zp-rel__item {
 
 /* --- trust strip */
 .zp-ts__box {
-  max-width: var(--zp-ts-max);
+  max-width: min(var(--zp-ts-max), var(--page-content-width, 100%));
   margin-inline: auto;
   padding: 69px 40px;
   border-radius: var(--zp-ts-radius);
@@ -2277,7 +2277,7 @@ zp-related:not(:defined) .zp-rel__item {
 }
 
 .zp-ts__strip {
-  max-width: var(--zp-ts-strip-max);
+  max-width: min(var(--zp-ts-strip-max), var(--page-content-width, 100%));
   margin: 0 auto;
   padding: 0;
   display: grid;
@@ -2327,7 +2327,7 @@ zp-related:not(:defined) .zp-rel__item {
 
 .zp-ct__hero-inner,
 .zp-ct__main {
-  max-width: var(--zp-ct-max);
+  max-width: min(var(--zp-ct-max), var(--page-content-width, 100%));
   margin-inline: auto;
 }
 

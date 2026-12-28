@@ -7,7 +7,7 @@
 -%}
 {% style %}
   #shopify-section-{{ section.id }} {
-    --zp-mt-max: {{ s.max_width | default: 1332 }}px;
+    --zp-mt-max: {{ s.max_width | default: 1500 }}px;
     --zp-mt-text-w: {{ s.text_width | default: 530 }}px;
     --zp-mt-media-w: {{ s.media_width | default: 592 }}px;
     --zp-mt-media-ratio: {{ s.media_ratio }};
@@ -148,7 +148,7 @@
       "type": "number",
       "id": "max_width",
       "label": "Max width (px)",
-      "default": 1332
+      "default": 1500
     },
     {
       "type": "number",
