@@ -48,7 +48,7 @@
           "type": "button",
           "settings": {
             "link_source": "trial",
-            "label": "Start free trial",
+            "label": "Start free",
             "link": "https://apps.shopify.com/product-personalizer",
             "open_in_new_tab": false,
             "style_class": "button",
