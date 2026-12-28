@@ -14,7 +14,18 @@
       "settings": {
         "heading": "Who We Are",
         "text": "<p>Zepto Product Personalizer is a Shopify app that helps merchants sell custom products with ease. Customers can add text, images, colors, and uploads to any product and see the result live before they buy.</p><p>We’re built by Zepto Apps, a Shopify app and eCommerce company that has served merchants since 2016. Our expert team builds tools that are powerful enough for complex products, yet simple enough for anyone to use, no coding required.</p>",
-        "padding_bottom": 158
+        "alignment": "center",
+        "max_width": 884,
+        "heading_size": 52,
+        "heading_size_mobile": 32,
+        "gap": 24,
+        "heading_color": "#172a2e",
+        "text_color": "#575757",
+        "background": "",
+        "padding_top": 60,
+        "padding_bottom": 158,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
       }
     },
     "story": {
@@ -28,8 +39,18 @@
         "media_ratio": "1.287",
         "media_radius": 20,
         "media_shadow": false,
+        "max_width": 1332,
         "text_width": 530,
-        "media_width": 592
+        "media_width": 592,
+        "heading_size": 42,
+        "heading_size_mobile": 28,
+        "content_gap": 24,
+        "heading_color": "#172a2e",
+        "text_color": "#575757",
+        "padding_top": 0,
+        "padding_bottom": 130,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 48
       }
     },
     "team": {
@@ -43,15 +64,36 @@
         "media_ratio": "1.414",
         "media_radius": 16,
         "media_shadow": true,
+        "max_width": 1332,
         "text_width": 592,
         "media_width": 594,
+        "heading_size": 42,
+        "heading_size_mobile": 28,
+        "content_gap": 24,
+        "heading_color": "#172a2e",
+        "text_color": "#575757",
         "padding_top": 20,
-        "padding_bottom": 132
+        "padding_bottom": 132,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 48
       }
     },
     "badge": {
       "type": "zp-badge-text",
-      "settings": {}
+      "settings": {
+        "badge_label": "Built for Shopify",
+        "icon_file": "zp-ic-shopify-badge.svg",
+        "text": "<p>Our app carry the Built for Shopify badge, awarded by Shopify to apps that meet the highest standards for quality, performance, and merchant experience.</p>",
+        "max_width": 763,
+        "gap": 32,
+        "badge_background": "#d1e9ff",
+        "badge_text_color": "#303030",
+        "text_color": "#3c3c3c",
+        "padding_top": 0,
+        "padding_bottom": 113,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 48
+      }
     },
     "specialties": {
       "type": "zp-feature-tiles",
@@ -105,7 +147,24 @@
         "tile_5"
       ],
       "settings": {
-        "link": "/pages/contact?view=option-types"
+        "heading": "Our Specialties",
+        "link_label": "View All Features",
+        "link": "#",
+        "max_width": 1320,
+        "columns": "3",
+        "gap": 24,
+        "heading_size": 42,
+        "heading_size_mobile": 32,
+        "intro_background": "#f8f8f8",
+        "card_background": "#ffffff",
+        "card_border": "#e0e0e0",
+        "icon_background": "#ededed",
+        "heading_color": "#172a2e",
+        "text_color": "#575757",
+        "padding_top": 0,
+        "padding_bottom": 107,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 56
       }
     },
     "trust": {
@@ -150,7 +209,24 @@
         "item_3",
         "item_4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Why 110K+ Merchants Trust Us",
+        "max_width": 1700,
+        "strip_width": 1320,
+        "radius": 30,
+        "heading_size": 52,
+        "heading_size_mobile": 28,
+        "background": "#f7faeb",
+        "border_color": "#afc54a",
+        "icon_background": "#899d2e",
+        "heading_color": "#172a2e",
+        "title_color": "#172a2e",
+        "text_color": "#454444",
+        "padding_top": 0,
+        "padding_bottom": 137,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 56
+      }
     }
   },
   "order": [
