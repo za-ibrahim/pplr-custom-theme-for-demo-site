@@ -233,16 +233,27 @@
             "link": ""
           }
         },
-        "type_ornaments": {
+        "type_apparel": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "collection": "t-ornaments",
+            "collection": "apparel",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
+            "zp_default_image": "zp-type-apparel.jpg",
+            "title": "Apparel",
+            "subtitle": "Names, photos, team numbers",
+            "link": ""
+          }
+        },
+        "collection_eUFbiJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-living",
             "zp_custom_text": false,
             "zp_collection_image": true,
-            "zp_default_image": "zp-type-ornaments.jpg",
-            "title": "Ornaments",
-            "subtitle": "Couples, dates, holiday names",
+            "zp_default_image": "",
+            "title": "",
+            "subtitle": "",
             "link": ""
           }
         },
@@ -270,58 +281,10 @@
             "link": ""
           }
         },
-        "type_phone": {
+        "collection_JjaYgm": {
           "type": "collection",
           "settings": {
-            "collection": "phone-cases",
-            "zp_custom_text": true,
-            "zp_collection_image": false,
-            "zp_default_image": "zp-type-phone.jpg",
-            "title": "Phone",
-            "subtitle": "Initials, colors, photos",
-            "link": ""
-          }
-        },
-        "type_leather-bags": {
-          "type": "collection",
-          "settings": {
-            "collection": "personalized-bags",
-            "zp_custom_text": true,
-            "zp_collection_image": false,
-            "zp_default_image": "zp-type-leather-bags.jpg",
-            "title": "Leather & Bags",
-            "subtitle": "Monograms, embossing",
-            "link": ""
-          }
-        },
-        "type_mug-drinkware": {
-          "type": "collection",
-          "settings": {
-            "collection": "mugs-drinkware",
-            "zp_custom_text": true,
-            "zp_collection_image": false,
-            "zp_default_image": "zp-type-mug-drinkware.jpg",
-            "title": "Mug & Drinkware",
-            "subtitle": "Mugs, tumblers, bottles",
-            "link": ""
-          }
-        },
-        "type_apparel": {
-          "type": "collection",
-          "settings": {
-            "collection": "apparel",
-            "zp_custom_text": true,
-            "zp_collection_image": false,
-            "zp_default_image": "zp-type-apparel.jpg",
-            "title": "Apparel",
-            "subtitle": "Names, photos, team numbers",
-            "link": ""
-          }
-        },
-        "collection_eUFbiJ": {
-          "type": "collection",
-          "settings": {
-            "collection": "home-living",
+            "collection": "acrylic-plaques",
             "zp_custom_text": false,
             "zp_collection_image": true,
             "zp_default_image": "",
@@ -342,15 +305,27 @@
             "link": ""
           }
         },
-        "collection_JjaYgm": {
+        "type_mug-drinkware": {
           "type": "collection",
           "settings": {
-            "collection": "acrylic-plaques",
-            "zp_custom_text": false,
-            "zp_collection_image": true,
-            "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "collection": "mugs-drinkware",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
+            "zp_default_image": "zp-type-mug-drinkware.jpg",
+            "title": "Mug & Drinkware",
+            "subtitle": "Mugs, tumblers, bottles",
+            "link": ""
+          }
+        },
+        "type_leather-bags": {
+          "type": "collection",
+          "settings": {
+            "collection": "personalized-bags",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
+            "zp_default_image": "zp-type-leather-bags.jpg",
+            "title": "Leather & Bags",
+            "subtitle": "Monograms, embossing",
             "link": ""
           }
         },
@@ -363,6 +338,18 @@
             "zp_default_image": "",
             "title": "",
             "subtitle": "",
+            "link": ""
+          }
+        },
+        "type_phone": {
+          "type": "collection",
+          "settings": {
+            "collection": "phone-cases",
+            "zp_custom_text": true,
+            "zp_collection_image": false,
+            "zp_default_image": "zp-type-phone.jpg",
+            "title": "Phone",
+            "subtitle": "Initials, colors, photos",
             "link": ""
           }
         },
@@ -381,17 +368,16 @@
       },
       "block_order": [
         "type_jewelry",
-        "type_ornaments",
-        "type_pillow-blanket",
-        "type_wall-art-frames",
-        "type_phone",
-        "type_leather-bags",
-        "type_mug-drinkware",
         "type_apparel",
         "collection_eUFbiJ",
-        "collection_tc877C",
+        "type_pillow-blanket",
+        "type_wall-art-frames",
         "collection_JjaYgm",
+        "collection_tc877C",
+        "type_mug-drinkware",
+        "type_leather-bags",
         "collection_6WHKyj",
+        "type_phone",
         "collection_k7GNTw"
       ],
       "settings": {
