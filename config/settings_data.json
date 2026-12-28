@@ -12,6 +12,7 @@
     "logo": "shopify://shop_images/Zepto-Product-Personalizer-Logo-V4-S2_2.png",
     "logo_height": 43,
     "logo_height_mobile": 43,
+    "favicon": "shopify://shop_images/favicon-32x32.png",
     "gradient_1": "linear-gradient(180deg, #280F47 0%, #5A2E78 100%)",
     "gradient_2": "linear-gradient(90deg, #2A1248 0%, #5F2A82 100%)",
     "gradient_3": "linear-gradient(135deg, #FBFFF0 0%, #FFFFFF 100%)",
@@ -140,6 +141,7 @@
     "decoration_blob_color_cta": "#3FC6CF",
     "decoration_blob_blur": 320,
     "decoration_blob_opacity": 100,
+    "trial_label": "Start 14 day free trial",
     "zp_bundled_logo": true,
     "zp_bundled_images": true,
     "cart_type": "drawer",
@@ -377,8 +379,7 @@
       "color1": "#575757",
       "color2": "#F7FAEB",
       "color3": "#E3E3E3"
-    },
-    "trial_label": "Start 14 day free trial"
+    }
   },
   "presets": {
     "Default": {
