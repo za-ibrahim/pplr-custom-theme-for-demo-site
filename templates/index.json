@@ -227,6 +227,7 @@
             "collection": "jewelry",
             "zp_custom_text": true,
             "zp_collection_image": true,
+            "image": "shopify://shop_images/Asymmetric_Heart_Gemstone_Necklace_in_Velvet_Box_1.webp",
             "zp_default_image": "zp-type-jewelry.jpg",
             "title": "Jewelry",
             "subtitle": "Initials, charms, engraving",
