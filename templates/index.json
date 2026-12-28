@@ -249,11 +249,11 @@
           "type": "collection",
           "settings": {
             "collection": "home-living",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Home & Living",
+            "subtitle": "Lamps, neon, name plates",
             "link": ""
           }
         },
@@ -285,11 +285,11 @@
           "type": "collection",
           "settings": {
             "collection": "acrylic-plaques",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Acrylic Plaques",
+            "subtitle": "LED stands, newborn keepsakes",
             "link": ""
           }
         },
@@ -297,11 +297,11 @@
           "type": "collection",
           "settings": {
             "collection": "stationery-books",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Stationery & Books",
+            "subtitle": "Journals, notebooks, postcards",
             "link": ""
           }
         },
@@ -333,11 +333,11 @@
           "type": "collection",
           "settings": {
             "collection": "accessories-tech",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Accessories & Tech",
+            "subtitle": "Controllers, headphones, keyrings",
             "link": ""
           }
         },
@@ -357,11 +357,11 @@
           "type": "collection",
           "settings": {
             "collection": "pet-gifts",
-            "zp_custom_text": false,
+            "zp_custom_text": true,
             "zp_collection_image": true,
             "zp_default_image": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Pet Gifts",
+            "subtitle": "ID tags, harnesses",
             "link": ""
           }
         }
