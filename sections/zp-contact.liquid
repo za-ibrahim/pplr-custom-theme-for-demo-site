@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 {% style %}
   #shopify-section-{{ section.id }} {
-    --zp-ct-max: {{ s.max_width | default: 1332 }}px;
+    --zp-ct-max: {{ s.max_width | default: 1500 }}px;
     --zp-ct-side: {{ s.side_width }}px;
     --zp-ct-hero-bg: {{ s.hero_background }};
     --zp-ct-hero-h: {{ s.hero_height | default: 285 }}px;
@@ -558,7 +558,7 @@
       "type": "number",
       "id": "max_width",
       "label": "Max width (px)",
-      "default": 1332
+      "default": 1500
     },
     {
       "type": "range",

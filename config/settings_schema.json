@@ -1136,18 +1136,29 @@
         "min": 960,
         "max": 2000,
         "step": 20,
-        "default": 1700,
+        "default": 1500,
         "unit": "px",
         "visible_if": "{{ settings.page_width == 'custom' }}"
       },
       {
         "type": "range",
         "id": "page_gutter_desktop",
-        "label": "Side margin (desktop)",
+        "label": "Side margin (desktop, 1440px and wider)",
         "min": 16,
         "max": 200,
         "step": 2,
-        "default": 110,
+        "default": 100,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'custom' }}"
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_tablet",
+        "label": "Side margin (tablet and laptop, 750–1439px)",
+        "min": 16,
+        "max": 120,
+        "step": 2,
+        "default": 50,
         "unit": "px",
         "visible_if": "{{ settings.page_width == 'custom' }}"
       },
@@ -1158,7 +1169,7 @@
         "min": 8,
         "max": 40,
         "step": 1,
-        "default": 16,
+        "default": 15,
         "unit": "px",
         "visible_if": "{{ settings.page_width == 'custom' }}"
       },

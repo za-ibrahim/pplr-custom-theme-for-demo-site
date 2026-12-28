@@ -421,7 +421,7 @@ body {
 @media screen and (min-width: 750px) {
   .collection-wrapper[style*='--zp-grid-max'] .main-collection-grid {
     width: 100%;
-    max-width: var(--zp-grid-max);
+    max-width: min(var(--zp-grid-max), var(--page-content-width, 100%));
     margin-inline: auto;
   }
 

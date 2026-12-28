@@ -115,7 +115,8 @@
       ],
       "settings": {
         "breadcrumb": "Contact",
-        "crisp_website_id": "4b926d79-283b-4b27-af54-5060576309f1"
+        "crisp_website_id": "4b926d79-283b-4b27-af54-5060576309f1",
+        "max_width": 1500
       }
     }
   },
