@@ -1209,3 +1209,107 @@ a.zp-dropdown__heading:hover {
     font-size: 32px;
   }
 }
+
+/* ==== Header menu: fit more items on small desktops + compact "More" dropdown ==== */
+@media screen and (min-width: 750px) and (max-width: 1279px) {
+  #header-component overflow-list::part(list) {
+    column-gap: min(var(--zp-menu-gap, 0px), 16px);
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 1099px) {
+  #header-component overflow-list::part(list) {
+    column-gap: min(var(--zp-menu-gap, 0px), 8px);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  /* Anchor the overflow panel under the "More" item instead of spanning the whole header */
+  .header-menu--zp-dropdown .overflow-menu {
+    position: relative;
+  }
+
+  .header-menu--zp-dropdown .overflow-menu::part(overflow) {
+    top: calc(100% + var(--zp-dropdown-offset, 0px));
+    inset-inline-start: calc(var(--zp-more-x, 0px) - var(--zp-dropdown-padding, 20px));
+    inset-inline-end: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: max-content;
+    min-width: var(--zp-dropdown-width, 214px);
+    max-width: min(320px, 90vw);
+    padding: var(--zp-dropdown-padding, 20px);
+    clip-path: none;
+    border: 1px solid var(--zp-dropdown-border, #e3e3e3);
+    border-radius: var(--zp-dropdown-radius, 12px);
+    background: var(--zp-dropdown-background, #fff);
+    box-shadow: var(--zp-dropdown-shadow, 0 4px 12px rgb(0 0 0 / 0.1));
+    transition: none;
+  }
+
+  .header-menu--zp-dropdown .overflow-menu::part(overflow-list) {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    gap: var(--zp-dropdown-item-gap, 10px);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Horizon only reveals the list; reveal the panel too so its card background shows */
+  .header-menu--zp-dropdown .overflow-menu:has([slot='overflow'] [aria-expanded='true'])::part(overflow) {
+    visibility: visible;
+  }
+
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] {
+    display: block;
+  }
+
+  /* "More" uses the same case as the menu titles */
+  .header-menu--zp-dropdown .menu-list__list-item[slot='more'] .menu-list__link-title {
+    text-transform: uppercase;
+  }
+
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] .menu-list__trigger {
+    display: flex;
+  }
+
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] .menu-list__link {
+    display: flex;
+    width: 100%;
+    padding: var(--zp-dropdown-item-padding, 6px);
+    border-radius: calc(var(--zp-dropdown-radius, 12px) / 2);
+    color: var(--zp-dropdown-text, #6b6b6b);
+    font-size: var(--zp-dropdown-font-size, 14px);
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] .menu-list__link:hover {
+    color: var(--zp-dropdown-hover-text, #90a733);
+    background: var(--zp-dropdown-hover-background, transparent);
+  }
+
+  /* Overflowed items with their own children are listed flat; their panels stay hidden */
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] .menu-list__submenu,
+  .header-menu--zp-dropdown .menu-list__list-item[slot='overflow'] .menu-list__disclosure {
+    display: none;
+  }
+}
+
+/* Horizon's hover "safety box" under a menu item is sized to end at the header's bottom edge
+   from the item's top, but it is drawn from header-padding below that, so it reached ~11px past
+   the sticky header. That stray box makes Chrome repaint the strip under the header with stale
+   page content (a flicker when hovering HOME / CONTACT). Start it at the item's top so it ends
+   exactly at the header's bottom. */
+@media screen and (min-width: 750px) {
+  #header-component .menu-list__link::after {
+    top: 0;
+  }
+}
