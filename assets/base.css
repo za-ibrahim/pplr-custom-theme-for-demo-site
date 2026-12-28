@@ -89,9 +89,10 @@ img {
   height: auto;
 }
 
-/* Theme images fill their container. Images in blog post content keep the size from their width
-   attribute or their intrinsic size, and max-width keeps them inside the column. */
-img:where(:not(.blog-post-content img)) {
+/* Theme images fill their container. Images in blog post content and in the Zepto Product
+   Personalizer app keep the size from their width attribute or their intrinsic size, and
+   max-width keeps them inside the column. */
+img:where(:not(.blog-post-content img, .product-personalizer img)) {
   width: 100%;
 }
 
