@@ -305,6 +305,22 @@
         fetchpriority="low"
       ></script>
     </header-menu>
+    {%- if block_settings.menu_style == 'zp_dropdown' -%}
+      <script>
+        // Line the compact "More" dropdown up under the More item.
+        if (!window.zpMoreDropdown) {
+          window.zpMoreDropdown = true;
+          const placeMoreDropdown = (event) => {
+            const more = event.target instanceof Element ? event.target.closest('[slot="more"]') : null;
+            const list = more?.closest('overflow-list');
+            if (!list) return;
+            const offset = more.getBoundingClientRect().left - list.getBoundingClientRect().left;
+            list.style.setProperty('--zp-more-x', `${Math.round(offset)}px`);
+          };
+          ['pointerover', 'focusin'].forEach((type) => document.addEventListener(type, placeMoreDropdown, true));
+        }
+      </script>
+    {%- endif -%}
 {% endcase %}
 
 {% style %}
