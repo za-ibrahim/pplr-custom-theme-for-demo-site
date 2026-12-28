@@ -73,10 +73,10 @@
           "settings": {
             "title": "Email us",
             "text": "<p>Rather use your own inbox? Send the details to <a href=\"mailto:support@productpersonalizer.com\" title=\"mailto:support@productpersonalizer.com\"><strong>support@productpersonalizer.com</strong></a> and we’ll take it from there.</p>",
+            "link": "mailto:support@productpersonalizer.com",
             "icon_file": "zp-ic-email.svg",
-            "background": "#F3F8DC",
-            "border": "#C8E359",
-            "link": "mailto:support@productpersonalizer.com"
+            "background": "#f3f8dc",
+            "border": "#c8e359"
           }
         },
         "info_2": {
@@ -84,9 +84,10 @@
           "settings": {
             "title": "Chat inside the app",
             "text": "<p>Already using Zepto Product Personalizer? Open live chat from the app. We are active 24 hours for you.</p>",
+            "link": "",
             "icon_file": "zp-ic-chat.svg",
-            "background": "#F3EEF9",
-            "border": "#CDB8E6"
+            "background": "#f3eef9",
+            "border": "#cdb8e6"
           }
         },
         "info_3": {
@@ -94,9 +95,10 @@
           "settings": {
             "title": "Our office",
             "text": "<p>6th floor, Plot-36, 9th Avenue, Block - D, Sector 15, Dhaka, 1230, BD</p>",
+            "link": "",
             "icon_file": "zp-ic-office.svg",
-            "background": "#EEF3F9",
-            "border": "#B8D0E6"
+            "background": "#eef3f9",
+            "border": "#b8d0e6"
           }
         }
       },
@@ -115,7 +117,45 @@
       ],
       "settings": {
         "breadcrumb": "Contact",
-        "crisp_website_id": "4b926d79-283b-4b27-af54-5060576309f1"
+        "heading": "How can we help ?",
+        "heading_size": 52,
+        "heading_size_mobile": 32,
+        "hero_height": 285,
+        "overlap": 98,
+        "hero_background": "#f3eef9",
+        "heading_color": "#172a2e",
+        "name_label": "Full name",
+        "name_placeholder": "Jone Doe",
+        "email_label": "Email",
+        "email_placeholder": "jone@gmail.com",
+        "email_error": "Please enter a valid email address, like name@example.com.",
+        "show_store_fields": true,
+        "store_label": "Store name (optional)",
+        "store_placeholder": "My store",
+        "url_label": "Store URL (optional)",
+        "url_placeholder": "mystore.myshopify.com",
+        "topics_label": "What is it about?",
+        "message_label": "Add description",
+        "message_placeholder": "",
+        "button_label": "Send message",
+        "sending_label": "Sending…",
+        "success_title": "Message sent!",
+        "again_label": "Send another message",
+        "success_message": "Thanks for reaching out! We’ll get back to you shortly.",
+        "crisp_website_id": "4b926d79-283b-4b27-af54-5060576309f1",
+        "crisp_hide_chatbox": false,
+        "crisp_new_conversation": true,
+        "crisp_segment": "contact-form",
+        "accent": "#67269d",
+        "accent_background": "#eadcf5",
+        "button_background": "#67269d",
+        "button_text": "#ffffff",
+        "max_width": 1332,
+        "side_width": 388,
+        "padding_top": 0,
+        "padding_bottom": 129,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 56
       }
     }
   },
