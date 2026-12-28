@@ -909,7 +909,7 @@
             "zp_collection_image": true,
             "title": "Option types",
             "zp_default_image": "zp-feat-16-option-types.webp",
-            "link": "/pages/contact?view=option-types",
+            "link": "#",
             "button_label": ""
           }
         },
